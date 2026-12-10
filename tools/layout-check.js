@@ -53,10 +53,25 @@ for(const t of ["live", "graph", "messages"]){ $('#detail [data-tab="'+t+'"]').c
   if(hb - low < 12) R.push("dock/" + t + " HEADER-LINE-TOUCH " + Math.round(hb - low)); }
 $('#detail [data-tab="graph"]').click(); await W(150); const tr = $("#detail [data-trip]"); if(tr){ tr.click(); await W(400); C("dock/trip", $("#detail")); if($("#gpanel").hidden) R.push("dock/trip GRAPH-NOT-SHOWN"); }
 $('#tripbanner [data-act="live"]')?.click(); await W(200);
-$('#detail [data-tab="live"]').click(); await W(150); $('#detail [data-goto="trips"]').click(); await W(300); C("left/history-one", $("#list"));
-if(!$("#lp-fleet .fp-only")) R.push("left/history NO-ASSET-FILTER-BAR");
-$('#ltabs [data-ltab="events"]').click(); await W(300); C("left/events-one", $("#list")); $("#lp-fleet [data-ev]")?.click(); await W(300);
+$('#detail [data-tab="live"]').click(); await W(150); $('#detail [data-goto="trips"]').click(); await W(400); C("left/history-shown", $("#list"));
+if(!$("#hlog tbody tr")) R.push("left/history NO-ROUTE-LOG");
+const hx = $("#lp-fleet .hl-scroll"); if(hx && hx.scrollWidth > hx.clientWidth + 2) R.push("left/history H-OVERFLOW");
+$('#ltabs [data-ltab="events"]').click(); await W(300); C("left/events", $("#list")); $("#lp-fleet [data-evrow]")?.click(); await W(300);
+const ex = $("#lp-fleet .ev-scroll"); if(ex && ex.scrollWidth > ex.clientWidth + 2) R.push("left/events H-OVERFLOW");
 $('#ltabs [data-ltab="vehicles"]').click(); await W(200); $('#detail [data-act="close"]')?.click(); await W(200);
+/* r38: Places tab (each type), place form + groups, asset details table */
+$('#ltabs [data-ltab="places"]').click(); await W(250);
+for(const t of ["markers","routes","zones"]){ $('#lp-places input[value="'+t+'"]').click(); await W(150); C("left/places/" + t, $("#list"));
+  const l = $("#lp-places .pl-scroll"); if(l && l.scrollWidth > l.clientWidth + 2) R.push("left/places/" + t + " H-OVERFLOW"); }
+$("#lp-places [data-pledit]").click(); await W(200); C("places/properties", $("#plpanel")); $('#plpanel [data-pf="close"]').click(); await W(100);
+$('#lp-places [data-pl="groups"]').click(); await W(200); C("places/groups", $("#pgmodal")); $('#pgmodal [data-pg="close"]').click(); await W(100);
+$('#ltabs [data-ltab="vehicles"]').click(); await W(200);
+$("#ldetails").click(); await W(250); C("assets/details", $("#odmodal")); $('#odmodal [data-od="close"]').click(); await W(100);
+/* Edit asset: Main · Icon tabs and the icon picker */
+$("#rows [data-more]").click(); await W(120); $('#vmenu [data-vm="edit"]').click(); await W(200); C("asset/edit-main", $("#amodal"));
+$('[data-aftab="icon"]').click(); await W(150); C("asset/edit-icon", $("#amodal"));
+$('[data-aact="icpick"]').click(); await W(150); C("asset/icon-picker", $("#icmodal")); $('#icmodal [data-ic="close"]').click(); await W(80);
+$('#amodal [data-aact="close"]').click(); await W(100);
 /* notifications panel (r37) */
 $("#bell").click(); await W(250); C("bell/panel", $("#ntfpop")); if($("#ntfpop").hidden) R.push("bell PANEL-NOT-OPEN");
 document.dispatchEvent(new KeyboardEvent("keydown", {key:"Escape"})); await W(150);

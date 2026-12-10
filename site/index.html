@@ -2053,6 +2053,199 @@ input.pk-open{border-color:var(--n90) !important;box-shadow:0 0 0 3px var(--n20)
 @keyframes ntfIn{from{opacity:0;transform:translateX(32px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.ntf-t,.ntf-pop{animation:none}}
 @media (max-width:720px){ .ntf-toasts{left:12px;right:12px;width:auto} .ntf-pop{left:8px !important;right:8px !important;width:auto;max-width:none} }
+
+/* ============ r39: left panel — Assets · Events · Places · History ============ */
+#listtop[hidden]{display:none}
+/* the asset rows carry two checkboxes, so the Assets tab gets a little more width */
+.live:not(.lwide):not(.list-min){--lpw:340px}
+@media (max-width:1120px){ .live:not(.lwide):not(.list-min){--lpw:320px} }
+@media (max-width:860px){ .live:not(.lwide):not(.list-min){--lpw:min(320px,calc(100vw - 24px))} }
+.lc-n{overflow:hidden}
+.lt-chips{display:flex;align-items:flex-start;gap:var(--s2)}
+.lt-chips .segs{flex:1;min-width:0}
+.lt-chips .xp .ib{width:28px;height:28px;border:1px solid var(--n30)}
+.lq-row .ib{width:30px;height:30px;flex:none}
+.lq-row{gap:4px}
+.lq-row .search{margin-right:2px}
+.xp-f{width:120px;right:0}
+.xp-f button{display:block;width:100%;text-align:left;padding:6px 9px;font-size:12px;font-weight:500;border-radius:var(--rx-row)}
+.xp-f button:hover{background:var(--n5)}
+/* column header over the asset rows */
+.lcols{flex:none;display:grid;grid-template-columns:16px 18px 18px minmax(0,1fr) auto;align-items:center;gap:2px;padding:6px var(--s3) 6px 6px;border-bottom:1px solid var(--n20);background:var(--n5);font-size:11px;color:var(--n60)}
+.lc-b{width:18px;height:20px;display:grid;place-items:center;border-radius:4px;color:var(--n60)}
+.lc-b svg{width:12px;height:12px}
+.lc-b:hover:not([disabled]){background:var(--n20);color:var(--n100)}
+.lc-b.on{background:var(--a10);color:var(--a70)}
+.lc-b[disabled]{opacity:.35;cursor:default}
+.lc-g svg{transform:rotate(90deg);transition:transform .15s}
+.lc-g.shut svg{transform:none}
+.lc-cb{display:grid;place-items:center;width:18px;height:20px;cursor:pointer}
+.lc-cb input,.rchk input{width:13px;height:13px;margin:0;accent-color:var(--a60);cursor:pointer}
+.rchk input[disabled]{cursor:not-allowed;opacity:.4}
+.lc-n{display:flex;gap:var(--s3);padding-left:4px;min-width:0}
+.lc-r{display:flex;gap:var(--s3);padding-right:28px}
+.lcols .sortb{font-size:11px;font-weight:500;color:var(--n70)}
+.lcols .sortb.on{color:var(--n100);font-weight:600}
+/* rows: show on map · follow, then the asset */
+.rchk{position:absolute;top:50%;transform:translateY(-50%);z-index:1;width:18px;height:24px;display:grid;place-items:center;cursor:pointer}
+.rowwrap > .rchk:nth-child(1){left:24px}
+.rowwrap > .rchk:nth-child(2){left:44px}
+.rowwrap .row{padding-left:66px}
+.rowwrap.following .row::after{left:108px}
+.rowwrap.hid .tile{opacity:.45}
+.rowwrap.hid .nm{color:var(--n60)}
+.lgrp .lg-h{padding-left:6px}
+/* paging: Page: [n] « ‹ › » */
+.lpg{flex:none;display:flex;align-items:center;justify-content:flex-end;gap:4px;padding:6px var(--s4);border-top:1px solid var(--n20);font-size:11.5px;color:var(--n60)}
+.lpg label{display:flex;align-items:center;gap:6px;margin-right:auto}
+.lpg select{height:26px;border:1px solid var(--n40);border-radius:var(--rx-ctl);padding:0 22px 0 8px;background:var(--n0);font-size:11.5px;color:var(--n100)}
+.lpg .ib{width:26px;height:26px;border:1px solid var(--n30);font-size:14px;line-height:1;color:var(--n70)}
+#lpager:empty{display:none}
+.addq[hidden]{display:none}
+/* Events / Places search bar */
+.lp-bar{flex:none;display:flex;align-items:center;gap:2px}
+.lp-bar .search{flex:1;max-width:none;margin-right:var(--s2)}
+.lp-bar .ib{width:28px;height:28px;flex:none}
+.lp-bar .ib[disabled]{opacity:.35}
+/* Events table */
+.ev-wrap{flex:1;min-height:0;display:flex;flex-direction:column;margin:var(--s3) calc(var(--s4) * -1) 0;border-top:1px solid var(--n20)}
+.ev-scroll{flex:1;min-height:0;overflow:auto}
+.evt,.hlt{width:100%;table-layout:fixed;font-size:12px}
+.evt th,.hlt th{position:sticky;top:0;z-index:1;background:var(--n5);text-align:left;padding:6px 8px;border-bottom:1px solid var(--n20);font-size:11px;font-weight:500;color:var(--n70)}
+.evt th:first-child{width:132px}
+.evt th:nth-child(2){width:32%}
+.evt th:first-child,.evt td:first-child,.hlt th:first-child,.hlt td:first-child{padding-left:var(--s4)}
+.evt td,.hlt td{padding:7px 8px;border-bottom:1px solid var(--n20);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--n90)}
+.evt tbody tr[data-evrow],.hlt tbody tr{cursor:pointer;outline:none}
+.evt tbody tr[data-evrow]:hover td,.hlt tbody tr:hover td{background:var(--n5)}
+.evt tbody tr.on td,.hlt tbody tr.on td{background:var(--a10)}
+.evt tbody tr:focus-visible td,.hlt tbody tr:focus-visible td{box-shadow:inset 0 0 0 2px var(--n90)}
+.evt .sortb{font-size:11px;font-weight:500}
+.evt .sortb.on{color:var(--n100);font-weight:600}
+td.ev-none{white-space:normal;text-align:center;padding:var(--s6) var(--s4) !important;color:var(--n60)}
+/* History */
+.hf{flex:none;display:flex;flex-direction:column;gap:var(--s2)}
+.hf > .tf-sel,.hf > div{width:100%;flex:none}
+.hf-2{display:flex;gap:var(--s2)}
+.hf-2 .tf-sel{flex:1 1 0;min-width:0}
+.hf-range{display:flex;flex-direction:column;gap:6px;padding:var(--s2) var(--s3);border-radius:var(--rx-row);background:var(--n5);border:1px solid var(--n20)}
+.hf-t{display:grid;grid-template-columns:34px minmax(0,1fr) 84px;gap:6px;align-items:center}
+.hf-t label{font-size:11.5px;color:var(--n60)}
+.hf-d{min-width:0;height:30px;padding:0 6px;border-radius:var(--rx-ctl);border:1px solid var(--n40);font-size:12px;background:var(--n0)}
+.hf-acts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:var(--s2)}
+.hf-acts .xp,.hf-acts .xp > .btn{width:100%}
+.hf-acts .btn{justify-content:center;height:30px}
+.hlog{flex:1;min-height:0;display:flex;flex-direction:column;margin:var(--s3) calc(var(--s4) * -1) 0;border-top:1px solid var(--n20)}
+.hlog:empty{display:none}
+.hl-sum{flex:none;display:flex;justify-content:space-between;gap:var(--s3);padding:6px var(--s4);font-size:11px;color:var(--n60)}
+.hl-sum span:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hl-scroll{flex:1;min-height:0;overflow:auto}
+.hlt th:first-child{width:44px}
+.hlt th:nth-child(2){width:128px}
+.hl-i{display:grid;place-items:center;width:20px;height:20px;border-radius:4px;color:var(--n0);font-size:9px;font-weight:700;line-height:1}
+.hl-i svg{width:12px;height:12px}
+.hl-i.start,.hl-i.end{background:var(--g50)}
+.hl-i.park{background:#2F6FEB;font-size:11px}
+.hl-i.drive{background:var(--n60)}
+.hl-i.ev{background:#D9822B}
+/* Places */
+.pl-type{width:100%}
+.pl-type label{flex:1;display:flex;align-items:center;justify-content:center;padding:5px 6px;font-size:11.5px}
+#lp-places .lp-bar{margin-top:var(--s3)}
+.pl-wrap{flex:1;min-height:0;display:flex;flex-direction:column;margin:var(--s3) calc(var(--s4) * -1) 0}
+.pl-head{flex:none;display:grid;grid-template-columns:22px minmax(0,1fr) 20px;align-items:center;gap:var(--s2);padding:6px var(--s4) 6px 10px;background:var(--n5);border-top:1px solid var(--n20);border-bottom:1px solid var(--n20);font-size:11px;font-weight:500;color:var(--n70)}
+.pl-head .lc-cb{width:22px}
+.pl-scroll{flex:1;min-height:0;overflow:auto;padding:2px var(--s4) var(--s3) 10px}
+.pl-none{font-size:12px;color:var(--n60);padding:var(--s5) 0;text-align:center;margin:0}
+.places .lg-h{padding-left:4px}
+.plr{display:grid;grid-template-columns:22px 18px minmax(0,1fr) 26px 26px;gap:var(--s2);align-items:center;padding:2px 0;border-radius:var(--rx-row)}
+.plr:hover{background:var(--n5)}
+.plr.picked{background:var(--a10)}
+.plr input{width:13px;height:13px;margin:0 auto;accent-color:var(--a60);cursor:pointer}
+.pl-sw{display:grid;place-items:center}
+.pl-sw svg{width:15px;height:15px}
+.pl-sw.z{width:13px;height:13px;margin:0 auto;border-radius:3px;border:1.5px solid var(--c);background:color-mix(in srgb,var(--c) 18%,transparent)}
+.pl-nm{min-width:0;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.plr .ib{width:26px;height:26px}
+.plr .ib svg{width:14px;height:14px}
+/* marker / route / zone properties on the map */
+.plpanel{top:var(--gap);left:calc(var(--lw) + var(--gap));width:304px;max-height:calc(100% - var(--gh) - var(--gap) * 2);display:flex;flex-direction:column;border-radius:var(--rx-card);box-shadow:var(--e-float);overflow:hidden}
+.plpanel[hidden]{display:none}
+.maparea.drawing .mapsvg{cursor:crosshair}
+.pp-h{flex:none;display:flex;align-items:center;gap:var(--s2);padding:var(--s2) var(--s3) var(--s2) var(--s4);border-bottom:1px solid var(--n20)}
+.pp-h h3{margin:0;flex:1;font-size:13px;font-weight:600}
+.pp-b{flex:1;min-height:0;overflow:auto;padding:var(--s3) var(--s4);display:flex;flex-direction:column;gap:var(--s2)}
+.pp-r{display:grid;grid-template-columns:96px minmax(0,1fr);gap:var(--s2);align-items:start}
+.pp-r > label{font-size:12px;color:var(--n70);padding-top:7px}
+.pp-c{min-width:0}
+.pp-c > input:not([type=color]),.pp-c > select{width:100%;height:30px;padding:0 8px;border:1px solid var(--n40);border-radius:var(--rx-ctl);font-size:12.5px;background:var(--n0);color:var(--n100)}
+.pp-c > input:focus,.pp-c > select:focus{outline:none;border-color:var(--n90);box-shadow:0 0 0 3px var(--n20)}
+.pp-c > input[type=color]{width:44px;height:28px;padding:1px 2px;border:1px solid var(--n40);border-radius:var(--rx-ctl);background:var(--n0);cursor:pointer}
+.pp-chk{display:flex;align-items:center;gap:8px;padding-left:104px;font-size:12.5px;color:var(--n80);cursor:pointer}
+.pp-chk input{width:14px;height:14px;margin:0;accent-color:var(--a60)}
+.pp-pts{font-size:12px;color:var(--n70);font-variant-numeric:tabular-nums;line-height:1.4}
+.pp-pts strong{color:var(--n100)}
+.pp-pb{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.pp-pb .btn{padding:4px 8px;font-size:11.5px}
+.pp-tip{margin:6px 0 0;font-size:11px;color:var(--n60);line-height:1.4}
+.pp-err{margin:0;font-size:12px;color:var(--r60)}
+.pp-err[hidden]{display:none}
+.pp-f{flex:none;display:flex;justify-content:flex-end;gap:var(--s2);padding:var(--s3) var(--s4);border-top:1px solid var(--n20)}
+.pp-icons{border:1px solid var(--n20);border-radius:var(--rx-row)}
+.pp-tabs{display:flex;border-bottom:1px solid var(--n20)}
+.pp-tabs button{padding:6px 12px;font-size:12px;color:var(--n70);border-bottom:2px solid transparent;margin-bottom:-1px}
+.pp-tabs button.on{color:var(--n100);font-weight:600;border-bottom-color:var(--n100)}
+.pp-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;padding:8px}
+.pp-ic{height:28px;display:grid;place-items:center;border-radius:var(--rx-ctl);border:1px solid transparent}
+.pp-ic svg{width:18px;height:18px}
+.pp-ic:hover{background:var(--n5)}
+.pp-ic.on{border-color:var(--n90);background:var(--n5)}
+.pp-none{margin:0;padding:10px;font-size:12px;color:var(--n60)}
+/* groups window + yes/cancel */
+.pg-body{padding:0}
+.pg-body .set-table{border:0;border-radius:0}
+.pg-foot{flex-wrap:wrap;gap:var(--s3)}
+.pg-tools,.pg-nav{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--n70)}
+.pg-tools .ib,.pg-nav .ib{border:1px solid var(--n30);font-size:12px;color:var(--n70)}
+.pg-nav select{height:28px;border:1px solid var(--n40);border-radius:var(--rx-ctl);padding:0 22px 0 8px;background:var(--n0);font-size:12px;margin-left:4px}
+.pg-view{font-size:12px;color:var(--n60)}
+.cf-sheet{width:min(400px,100%)}
+.cf-t{margin:0;font-size:13px;color:var(--n80);line-height:1.5}
+/* row menu: Show history opens its periods underneath */
+.vm-chev{margin-left:auto;display:grid;place-items:center;color:var(--n50)}
+.vm-chev svg{width:12px;height:12px;transition:transform .15s}
+.vm-chev.open svg{transform:rotate(90deg)}
+.vm-i.vm-sub{display:block;width:100%;text-align:left;padding:6px 10px 6px 40px;font-size:12.5px}
+/* Edit asset: Main · Icon tabs, icon picker */
+.af-tabs{flex:none;padding:0 var(--s5)}
+.ic-pick{display:flex;align-items:center;gap:8px;width:100%;height:38px;padding:0 10px;border:1px solid var(--n40);border-radius:var(--rx-ctl);background:var(--n0);font-size:13px;color:var(--n100);text-align:left}
+.ic-pick:hover{border-color:var(--n50)}
+.ic-pick > svg:first-child,.ic-pick > img{width:20px;height:20px;flex:none;color:var(--n80);object-fit:contain}
+.ic-pick span{flex:1;min-width:0}
+.ic-pick > svg:last-child{width:14px;height:14px;flex:none;color:var(--n60)}
+.tailc{display:flex;gap:8px}
+.f .tailc input[type=color]{width:52px;flex:none;padding:2px 4px;cursor:pointer}
+.f .tailc input.mono{flex:1;text-transform:uppercase}
+/* windows opened from another window sit above it */
+#icmodal,#cfmodal{z-index:70}
+.ic-sheet{width:min(560px,100%)}
+.ic-body{gap:var(--s3)}
+.ic-h{font-size:12px;font-weight:600;color:var(--n80)}
+.ic-hc{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);margin-top:var(--s2)}
+.ic-acts{display:flex;gap:6px}
+.ic-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px}
+.ic-b{width:100%;height:44px;display:grid;place-items:center;border:1px solid var(--n20);border-radius:var(--rx-ctl);background:var(--n0);color:var(--n80)}
+.ic-b:hover{border-color:var(--n50)}
+.ic-b.on{border-color:var(--a60);background:var(--a10);color:var(--a70)}
+.ic-b svg{width:22px;height:22px}
+.ic-b img{width:24px;height:24px;object-fit:contain}
+.ic-cw{position:relative}
+.ic-del{position:absolute;top:-6px;right:-6px;width:18px;height:18px;border-radius:50%;background:var(--n90);color:var(--n0);font-size:12px;line-height:1;display:grid;place-items:center}
+.ic-none{margin:0;font-size:12px;color:var(--n60)}
+.tile img.cico,.d-tile img.cico{width:18px;height:18px;object-fit:contain}
+/* tooltips for icon buttons */
+.itip{position:fixed;z-index:200;pointer-events:none;padding:4px 8px;border-radius:var(--rx-tag);background:var(--n90);color:var(--n0);font-size:11.5px;font-weight:500;line-height:1.35;white-space:nowrap;opacity:0;transform:translateY(-2px);transition:opacity .12s,transform .12s}
+.itip.on{opacity:1;transform:none}
 </style>
 </head>
 <body>
@@ -2123,6 +2316,40 @@ input.pk-open{border-color:var(--n90) !important;box-shadow:0 0 0 3px var(--n20)
 <symbol id="i-graph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="m4 16 4.5-6 4 3.5L20 5"/></symbol>
 <symbol id="i-history" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3 4v4.5h4.5"/><path d="M12 8v4.5l3 1.8"/></symbol>
 <symbol id="i-eraser" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m8 20-4.3-4.3a1.6 1.6 0 0 1 0-2.3L13.4 3.7a1.6 1.6 0 0 1 2.3 0l4.6 4.6a1.6 1.6 0 0 1 0 2.3L10.6 20Z"/><path d="M8 20h12M9 8l7 7"/></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 3.5V8h4.5"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 20.5V16h-4.5"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9.9 5.7a9.6 9.6 0 0 1 2.1-.2c6 0 9.5 6.5 9.5 6.5a16 16 0 0 1-2.6 3.4M6.6 6.6A15.6 15.6 0 0 0 2.5 12s3.5 6.5 9.5 6.5a9 9 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3.5 3.5 20.5 20.5"/></symbol>
+<symbol id="i-window" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5"/><path d="M3 8.5h18"/><path d="M15 20.5l5.5-5.5M16 15h4.5v4.5"/></symbol>
+<symbol id="i-person" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.8" r="2.3"/><path d="M9.5 21v-5.5L8 15v-4.5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2V15l-1.5.5V21"/></symbol>
+<symbol id="i-arrow-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m6 11 6-6 6 6"/></symbol>
+<!-- asset icons: Lucide (lucide.dev), ISC licence -->
+<symbol id="ai-smartphone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2" ry="2" /><path d="M12 18h.01" /></symbol>
+<symbol id="ai-tablet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="20" x="4" y="2" rx="2" ry="2" /><line x1="12" x2="12.01" y1="18" y2="18" /></symbol>
+<symbol id="ai-car" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2" /><circle cx="7" cy="17" r="2" /><path d="M9 17h6" /><circle cx="17" cy="17" r="2" /></symbol>
+<symbol id="ai-car-front" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m21 8-2 2-1.5-3.7A2 2 0 0 0 15.646 5H8.4a2 2 0 0 0-1.903 1.257L5 10 3 8" /><path d="M7 14h.01" /><path d="M17 14h.01" /><rect width="18" height="8" x="3" y="10" rx="2" /><path d="M5 18v2" /><path d="M19 18v2" /></symbol>
+<symbol id="ai-car-taxi-front" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2h4" /><path d="m21 8-2 2-1.5-3.7A2 2 0 0 0 15.646 5H8.4a2 2 0 0 0-1.903 1.257L5 10 3 8" /><path d="M7 14h.01" /><path d="M17 14h.01" /><rect width="18" height="8" x="3" y="10" rx="2" /><path d="M5 18v2" /><path d="M19 18v2" /></symbol>
+<symbol id="ai-ambulance" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 10H6" /><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" /><pathd="M19 18h2a1 1 0 0 0 1-1v-3.28a1 1 0 0 0-.684-.948l-1.923-.641a1 1 0 0 1-.578-.502l-1.539-3.076A1 1 0 0 0 16.382 8H14" /><path d="M8 8v4" /><path d="M9 18h6" /><circle cx="17" cy="18" r="2" /><circle cx="7" cy="18" r="2" /></symbol>
+<symbol id="ai-truck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" /><path d="M15 18H9" /><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14" /><circle cx="17" cy="18" r="2" /><circle cx="7" cy="18" r="2" /></symbol>
+<symbol id="ai-bus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6v6" /><path d="M15 6v6" /><path d="M2 12h19.6" /><path d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3" /><circle cx="7" cy="18" r="2" /><path d="M9 18h5" /><circle cx="16" cy="18" r="2" /></symbol>
+<symbol id="ai-bus-front" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6 2 7" /><path d="M10 6h4" /><path d="m22 7-2-1" /><rect width="16" height="16" x="4" y="3" rx="2" /><path d="M4 11h16" /><path d="M8 15h.01" /><path d="M16 15h.01" /><path d="M6 19v2" /><path d="M18 21v-2" /></symbol>
+<symbol id="ai-caravan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 19V9a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v8a2 2 0 0 0 2 2h2" /><path d="M2 9h3a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1H2" /><path d="M22 17v1a1 1 0 0 1-1 1H10v-9a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v9" /><circle cx="8" cy="19" r="2" /></symbol>
+<symbol id="ai-tractor" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m10 11 11 .9a1 1 0 0 1 .8 1.1l-.665 4.158a1 1 0 0 1-.988.842H20" /><path d="M16 18h-5" /><path d="M18 5a1 1 0 0 0-1 1v5.573" /><path d="M3 4h8.129a1 1 0 0 1 .99.863L13 11.246" /><path d="M4 11V4" /><path d="M7 15h.01" /><path d="M8 10.1V4" /><circle cx="18" cy="18" r="2" /><circle cx="7" cy="15" r="5" /></symbol>
+<symbol id="ai-forklift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12H5a2 2 0 0 0-2 2v5" /><circle cx="13" cy="19" r="2" /><circle cx="5" cy="19" r="2" /><path d="M8 19h3m5-17v17h6M6 12V7c0-1.1.9-2 2-2h3l5 5" /></symbol>
+<symbol id="ai-construction" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="8" rx="1" /><path d="M17 14v7" /><path d="M7 14v7" /><path d="M17 3v3" /><path d="M7 3v3" /><path d="M10 14 2.3 6.3" /><path d="m14 6 7.7 7.7" /><path d="m8 6 8 8" /></symbol>
+<symbol id="ai-bike" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="18.5" cy="17.5" r="3.5" /><circle cx="5.5" cy="17.5" r="3.5" /><circle cx="15" cy="5" r="1" /><path d="M12 17.5V14l-3-3 4-3 2 3h2" /></symbol>
+<symbol id="ai-tram-front" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="16" x="4" y="3" rx="2" /><path d="M4 11h16" /><path d="M12 3v8" /><path d="m8 19-2 3" /><path d="m18 22-2-3" /><path d="M8 15h.01" /><path d="M16 15h.01" /></symbol>
+<symbol id="ai-train-front" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3.1V7a4 4 0 0 0 8 0V3.1" /><path d="m9 15-1-1" /><path d="m15 15 1-1" /><path d="M9 19c-2.8 0-5-2.2-5-5v-4a8 8 0 0 1 16 0v4c0 2.8-2.2 5-5 5Z" /><path d="m8 19-2 3" /><path d="m16 19 2 3" /></symbol>
+<symbol id="ai-shopping-cart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1" /><circle cx="19" cy="21" r="1" /><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12" /></symbol>
+<symbol id="ai-container" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 7.7c0-.6-.4-1.2-.8-1.5l-6.3-3.9a1.72 1.72 0 0 0-1.7 0l-10.3 6c-.5.2-.9.8-.9 1.4v6.6c0 .5.4 1.2.8 1.5l6.3 3.9a1.72 1.72 0 0 0 1.7 0l10.3-6c.5-.3.9-1 .9-1.5Z" /><path d="M10 21.9V14L2.1 9.1" /><path d="m10 14 11.9-6.9" /><path d="M14 19.8v-8.1" /><path d="M18 17.5V9.4" /></symbol>
+<symbol id="ai-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" /></symbol>
+<symbol id="ai-person-standing" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="1" /><path d="m9 20 3-6 3 6" /><path d="m6 8 6 2 6-2" /><path d="M12 10v4" /></symbol>
+<symbol id="ai-hard-hat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 10V5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v5" /><path d="M14 6a6 6 0 0 1 6 6v3" /><path d="M4 15v-3a6 6 0 0 1 6-6" /><rect x="2" y="15" width="20" height="4" rx="1" /></symbol>
+<symbol id="ai-ship" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10.189V14" /><path d="M12 2v3" /><path d="M19 13V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6" /><path d="M19.38 20A11.6 11.6 0 0 0 21 14l-8.188-3.639a2 2 0 0 0-1.624 0L3 14a11.6 11.6 0 0 0 2.81 7.76" /><path d="M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1s1.2 1 2.5 1c2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1" /></symbol>
+<symbol id="ai-sailboat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 18H2a4 4 0 0 0 4 4h12a4 4 0 0 0 4-4Z" /><path d="M21 14 10 2 3 14h18Z" /><path d="M10 2v16" /></symbol>
+<symbol id="ai-plane" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z" /></symbol>
+<symbol id="ai-cable-car" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3h.01" /><path d="M14 2h.01" /><path d="m2 9 20-5" /><path d="M12 12V6.5" /><rect width="16" height="10" x="4" y="12" rx="3" /><path d="M9 12v5" /><path d="M15 12v5" /><path d="M4 17h16" /></symbol>
+<symbol id="ai-rocket" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z" /><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z" /><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0" /><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" /></symbol>
+<symbol id="ai-satellite" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 7 9 3 5 7l4 4" /><path d="m17 11 4 4-4 4-4-4" /><path d="m8 12 4 4 6-6-4-4Z" /><path d="m16 8 3-3" /><path d="M9 21a6 6 0 0 0-6-6" /></symbol>
 </svg>
 
 <!-- ======================= sign in ======================= -->
@@ -2188,7 +2415,7 @@ input.pk-open{border-color:var(--n90) !important;box-shadow:0 0 0 3px var(--n20)
       </div>
       <div class="field">
         <label for="lg-pass">Password</label>
-        <input id="lg-pass" type="password" value="demodemo" autocomplete="current-password">
+        <input id="lg-pass" type="password" value="fleet2026" autocomplete="current-password">
       </div>
       <div class="login-aux">
         <label class="remember"><input type="checkbox" checked> Keep me signed in</label>
@@ -2202,7 +2429,7 @@ input.pk-open{border-color:var(--n90) !important;box-shadow:0 0 0 3px var(--n20)
         <p class="lg-regmsg" id="lg-regmsg" role="status"></p>
         <div class="lg-regacts"><button type="button" class="btn btn-quiet" data-lg="back">Back to sign in</button><button type="button" class="btn btn-primary" data-lg="create">Create account</button></div>
       </div>
-      <p class="login-foot">Demo build r37 — any credentials will work.</p>
+      <p class="login-foot">Demo build r40 — any credentials will work.</p>
     </div>
   </div>
 </section>
@@ -2234,28 +2461,31 @@ input.pk-open{border-color:var(--n90) !important;box-shadow:0 0 0 3px var(--n20)
           <div class="ltabs-in" id="ltabs" role="tablist" aria-label="Fleet views"></div>
           <button class="lhbtn" id="hidelist" aria-label="Collapse panel" title="Collapse panel"><svg><use href="#i-panel"/></svg></button>
         </div>
-        <!-- search + group apply to all three tabs; status chips only to Vehicles -->
-        <div class="list-top">
+        <!-- Assets tab only: status chips + export, then search · add · share position · refresh · asset details -->
+        <div class="list-top" id="listtop">
+          <div class="lt-chips"><div class="segs" id="segs" role="group" aria-label="Filter by status"></div><span class="xp" id="axp"></span></div>
           <div class="lq-row">
             <div class="search">
               <svg><use href="#i-search"/></svg>
-              <input id="q" type="search" placeholder="Search name, registration or IMEI" autocomplete="off">
+              <input id="q" type="search" placeholder="Name or IMEI" autocomplete="off" aria-label="Search name or IMEI">
             </div>
-            <select class="sel" id="gsel" aria-label="Filter by group"></select>
             <!-- green + : add an asset to this account (Name + IMEI) -->
             <button class="addq" id="addq" title="Add asset" aria-label="Add asset"><svg><use href="#i-plus"/></svg></button>
+            <button class="ib" id="lshare" title="Share position" aria-label="Share position"><svg><use href="#i-share"/></svg></button>
+            <button class="ib" id="lrefresh" title="Refresh" aria-label="Refresh list"><svg><use href="#i-refresh"/></svg></button>
+            <button class="ib" id="ldetails" title="Asset details" aria-label="Asset details"><svg><use href="#i-menu"/></svg></button>
           </div>
-          <div class="segs" id="segs" role="group" aria-label="Filter by status"></div>
         </div>
         <div class="lpane" id="lp-assets" role="tabpanel">
-          <div class="list-head">
-            <div class="lh"><span class="lt" id="listcount">—</span><span class="ls" id="listsub"></span><button class="lnk lg-all" id="lgall" hidden>Collapse all</button></div>
-            <div class="mix" id="mix"></div>
-            <div class="mix-key" id="mixkey"></div>
-          </div>
+          <!-- collapse groups · show all on map · follow all · sortable columns -->
+          <div class="lcols" id="lcols"></div>
           <div class="rows" id="rows"></div>
+          <div id="lpager"></div>
         </div>
         <div class="lpane fleet" id="lp-fleet" role="tabpanel" hidden></div>
+        <!-- Places: markers, routes and zones -->
+        <div class="lpane fleet places" id="lp-places" role="tabpanel" hidden></div>
+        <input type="file" id="pl-file" accept=".plc" hidden>
       </div>
       <div class="rail" id="lrail"></div>
     </aside>
@@ -2263,6 +2493,8 @@ input.pk-open{border-color:var(--n90) !important;box-shadow:0 0 0 3px var(--n20)
     <div class="maparea" id="maparea">
       <div id="mapslot"></div>
       <div class="mapctl followpill" id="followpill" hidden></div>
+      <!-- marker / route / zone properties while adding or editing one: clicks on the map add its points -->
+      <div class="mapctl plpanel" id="plpanel" role="dialog" aria-label="Place properties" hidden></div>
       <div class="mapctl maptools">
         <button aria-label="Map layers" title="Map layers" id="layersbtn" aria-haspopup="true" aria-expanded="false"><svg><use href="#i-layers"/></svg></button>
         <button aria-label="Zoom in" title="Zoom in" id="zin"><svg><use href="#i-plus"/></svg></button>
@@ -2378,6 +2610,35 @@ input.pk-open{border-color:var(--n90) !important;box-shadow:0 0 0 3px var(--n20)
 <!-- ADD / EDIT ASSET: rendered by renderAF() -->
 <div class="modal" id="amodal" role="dialog" aria-modal="true" aria-labelledby="ahead">
   <div class="sheet form" id="asheet"></div>
+</div>
+
+<!-- ASSET DETAILS: every field of every asset, column picker -->
+<div class="modal" id="odmodal" role="dialog" aria-modal="true" aria-labelledby="odhead">
+  <div class="sheet wide od-sheet">
+    <div class="sheet-head">
+      <span class="sheet-ico"><svg><use href="#i-grid"/></svg></span>
+      <div style="flex:1"><h2 id="odhead">Asset details</h2></div>
+      <button class="d-close" data-od="close" aria-label="Close"><svg><use href="#i-close"/></svg></button>
+    </div>
+    <div class="od-body">
+      <div class="od-bar" id="odbar"></div>
+      <div class="set-table od-grid" id="odtable"></div>
+      <div id="odpager"></div>
+    </div>
+  </div>
+</div>
+
+<!-- SELECT ICON (Edit asset → Icon): renderIconPicker() -->
+<div class="modal" id="icmodal" role="dialog" aria-modal="true" aria-labelledby="ichead">
+  <div class="sheet form ic-sheet" id="icsheet"></div>
+</div>
+<!-- YES / CANCEL: confirmBox() -->
+<div class="modal" id="cfmodal" role="alertdialog" aria-modal="true" aria-labelledby="cfhead">
+  <div class="sheet form cf-sheet" id="cfsheet"></div>
+</div>
+<!-- PLACE GROUPS: rendered by renderPg() -->
+<div class="modal" id="pgmodal" role="dialog" aria-modal="true" aria-labelledby="pghead">
+  <div class="sheet form" id="pgsheet"></div>
 </div>
 
 <div class="ftip" id="ftip" role="tooltip"><b id="ftip-v"></b><span id="ftip-k"></span></div>
@@ -2789,19 +3050,26 @@ function marker(a, selected){
   return markerShape(a, selected);
 }
 function markerShape(a, selected){
-  const x = px(a), y = py(a);
+  const x = px(a), y = py(a), c = arrowCol(a);
   const halo = selected ? '<circle cx="'+x+'" cy="'+y+'" r="16" fill="#E35D68" opacity=".16"/>' : '';
+  /* Edit asset → Icon → Shown icon on map = Icon: the picked icon in a ring of the state colour */
+  if(a.mapIcon === "icon"){
+    const cu = customIcon(a.icon), ring = a.alarm ? '<circle cx="'+x+'" cy="'+y+'" r="15" fill="none" stroke="#C8253A" stroke-width="2.2"/>' : '';
+    return halo + ring + '<circle cx="'+x+'" cy="'+y+'" r="11" fill="#FFFFFF" stroke="'+c+'" stroke-width="2.4"'+(a.s === "offline" ? ' stroke-dasharray="3 2.4"' : '')+'/>'+
+      (cu ? '<image href="'+cu.url+'" x="'+(x - 7)+'" y="'+(y - 7)+'" width="14" height="14"/>'
+          : '<use href="#'+(a.icon || kindIcon(a.kind))+'" x="'+(x - 7)+'" y="'+(y - 7)+'" width="14" height="14" style="color:#3B454E"/>');
+  }
   if(a.s === "offline")
-    return halo + '<circle cx="'+x+'" cy="'+y+'" r="6.5" fill="#FFFFFF" stroke="'+PREFS.colOff+'" stroke-width="2.2" stroke-dasharray="3 2.4"/>';
+    return halo + '<circle cx="'+x+'" cy="'+y+'" r="6.5" fill="#FFFFFF" stroke="'+c+'" stroke-width="2.2" stroke-dasharray="3 2.4"/>';
   if(a.s === "parked"){
     const ring = a.alarm ? '<circle cx="'+x+'" cy="'+y+'" r="12" fill="none" stroke="#C8253A" stroke-width="2.2"/>' : '';
-    if(isIdle(a)) return halo + ring + '<circle cx="'+x+'" cy="'+y+'" r="7.5" fill="'+PREFS.colIdle+'" stroke="#FFFFFF" stroke-width="2"/>'+
+    if(isIdle(a)) return halo + ring + '<circle cx="'+x+'" cy="'+y+'" r="7.5" fill="'+c+'" stroke="#FFFFFF" stroke-width="2"/>'+
       '<circle cx="'+x+'" cy="'+y+'" r="2.4" fill="#FFFFFF"/>';
-    return halo + ring + '<circle cx="'+x+'" cy="'+y+'" r="7" fill="'+PREFS.colParked+'" stroke="#FFFFFF" stroke-width="2"/>';
+    return halo + ring + '<circle cx="'+x+'" cy="'+y+'" r="7" fill="'+c+'" stroke="#FFFFFF" stroke-width="2"/>';
   }
   return halo +
     '<circle cx="'+x+'" cy="'+y+'" r="8.5" fill="#FFFFFF"/>'+
-    '<circle cx="'+x+'" cy="'+y+'" r="6.8" fill="'+PREFS.colMoving+'"/>'+
+    '<circle cx="'+x+'" cy="'+y+'" r="6.8" fill="'+c+'"/>'+
     '<path d="M'+x+' '+(y-3.8)+' L'+(x+3)+' '+(y+3.1)+' L'+x+' '+(y+1.4)+' L'+(x-3)+' '+(y+3.1)+' Z" fill="#FFFFFF" transform="rotate('+a.ang+' '+x+' '+y+')"/>';
 }
 /* route of a trip on the schematic map, as map-space points.
@@ -2868,7 +3136,7 @@ function kmlShapes(){
 }
 /* how much the map is magnified: markers are counter-scaled so they keep their size */
 const following = () => { const f = st.follow; return !!f && f.s !== "pending" && f.s !== "offline" && st.trip === null; };
-const mapScale = () => following() ? Math.max(2, st.zoom || 1) : (st.zoom || 1);
+const mapScale = () => st.followAll ? 1 : following() ? Math.max(2, st.zoom || 1) : (st.zoom || 1);
 function mapView(){
   const z = mapScale();
   if(z <= 1) return '0 0 '+VW+' '+VH;
@@ -2895,13 +3163,17 @@ function toggleLayers(open){
 }
 function renderMap(){
   const list = visible(), sel = st.sel;
-  let g = kmlShapes();
+  let g = kmlShapes() + placeShapes();
+  /* History → Show: every drive of the period stays on the map until Hide */
+  if(st.hShown && st.hA) [...new Set(st.hKeys)].forEach(k => { if(!(sel === st.hA && st.trip === k)) g += tripPath(st.hA, k); });
   if(sel && st.trip !== null) g += tripPath(sel, st.trip);
-  /* an asset with no packet yet has no position, so nothing to plot */
-  list.forEach(a=>{ if(a !== sel && a.s !== "pending") g += marker(a,false); });
+  /* tails behind moving assets (Edit asset → Icon → Tail) */
+  list.forEach(a=>{ if(a.s === "moving" && !st.hide.has(a.imei)) g += tailShape(a); });
+  /* an asset with no packet yet has no position, so nothing to plot; hidden ones are left off */
+  list.forEach(a=>{ if(a !== sel && a.s !== "pending" && !st.hide.has(a.imei)) g += marker(a,false); });
   if(sel && sel.s !== "pending" && list.indexOf(sel) !== -1) g += marker(sel,true);
   /* pin for the event picked in the fleet Events tab */
-  if(st.evPin && st.ltab === "events"){
+  if(st.evPin && (st.ltab === "events" || st.ltab === "history")){
     const ep = st.evPin, c = EV_COL[ep.sev] || "#3B454E";
     g += '<g transform="translate('+ep.x.toFixed(1)+' '+ep.y.toFixed(1)+')" style="pointer-events:none">'+
          '<circle r="20" fill="'+c+'" opacity=".14"/><path d="M0 0 C-7 -9 -10 -13 -10 -18 A10 10 0 1 1 10 -18 C10 -13 7 -9 0 0Z" fill="'+c+'" stroke="#FFFFFF" stroke-width="2"/>'+
@@ -2920,7 +3192,11 @@ function renderMap(){
   if(f){
     fp.hidden = false;
     fp.innerHTML = '<i></i><span>Following '+esc(f.n)+'</span><button data-act="unfollow">Stop</button>';
+  } else if(st.followAll){
+    fp.hidden = false;
+    fp.innerHTML = '<i></i><span>Following all assets</span><button data-act="unfollow">Stop</button>';
   } else { fp.hidden = true; fp.innerHTML = ""; }
+  if(PL.form) fp.hidden = true;
   placePlayback();
 }
 function renderTripBanner(){
@@ -2936,25 +3212,22 @@ function renderTripBanner(){
 
 /* ---------------- strip ---------------- */
 function renderGroupSelect(){
-  const sel = $("#gsel");
+  const sel = $("#gsel"); if(!sel) return;
   if(st.group !== "all" && st.group !== "Ungrouped" && GROUPS.indexOf(st.group) === -1) st.group = "all";
   sel.innerHTML = ["all"].concat(GROUPS, ["Ungrouped"]).map(o=>
     '<option value="'+esc(o)+'">'+(o==="all"?esc(T("All groups")):esc(o))+'</option>').join("")
     + '<option disabled>──────────</option><option value="__manage">Manage groups…</option>';
   sel.value = st.group;
 }
-/* status chips. Idle, Expired and New only appear when a vehicle is in them */
+/* status chips: All · Moving · Idle · Parked · Offline · Expired, always shown */
 function statusDefs(c){
-  const d = [["all","All",c.total,""],["moving","Moving",c.moving,"background:var(--c-mov)"]];
-  if(c.idle) d.push(["idle","Idle",c.idle,"background:var(--c-idle)"]);
-  d.push(["parked","Parked",c.parked,"background:var(--c-par)"], ["offline","Offline",c.offline,"border:1.5px solid var(--c-par)"]);
-  if(c.expired) d.push(["expired","Expired",c.expired,"border:1.5px solid var(--r50);background:var(--r10)"]);
-  if(c.pending) d.push(["pending","New",c.pending,"border:1.5px dashed var(--n50)"]);
-  return d;
+  return [["all","All",c.total,""],["moving","Moving",c.moving,"background:var(--c-mov)"],["idle","Idle",c.idle,"background:var(--c-idle)"],
+    ["parked","Parked",c.parked,"background:var(--c-par)"],["offline","Offline",c.offline,"border:1.5px solid var(--c-par)"],
+    ["expired","Expired",c.expired,"border:1.5px solid var(--r50);background:var(--r10)"]];
 }
 function renderStrip(){
   const c = counts(ASSETS);
-  if((st.filter === "pending" && !c.pending) || (st.filter === "idle" && !c.idle) || (st.filter === "expired" && !c.expired)) st.filter = "all";
+  if(st.filter === "pending") st.filter = "all";
   $("#segs").innerHTML = statusDefs(c).map(d=>
     '<button class="seg'+(st.filter===d[0]?" on":"")+'" data-filter="'+d[0]+'" title="'+esc(T(d[1]))+' ('+d[2]+')">'+
     (d[3] ? '<i style="'+d[3]+'"></i>' : '')+
@@ -2968,47 +3241,33 @@ function renderStrip(){
 
 /* ---------------- fleet list ---------------- */
 function renderList(){
-  const list = visible(), c = counts(list);
-  $("#listcount").textContent = list.length + (list.length===1 ? " asset" : " assets");
-  $("#listsub").textContent = c.offline ? c.offline + " offline" : "all online";
-  const tot = Math.max(1, c.total);
-  $("#mix").innerHTML =
-    (c.moving  ? '<span class="m-mov" style="width:'+(c.moving/tot*100)+'%"></span>'  : '')+
-    (c.idle    ? '<span class="m-idl" style="width:'+(c.idle/tot*100)+'%"></span>'    : '')+
-    (c.parked  ? '<span class="m-par" style="width:'+(c.parked/tot*100)+'%"></span>'  : '')+
-    (c.offline ? '<span class="m-off" style="width:'+(c.offline/tot*100)+'%"></span>' : '')+
-    (c.pending ? '<span class="m-new" style="width:'+(c.pending/tot*100)+'%"></span>' : '');
-  $("#mixkey").innerHTML =
-    '<span><i style="background:var(--c-mov)"></i>'+c.moving+' moving</span>'+
-    (c.idle ? '<span><i style="background:var(--c-idle)"></i>'+c.idle+' idle</span>' : '')+
-    '<span><i style="background:var(--c-par)"></i>'+c.parked+' parked</span>'+
-    '<span><i style="background:var(--c-off)"></i>'+c.offline+' offline</span>'+
-    (c.pending ? '<span><i style="border:1px dashed var(--n50)"></i>'+c.pending+' new</span>' : '');
-
+  const list = sortAssets(visible());
+  renderLCols(list); renderAssetExport();
   if(!list.length){
     const digits = /^\d{6,15}$/.test(st.q);
     $("#rows").innerHTML = '<div class="row-empty">'+
       (digits ? 'No asset with this IMEI.' : 'No assets match.<br>Clear the search or pick another group.')+
       '<br><button class="btn btn-quiet" data-add="'+(digits?esc(st.q):'')+'">'+ico("i-plus")+
       (digits ? 'Add it as an asset' : 'Add asset')+'</button></div>';
+    $("#lpager").innerHTML = "";
     return;
   }
   const grouped = st.group === "all" && GROUPS.length > 0;
-  const all = $("#lgall");
-  if(all){ all.hidden = !grouped || !!st.q;
-    const shutAll = groupKeys(list).every(k => st.gshut.has(k));
-    all.textContent = shutAll ? "Expand all" : "Collapse all"; all.dataset.all = shutAll ? "open" : "shut"; }
+  /* paging runs over the list in display order (group by group) */
+  const ord = grouped ? groupKeys(list).reduce((o, k)=> o.concat(list.filter(a => (a.g || "Ungrouped") === k)), []) : list;
+  const P = pageOf(ord, "assets");
+  $("#lpager").innerHTML = pagerHTML("assets", P);
   if(grouped){
-    $("#rows").innerHTML = groupKeys(list).map(k=>{
-      const rows = list.filter(a => (a.g || "Ungrouped") === k), shut = st.gshut.has(k) && !st.q;
-      const cm = counts(rows);
+    $("#rows").innerHTML = groupKeys(P.rows).map(k=>{
+      const all = list.filter(a => (a.g || "Ungrouped") === k), rows = P.rows.filter(a => (a.g || "Ungrouped") === k), shut = st.gshut.has(k) && !st.q;
+      const cm = counts(all);
       return '<div class="lgrp'+(shut ? " shut" : "")+'"><button class="lg-h" data-lgrp="'+esc(k)+'" aria-expanded="'+!shut+'">'+ico("i-chev")+
-        '<span class="lg-n">'+esc(k)+'</span><span class="lg-c">'+(cm.moving ? '<i style="background:var(--c-mov)"></i>'+cm.moving+' · ' : '')+rows.length+'</span></button>'+
+        '<span class="lg-n">'+esc(k)+'</span><span class="lg-c">'+(cm.moving ? '<i style="background:var(--c-mov)"></i>'+cm.moving+' · ' : '')+all.length+'</span></button>'+
         (shut ? '' : rows.map(rowHTML).join(""))+'</div>';
     }).join("");
     return;
   }
-  $("#rows").innerHTML = list.map(rowHTML).join("");
+  $("#rows").innerHTML = P.rows.map(rowHTML).join("");
 }
 /* group order: as set up in Settings, then vehicles with no group */
 function groupKeys(list){
@@ -3032,8 +3291,13 @@ function rowHTML(a){
     const rv = pend ? "New" : a.s === "moving" ? fS(a.spd) : (a.s === "parked" ? a.dur : ago(a.ago).replace(" ago",""));
     const rk = pend ? "no packet yet" : a.s === "moving" ? sU() : isIdle(a) ? "idling" : (a.s === "parked" ? "stopped" : "offline");
     /* the row and its ⋯ button are siblings: a button can't hold another button */
-    return '<div class="rowwrap'+(st.follow===a?" following":"")+'"><button class="row'+(st.sel===a?" on":"")+(a.alarm?" alarm":"")+'" data-idx="'+i+'">'+
-      '<span class="tile">'+ico(kindIcon(a.kind))+'<span class="st" style="'+dot+'"></span></span>'+
+    const hid = st.hide.has(a.imei), fol = st.follow === a, noFollow = pend || a.s === "offline";
+    /* show on map · follow, then the row itself */
+    return '<div class="rowwrap'+(fol?" following":"")+(hid?" hid":"")+'">'+
+      '<label class="rchk" title="'+(hid?"Show on map":"Hide from map")+'"><input type="checkbox" data-vis="'+i+'"'+(hid?"":" checked")+(pend?" disabled":"")+' aria-label="Show '+esc(a.n)+' on map"></label>'+
+      '<label class="rchk" title="'+(fol?"Stop following":"Follow on map")+'"><input type="checkbox" data-fol="'+i+'"'+(fol?" checked":"")+(noFollow?" disabled":"")+' aria-label="Follow '+esc(a.n)+' on map"></label>'+
+      '<button class="row'+(st.sel===a?" on":"")+(a.alarm?" alarm":"")+'" data-idx="'+i+'">'+
+      '<span class="tile">'+assetIco(a)+'<span class="st" style="'+dot+'"></span></span>'+
       '<span style="min-width:0"><span class="nm">'+esc(a.n)+'</span>'+
       '<span class="sub">'+(isExpired(a) ? '<span class="xtag">Expired</span>' : '')+esc(rowLine(a))+'</span></span>'+
       '<span class="rt"><span class="rv">'+esc(String(rv))+'</span><span class="rk">'+rk+'</span>'+(pend?'':stateIcons(a))+'</span>'+
@@ -3046,11 +3310,11 @@ function statusDot(a){
 }
 /* collapsed list: expand, search, the status filters as dots, then one tile per vehicle */
 function renderRail(){
-  const c = counts(ASSETS), list = visible();
+  const c = counts(ASSETS), list = sortAssets(visible());
   const f = (k, label, n, dot) => '<button class="rail-btn'+(st.filter===k?" on":"")+'" data-filter="'+k+'" title="'+label+' ('+n+')" aria-label="'+label+', '+n+'">'+
     dot+'<span class="rb-n">'+n+'</span></button>';
   const nAl = openAlerts().length;
-  const tabs = [["vehicles","Assets","i-car"],["events","Events","i-bell"],["history","History","i-route"]].map(t=>
+  const tabs = [["vehicles","Assets","i-car"],["events","Events","i-bell"],["places","Places","i-zone"],["history","History","i-route"]].map(t=>
     '<button class="rail-btn rail-tab'+(st.ltab === t[0] ? " on" : "")+'" data-rltab="'+t[0]+'" title="'+t[1]+'" aria-label="'+t[1]+'">'+ico(t[2])+
     (t[0] === "events" && nAl ? '<span class="rb-n hot">'+nAl+'</span>' : '')+'</button>').join("");
   if(st.ltab !== "vehicles"){
@@ -3068,7 +3332,7 @@ function renderRail(){
     '<span class="rail-sep"></span>'+
     '<div class="rail-list">'+ list.map(a=>
       '<button class="rail-v'+(st.sel===a?" on":"")+(a.alarm?" alarm":"")+'" data-idx="'+ASSETS.indexOf(a)+'" data-tv="'+esc(a.n)+'" data-tk="'+esc(isIdle(a) ? "Idling" : statusLabel(a.s))+'" aria-label="'+esc(a.n)+'">'+
-        '<span class="tile">'+ico(kindIcon(a.kind))+'<span class="st" style="'+statusDot(a)+'"></span></span></button>').join("")+
+        '<span class="tile">'+assetIco(a)+'<span class="st" style="'+statusDot(a)+'"></span></span></button>').join("")+
     '</div>';
 }
 
@@ -3350,7 +3614,7 @@ function detailHead(a){
         '<button class="dp-x" data-act="dismiss" aria-label="Dismiss alert">'+ico("i-close")+'</button></div>'
     : '';
   return '<header class="dp-head">'+
-    '<div class="dp-id"><span class="d-tile">'+ico(kindIcon(a.kind))+'</span>'+
+    '<div class="dp-id"><span class="d-tile">'+assetIco(a)+'</span>'+
       '<div class="dp-idt"><h2 class="d-name">'+esc(a.n)+'</h2><div class="d-sub">'+esc(a.veh)+' · '+esc(a.reg)+'</div></div>'+
       headBtns()+'</div>'+
     '<div class="dp-state">'+
@@ -3428,7 +3692,7 @@ function dockHead(a){
         '<button class="btn btn-danger btn-sm" data-act="locate">Locate</button>'+
         '<button class="dp-x" data-act="dismiss" aria-label="Dismiss alert">'+ico("i-close")+'</button></div>' : '';
   return '<div class="dk-row">'+
-      '<div class="dk-id"><span class="d-tile">'+ico(kindIcon(a.kind))+'<span class="st" style="'+statusDot(a)+'"></span></span>'+
+      '<div class="dk-id"><span class="d-tile">'+assetIco(a)+'<span class="st" style="'+statusDot(a)+'"></span></span>'+
         '<div class="dk-idt"><h2 class="d-name" id="dk-title">'+esc(a.n)+'</h2><div class="d-sub">'+esc(sub)+'</div></div></div>'+
       '<div class="dk-state"><span class="pill '+a.s+'"><i style="background:'+statusFill(stKey(a))+'"></i>'+esc(stateTxt)+'</span>'+
         (pend ? '' : '<span class="schip'+(engineOn(a) ? " on" : "")+'">'+ico(engineOn(a) ? "i-power" : "i-power-off")+(engineOn(a) ? "Engine on" : "Engine off")+'</span>'+
@@ -3534,11 +3798,6 @@ function paneGraph(a){
     '</div></div>';
 }
 /* the asset's trips / events: the left panel's History / Events, filtered to it */
-function goFleet(tab){
-  st.ltab = tab; st.listOpen = true; st.fleetAllFor = null; st._hxp = false;
-  if(tab !== "events") st.evPin = null;
-  render();
-}
 
 function renderDetailOld(){
   const d = $("#detail"), a = st.sel;
@@ -3562,7 +3821,7 @@ function detailRail(a){
   const tabs = a.s === "pending" ? [] : TABS;
   return '<div class="drail">'+
     '<button class="rail-btn" data-act="dopen" title="Expand panel" aria-label="Expand panel">'+ico("i-panel")+'</button>'+
-    '<span class="tile" data-tv="'+esc(a.n)+'" data-tk="'+esc(statusLabel(a.s))+'" tabindex="0">'+ico(kindIcon(a.kind))+'<span class="st" style="'+statusDot(a)+'"></span></span>'+
+    '<span class="tile" data-tv="'+esc(a.n)+'" data-tk="'+esc(statusLabel(a.s))+'" tabindex="0">'+assetIco(a)+'<span class="st" style="'+statusDot(a)+'"></span></span>'+
     '<span class="rail-sep"></span>'+
     tabs.map(t=>'<button class="rail-btn'+(st.tab===t[0]?" on":"")+'" data-rtab="'+t[0]+'" title="'+t[1]+'" aria-label="'+t[1]+'">'+ico(TAB_ICON[t[0]])+
       (t[0]==="events" && a.alarm ? '<span class="rb-n" style="background:var(--r50);color:#fff;border-color:var(--r50)">!</span>' : '')+'</button>').join("")+
@@ -4212,18 +4471,21 @@ function renderGraphBar(){
 }
 
 /* ---------------- per-vehicle actions (⋯ on each list row) ---------------- */
+/* ⋯ on a row: Show history (by period) · Follow · Follow in new window · Street View · Share · Send command · Edit */
+const HIST_PRESETS = TF_PRESETS.filter(p => p[0] !== "custom");
 function vmenuItems(a){
   const noPos = a.s === "pending";
-  const maps = "https://www.google.com/maps/search/?api=1&query=" + a.lat.toFixed(6) + "," + a.lng.toFixed(6);
-  return [
-    {k:"history", icon:"i-history", t:"Show history", s:"Today's trips, with graph", off:noPos},
-    {k:"follow",  icon:"i-locate",  t:st.follow === a ? "Stop following" : "Follow on map", s:"Keep the map centred on it", off:noPos || a.s === "offline"},
-    {k:"share",   icon:"i-share",   t:"Share live location", s:"Link that expires", off:noPos || a.s === "offline"},
-    {k:"command", icon:"i-send",    t:"Send command", s:"Immobilise, restore, request position", off:false},
-    {k:"edit",    icon:"i-edit",    t:"Edit asset", s:"Name, registration, group, driver", off:!can("edit")},
-    {sep:true},
-    {k:"gmaps",   icon:"i-ext",     t:"Open in Google Maps", s:"", off:noPos, href:maps}
-  ];
+  const pano = "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=" + a.lat.toFixed(6) + "," + a.lng.toFixed(6);
+  const items = [{k:"history", icon:"i-history", t:"Show history", s:"", off:noPos, sub:true}];
+  if(st._vmHist && !noPos) HIST_PRESETS.forEach(p => items.push({k:"hist:" + p[0], t:p[1], subitem:true}));
+  return items.concat([
+    {k:"follow",  icon:"i-locate",  t:st.follow === a ? "Stop following" : "Follow on map", s:"", off:noPos || a.s === "offline"},
+    {k:"followwin", icon:"i-window", t:"Follow in new window", s:"", off:noPos || a.s === "offline", href:location.href.split("#")[0] + "#follow=" + a.imei},
+    {k:"street",  icon:"i-person",  t:"Street View", s:"", off:noPos, href:pano},
+    {k:"share",   icon:"i-share",   t:"Share live location", s:"", off:noPos || a.s === "offline"},
+    {k:"command", icon:"i-send",    t:"Send command", s:"", off:false},
+    {k:"edit",    icon:"i-edit",    t:"Edit asset", s:"", off:!can("edit")}
+  ]);
 }
 function openVMenu(idx, btn){
   const a = ASSETS[idx]; if(!a) return;
@@ -4231,7 +4493,9 @@ function openVMenu(idx, btn){
   st._vm = a;
   m.innerHTML = '<div class="vm-h">'+esc(a.n)+'</div>'+ vmenuItems(a).map(it=>{
     if(it.sep) return '<span class="vm-sep" role="separator"></span>';
-    const inner = ico(it.icon)+'<span><b>'+esc(it.t)+'</b>'+(it.s ? '<small>'+esc(it.s)+'</small>' : '')+'</span>';
+    if(it.subitem) return '<button role="menuitem" class="vm-i vm-sub" data-vm="'+it.k+'">'+esc(it.t)+'</button>';
+    const inner = ico(it.icon)+'<span><b>'+esc(it.t)+'</b>'+(it.s ? '<small>'+esc(it.s)+'</small>' : '')+'</span>'+
+      (it.sub ? '<span class="vm-chev'+(st._vmHist ? " open" : "")+'">'+ico("i-chev")+'</span>' : '');
     if(it.href && !it.off) return '<a role="menuitem" class="vm-i" href="'+it.href+'" target="_blank" rel="noopener" data-vm="'+it.k+'">'+inner+'</a>';
     return '<button role="menuitem" class="vm-i" data-vm="'+it.k+'"'+(it.off ? ' disabled' : '')+'>'+inner+'</button>';
   }).join("");
@@ -4240,25 +4504,24 @@ function openVMenu(idx, btn){
   m.style.left = Math.min(innerWidth - w - 8, r.right - 8) + "px";
   m.style.top  = Math.max(8, Math.min(innerHeight - h - 8, r.top)) + "px";
   btn.setAttribute("aria-expanded", "true"); st._vmBtn = btn;
-  const first = m.querySelector(".vm-i:not([disabled])"); if(first) first.focus();
+  const first = m.querySelector(st._vmHist ? ".vm-sub" : ".vm-i:not([disabled])"); if(first) first.focus();
 }
 function closeVMenu(focusBack){
   const m = $("#vmenu"); if(!m.classList.contains("on")) return;
   m.classList.remove("on");
+  st._vmHist = false;
   if(st._vmBtn){ st._vmBtn.setAttribute("aria-expanded", "false"); if(focusBack) st._vmBtn.focus(); }
   st._vmBtn = null;
 }
 function runVAction(k, a){
   closeVMenu();
-  if(k === "history"){
-    st.nav = "live"; st.sel = a; st.detailOpen = true; st.trip = null; st.rmArm = false;
-    setTripFilter("today"); goFleet("history"); return;
-  }
+  if(/^hist:/.test(k)){ st.nav = "live"; goHistory(a, k.slice(5)); return; }
   if(k === "follow"){
     if(st.follow === a){ st.follow = null; toast("Stopped following " + a.n); }
-    else { st.follow = a; st.trip = null; toast("Following " + a.n); }
+    else { st.follow = a; st.followAll = false; st.trip = null; toast("Following " + a.n); }
     render(); return;
   }
+
   if(k === "share")   return openShare(a);
   if(k === "command") return openCommand(a);
   if(k === "edit")    return openAssetForm("edit", a);
@@ -4266,13 +4529,19 @@ function runVAction(k, a){
 
 /* ---------------- share live location ---------------- */
 const SHARE_EXP = [[60,"1 hour"],[480,"8 hours"],[1440,"24 hours"],[10080,"7 days"]];
-function openShare(a){ st._sh = a; st._shNew = null; renderShare(); $("#shmodal").classList.add("on"); }
+function openShare(a){ st._sh = a; st._shPick = false; st._shNew = null; renderShare(); $("#shmodal").classList.add("on"); }
+function openSharePick(){
+  const a = st.sel && st.sel.s !== "pending" && st.sel.s !== "offline" ? st.sel : ASSETS.find(x => x.s !== "pending" && x.s !== "offline");
+  openShare(a); st._shPick = true; renderShare();
+}
 function closeShare(){ $("#shmodal").classList.remove("on"); }
 function renderShare(){
   const a = st._sh; if(!a) return;
   const live = a.shares.filter(s => s.until > NOW.getTime());
   const until = ms => { const d = new Date(ms); return dayShort(dmy(d)) + ", " + hhmm(d); };
   $("#shbody").innerHTML =
+    (st._shPick ? '<div class="f"><label for="sh-asset">Asset</label><select id="sh-asset">'+ASSETS.filter(x => x.s !== "pending" && x.s !== "offline").map(x=>
+      '<option value="'+ASSETS.indexOf(x)+'"'+(x === a ? " selected" : "")+'>'+esc(x.n)+'</option>').join("")+'</select></div>' : '')+
     '<p class="sh-lead">Anyone with the link sees <b>'+esc(a.n)+'</b> moving on a map until the link expires. They can\'t see other assets, history or controls.</p>'+
     '<div class="f-row">'+
       '<div class="f"><label for="sh-exp">Link expires after</label><select id="sh-exp">'+SHARE_EXP.map(o=>'<option value="'+o[0]+'"'+(o[0] === 1440 ? " selected" : "")+'>'+o[1]+'</option>').join("")+'</select></div>'+
@@ -4404,7 +4673,7 @@ const can = k => { const p = curAcct().perm; return k === "add" ? p.add !== "no"
 const acctAssets = u => u._x.ours ? ASSETS : objsOf(u);
 const cleanImei = v => String(v || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
 const imeiTaken = (v, keep) => v !== keep && (ASSETS.some(a => a.imei === v) || ADM_OBJS.some(o => o.imei === v));
-const AF = {mode:null, a:null, draft:null, err:""};
+const AF = {mode:null, a:null, draft:null, err:"", tab:"main", ic:null};
 function assetFields(){
   const nameF = {k:"name", label:"Name", req:true, max:128, full:AF.mode !== "full" && AF.mode !== "edit"};
   if(AF.mode === "quick") return [[ "", [nameF, {k:"imei", label:"IMEI", req:true, mono:true, max:15, full:true}] ]];
@@ -4428,6 +4697,7 @@ function openAssetForm(mode, a, imei){
   AF.draft = mode === "edit" ? {name:a.n, imei:a.imei, veh:a.veh || "", vin:a.vin || "", plate:a.reg || "", g:a.g || "", driver:a.driver || "", trailer:a.trailer || "",
                                 model:a.model || "", sim:a.sim || "", odoType:a.odoType || "gps", odo:String(a.odo || 0), ehType:a.ehType || "off", eh:String(a.eh || 0)}
     : {name:mode === "dup" ? a.n + " (copy)" : "", imei:imei || "", veh:"", vin:"", plate:"", g:"", driver:"", trailer:"", model:"", sim:"", odoType:"gps", odo:"", ehType:"off", eh:""};
+  AF.tab = "main"; AF.ic = mode === "edit" ? icDraft(a) : null;
   closeMenu(); renderAF(); $("#amodal").classList.add("on");
   setTimeout(()=>{ const i = $("#asheet .form-body input:not([readonly])"); if(i) i.focus(); }, 30);
 }
@@ -4436,22 +4706,29 @@ function renderAF(){
   $("#asheet").classList.toggle("wide3", AF.mode === "full" || AF.mode === "edit");
   $("#asheet").innerHTML = '<div class="sheet-head"><span class="sheet-ico">'+ico("i-chip")+'</span><div style="flex:1"><h2 id="ahead">'+t+'</h2>'+
       (AF.mode === "dup" ? '<p>'+esc(AF.a.n)+'</p>' : '')+'</div><button type="button" class="d-close" data-aact="close" aria-label="Close">'+ico("i-close")+'</button></div>'+
-    '<form class="form-body adm-form" id="aform" novalidate autocomplete="off">'+aGroups(assetFields(), AF.draft, "x")+
+    /* Edit asset has tabs: Main · Icon */
+    (AF.mode === "edit" ? '<div class="stabs af-tabs" role="tablist">'+[["main","Main"],["icon","Icon"]].map(t=>
+      '<button type="button" role="tab" data-aftab="'+t[0]+'" aria-selected="'+(AF.tab === t[0])+'" class="'+(AF.tab === t[0] ? "on" : "")+'">'+t[1]+'</button>').join("")+'</div>' : '')+
+    '<form class="form-body adm-form" id="aform" novalidate autocomplete="off">'+(AF.mode === "edit" && AF.tab === "icon" ? aGroups(iconFields(), AF.ic, "xi") : aGroups(assetFields(), AF.draft, "x"))+
       (AF.err ? '<div class="f-note bad" role="alert">'+ico("i-alert")+'<span>'+esc(AF.err)+'</span></div>' : '')+'<button type="submit" hidden></button></form>'+
     '<div class="sheet-foot"><span class="hint"></span><div class="foot-acts"><button type="button" class="btn btn-quiet btn-sm" data-aact="close">Cancel</button>'+
       '<button type="button" class="btn btn-primary btn-sm" data-aact="save">Save</button></div></div>';
 }
 function closeAdd(){ $("#amodal").classList.remove("on"); AF.mode = null; }
 function saveAssetForm(){
+  if(AF.mode === "edit" && AF.tab === "icon") AF.ic = readFields(flat(iconFields()), AF.ic, "xi");
   const F = flat(assetFields()), o = readFields(F, AF.draft, "x");
   AF.draft = o; AF.err = "";
-  if(showErrs(checkFields(F, o, AF.mode !== "edit"), "x")) return;
+  const errs = checkFields(F, o, AF.mode !== "edit");
+  if(Object.keys(errs).length && AF.tab !== "main"){ AF.tab = "main"; renderAF(); }
+  if(showErrs(errs, "x")) return;
   const acct = curAcct(), pm = acct.perm, fail = m => { AF.err = m; renderAF(); };
   if(AF.mode === "edit"){
     if(!pm.edit) return fail("You don't have permission to edit assets.");
     const a = AF.a;
     Object.assign(a, {n:o.name.trim(), veh:o.veh.trim(), vin:o.vin.trim().toUpperCase(), reg:o.plate.trim().toUpperCase(), g:o.g, driver:o.driver, trailer:o.trailer,
-      model:o.model.trim(), sim:o.sim.trim(), odoType:o.odoType, ehType:o.ehType, eh:+o.eh || 0});
+      model:o.model.trim(), sim:o.sim.trim(), odoType:o.odoType, ehType:o.ehType, eh:+o.eh || 0,
+      icon:AF.ic.icon, mapIcon:AF.ic.mapIcon, arrow:{nc:AF.ic.nc, st:AF.ic.st, mv:AF.ic.mv, idle:AF.ic.idle}, tail:AF.ic.tail, tailN:clamp(+AF.ic.tailN || 7, 1, 99)});
     if(o.odo !== "") a.odo = +o.odo;
     linkPeople(a);
     closeAdd(); render(); renderSettingsIfOpen(); toast(a.n + " saved"); return;
@@ -4477,6 +4754,7 @@ function saveAssetForm(){
     kind:src ? src.kind : "car", g:b.g || "", s:"pending", spd:0, ang:0, hd:"—", lat:0, lng:0, loc:"No position yet", zone:"—", zkm:0, alt:0, ago:0, dur:"—", ign:"—",
     odo:+b.odo || 0, volt:0, tbat:0, gps:0, gsm:0, td:0, tt:"0h 00m", tc:0, av:0, added:new Date(), active:true, exp:exp, immob:false, cmds:[], shares:[],
     driver:b.driver || "", trailer:b.trailer || "", odoType:b.odoType || "gps", ehType:b.ehType || "off", eh:+b.eh || 0};
+  iconDefaults(a, src);
   ASSETS.unshift(a); linkPeople(a);
   const fromSettings = $("#smod").classList.contains("on");
   closeAdd(); renderSettingsIfOpen();
@@ -4494,6 +4772,121 @@ function linkPeople(a){
   DRIVERS.forEach(d=>{ if(d.name === a.driver) d.veh = a.imei; else if(d.veh === a.imei) d.veh = ""; });
   TRAILERS.forEach(t=>{ if(t.name === a.trailer) t.veh = a.imei; else if(t.veh === a.imei) t.veh = ""; });
 }
+
+/* ---------------- asset icon (Edit asset → Icon tab) ----------------
+   Shown icon on map: Arrow (a dot with a heading arrow, coloured per state) or Icon (the picked icon).
+   The picked icon is also the asset's tile in the list and the bottom panel. Tail = the last positions
+   drawn behind a moving asset. Default icons: ours (car, van, truck, motorbike) + Lucide (ISC licence). */
+const ASSET_ICONS = [["ai-smartphone","Smartphone"],["ai-tablet","Tablet"],
+  ["i-car","Car"],["ai-car","Car (side)"],["ai-car-front","Car (front)"],["ai-car-taxi-front","Taxi"],["ai-ambulance","Ambulance"],
+  ["i-van","Van"],["i-truck","Truck"],["ai-truck","Lorry"],["ai-bus","Bus"],["ai-bus-front","Bus (front)"],["ai-caravan","Caravan"],
+  ["ai-tractor","Tractor"],["ai-forklift","Forklift"],["ai-construction","Road works"],["i-bike","Motorbike"],["ai-bike","Bicycle"],
+  ["ai-tram-front","Tram"],["ai-train-front","Train"],["ai-shopping-cart","Trolley"],["ai-container","Container"],
+  ["ai-user","Person"],["ai-person-standing","Walker"],["ai-hard-hat","Builder"],
+  ["ai-ship","Ship"],["ai-sailboat","Sailboat"],["ai-plane","Aeroplane"],["ai-cable-car","Cable car"],["ai-rocket","Rocket"],["ai-satellite","Satellite"]];
+const ARROW_COLS = [["black","Black"],["blue","Blue"],["green","Green"],["grey","Grey"],["orange","Orange"],["purple","Purple"],["red","Red"],["yellow","Yellow"]];
+const ARW = {black:"#1F2933", blue:"#2F6FEB", green:"#0E9F6E", grey:"#A4AEB8", orange:"#E8A23A", purple:"#7A5AF8", red:"#C8253A", yellow:"#E3B008"};
+const CUSTOM_ICONS = [];   /* {id, name, url} uploaded PNG / SVG. Real build: stored on the server for the account */
+let customIconSeq = 0;
+function iconDefaults(a, src){
+  if(src){ ["icon","mapIcon","tail","tailN"].forEach(k => { a[k] = src[k]; }); a.arrow = Object.assign({}, src.arrow); return a; }
+  if(!a.icon) a.icon = kindIcon(a.kind);
+  if(!a.mapIcon) a.mapIcon = "arrow";
+  if(!a.arrow) a.arrow = {nc:"grey", st:"grey", mv:"green", idle:"orange"};
+  if(!a.tail) a.tail = "0E9F6E";
+  if(!a.tailN) a.tailN = 7;
+  return a;
+}
+ASSETS.forEach(a => iconDefaults(a));
+const customIcon = id => /^custom:/.test(id || "") ? CUSTOM_ICONS.find(c => "custom:" + c.id === id) : null;
+function iconHTML(id){
+  const c = customIcon(id);
+  if(/^custom:/.test(id || "")) return c ? '<img class="cico" src="'+c.url+'" alt="">' : ico("i-car");
+  return ico(id || "i-car");
+}
+const iconName = id => { const c = customIcon(id); if(c) return c.name; const i = ASSET_ICONS.find(x => x[0] === id); return i ? i[1] : "Car"; };
+const assetIco = a => iconHTML(a.icon || kindIcon(a.kind));
+/* marker colour for the asset's state, from its arrow colours */
+function arrowCol(a){
+  const r = a.arrow || {};
+  if(a.s === "offline") return ARW[r.nc] || PREFS.colOff;
+  if(a.s === "moving") return ARW[r.mv] || PREFS.colMoving;
+  if(isIdle(a) && r.idle && r.idle !== "off") return ARW[r.idle];
+  return ARW[r.st] || PREFS.colParked;
+}
+/* the last positions of a moving asset, drawn behind it */
+function tailShape(a){
+  const n = clamp(+a.tailN || 7, 1, 99), k = 1 / mapScale(), x0 = px(a), y0 = py(a);
+  const rad = (a.ang || 0) * Math.PI / 180, step = 2.4 + (a.spd || 0) / 18, pts = [[x0, y0]];
+  let x = x0, y = y0;
+  for(let i = 1; i < n; i++){ const w = Math.sin(i * 1.7 + (a.ang || 0)) * .35; x -= Math.sin(rad + w) * step; y += Math.cos(rad + w) * step; pts.push([x, y]); }
+  const c = "#" + (a.tail || "0E9F6E");
+  return '<polyline points="'+pts.map(p => p[0].toFixed(1) + "," + p[1].toFixed(1)).join(" ")+'" fill="none" stroke="'+c+'" stroke-width="'+(2 * k).toFixed(2)+'" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/>'+
+    pts.slice(1).map(p => '<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="'+(1.5 * k).toFixed(2)+'" fill="'+c+'"/>').join("");
+}
+
+/* Icon tab fields */
+function iconFields(){
+  return [
+    ["Icon", [{k:"mapIcon", label:"Shown icon on map", type:"select", opts:()=>[["arrow","Arrow"],["icon","Icon"]]},
+      {k:"icon", label:"Icon", type:"custom", render:d => '<button type="button" class="ic-pick" data-aact="icpick" aria-label="Select map icon" title="Select icon">'+iconHTML(d.icon)+'<span>'+esc(iconName(d.icon))+'</span>'+ico("i-chev")+'</button>', read:() => AF.ic.icon},
+      {k:"nc", label:"No connection arrow color", type:"select", opts:()=>ARROW_COLS},
+      {k:"st", label:"Stopped arrow color", type:"select", opts:()=>ARROW_COLS},
+      {k:"mv", label:"Moving arrow color", type:"select", opts:()=>ARROW_COLS},
+      {k:"idle", label:"Engine idle arrow color", type:"select", opts:()=>[["off","Off"]].concat(ARROW_COLS)}]],
+    ["Tail", [{k:"tail", label:"Tail color", type:"custom", render:d => '<div class="tailc" id="xif-tail"><input type="color" value="#'+esc(d.tail)+'" data-tailc aria-label="Tail color picker" title="Pick color">'+
+        '<input class="mono" maxlength="6" spellcheck="false" value="'+esc(d.tail)+'" data-tailhex aria-label="Tail color hex"></div>',
+        read:el => { const v = el.querySelector("[data-tailhex]").value.replace(/[^0-9a-f]/gi, "").toUpperCase(); return /^[0-9A-F]{6}$/.test(v) ? v : "0E9F6E"; }},
+      {k:"tailN", label:"Tail points quantity", type:"number", min:1, max:99}]]
+  ];
+}
+const icDraft = a => ({mapIcon:a.mapIcon, icon:a.icon, nc:a.arrow.nc, st:a.arrow.st, mv:a.arrow.mv, idle:a.arrow.idle, tail:a.tail, tailN:String(a.tailN)});
+function afReadTab(){
+  if(AF.tab === "icon") AF.ic = readFields(flat(iconFields()), AF.ic, "xi");
+  else AF.draft = readFields(flat(assetFields()), AF.draft, "x");
+}
+
+/* Select icon window: default icons + the account's uploaded icons */
+function openIconPicker(){ renderIconPicker(); $("#icmodal").classList.add("on"); }
+function closeIconPicker(){ $("#icmodal").classList.remove("on"); }
+function renderIconPicker(){
+  const cur = AF.ic && AF.ic.icon;
+  $("#icsheet").innerHTML = '<div class="sheet-head"><div style="flex:1"><h2 id="ichead">Select icon</h2></div><button type="button" class="d-close" data-ic="close" aria-label="Close" title="Close">'+ico("i-close")+'</button></div>'+
+    '<div class="form-body ic-body"><div class="ic-h">Default icons</div><div class="ic-grid">'+
+      ASSET_ICONS.map(i => '<button type="button" class="ic-b'+(i[0] === cur ? " on" : "")+'" data-icpick="'+i[0]+'" title="'+i[1]+'" aria-label="'+i[1]+'" aria-pressed="'+(i[0] === cur)+'">'+ico(i[0])+'</button>').join("")+'</div>'+
+      '<div class="ic-h ic-hc"><span>Custom icons</span><span class="ic-acts">'+
+        '<label class="btn btn-quiet btn-sm" title="Upload PNG (32×32) or SVG">Upload<input type="file" hidden accept="image/png,image/svg+xml,.png,.svg" id="ic-up"></label>'+
+        '<button type="button" class="btn btn-quiet btn-sm" data-ic="delall" title="Delete all custom icons"'+(CUSTOM_ICONS.length ? "" : " disabled")+'>Delete all</button></span></div>'+
+      (CUSTOM_ICONS.length ? '<div class="ic-grid">'+CUSTOM_ICONS.map(c => { const id = "custom:" + c.id;
+          return '<span class="ic-cw"><button type="button" class="ic-b'+(id === cur ? " on" : "")+'" data-icpick="'+id+'" title="'+esc(c.name)+'" aria-label="'+esc(c.name)+'" aria-pressed="'+(id === cur)+'"><img src="'+c.url+'" alt=""></button>'+
+            '<button type="button" class="ic-del" data-icdel="'+c.id+'" title="Delete icon" aria-label="Delete '+esc(c.name)+'">×</button></span>'; }).join("")+'</div>'
+        : '<p class="ic-none">No custom icons. Upload a 32×32 PNG or an SVG.</p>')+
+    '</div>';
+}
+/* a deleted custom icon: assets using it go back to their default icon */
+function dropCustomIcons(ids){
+  ids.forEach(id => { const i = CUSTOM_ICONS.findIndex(c => c.id === id); if(i !== -1) CUSTOM_ICONS.splice(i, 1);
+    ASSETS.forEach(a => { if(a.icon === "custom:" + id) a.icon = kindIcon(a.kind); });
+    if(AF.ic && AF.ic.icon === "custom:" + id) AF.ic.icon = AF.a ? kindIcon(AF.a.kind) : "i-car"; });
+}
+$("#icmodal").addEventListener("click", e=>{
+  const t = e.target;
+  if(t === e.currentTarget || t.closest('[data-ic="close"]')){ closeIconPicker(); return; }
+  const p = t.closest("[data-icpick]");
+  if(p){ AF.ic.icon = p.dataset.icpick; closeIconPicker(); renderAF(); return; }
+  const d = t.closest("[data-icdel]");
+  if(d){ dropCustomIcons([+d.dataset.icdel]); renderIconPicker(); renderAF(); toast("Icon deleted"); return; }
+  if(t.closest('[data-ic="delall"]')){ const ids = CUSTOM_ICONS.map(c => c.id);
+    confirmBox("Delete all custom icons", "Delete all " + ids.length + " custom icons? Assets using them go back to their default icon.", "Delete all", ()=>{ dropCustomIcons(ids); renderIconPicker(); renderAF(); toast("Custom icons deleted"); }); }
+});
+$("#icmodal").addEventListener("change", e=>{
+  if(e.target.id !== "ic-up") return;
+  const f = e.target.files[0]; e.target.value = ""; if(!f) return;
+  if(!/\.(png|svg)$/i.test(f.name)){ toast("Upload a PNG or an SVG file"); return; }
+  const r = new FileReader();
+  r.onload = () => { CUSTOM_ICONS.push({id:++customIconSeq, name:f.name, url:String(r.result)}); renderIconPicker(); toast("Icon uploaded"); };
+  r.readAsDataURL(f);
+});
 
 function parseSpan(t){
   const m = t.match(/(\d{1,2}):(\d{2})\s*–\s*(\d{1,2}):(\d{2})/);
@@ -5135,276 +5528,932 @@ function eventsAll(a){
   out.sort((x, y)=> x.key < y.key ? 1 : x.key > y.key ? -1 : 0);
   return (_ev[a.imei] = out);
 }
-/* r33: with an asset selected, Events and History show only that asset until "All assets" is picked */
-const fleetOnly = () => !!st.sel && st.sel.s !== "pending" && st.fleetAllFor !== st.sel;
-const fleetScope = () => fleetOnly() ? [st.sel] : scopeAssets();
-function fleetOnlyBar(){
-  if(!st.sel || st.sel.s === "pending") return '';
-  const a = st.sel;
-  return fleetOnly()
-    ? '<div class="fp-only"><span class="tile">'+ico(kindIcon(a.kind))+'<span class="st" style="'+statusDot(a)+'"></span></span><span class="fp-on"><b>'+esc(a.n)+'</b> only</span>'+
-        '<button class="lnk" data-fall="1">All assets</button></div>'
-    : '<div class="fp-only off"><span class="fp-on">All assets</span><button class="lnk" data-fall="0">Only '+esc(a.n)+'</button></div>';
-}
-function fleetEvents(){
-  const lo = tfLo(st.ef), hi = tfHi(st.ef);
-  let all = [];
-  fleetScope().forEach(a => { all = all.concat(eventsAll(a).filter(e => e.key >= lo && e.key <= hi)); });
-  return all.sort((x, y)=> x.key < y.key ? 1 : x.key > y.key ? -1 : 0);
-}
-
-function renderLTabs(){
-  const nAl = openAlerts().length;
-  $("#ltabs").innerHTML = [["vehicles","Assets"],["events","Events"],["history","History"]].map(t=>
-    '<button role="tab" data-ltab="'+t[0]+'" aria-selected="'+(st.ltab === t[0])+'" class="'+(st.ltab === t[0] ? "on" : "")+'">'+T(t[1])+
-    (t[0] === "events" && nAl ? '<span class="tb hot" title="'+nAl+' not acknowledged">'+nAl+'</span>' : '')+'</button>').join("");
-  $("#q").placeholder = st.ltab === "vehicles" ? T("Search name, registration or IMEI") : "Filter by asset, registration or IMEI";
-  $("#segs").hidden = st.ltab !== "vehicles";
-  $("#lp-assets").hidden = st.ltab !== "vehicles";
-  $("#lp-fleet").hidden = st.ltab === "vehicles";
-}
-function renderLeft(){
-  renderLTabs();
-  if(st.ltab === "vehicles") renderList(); else renderFleet();
-}
-function renderFleet(){
-  const el = $("#lp-fleet");
-  const sc = el.querySelector(".fp-list"), y = sc ? sc.scrollTop : 0;
-  el.innerHTML = st.ltab === "events" ? fleetEventsPane() : fleetHistoryPane();
-  const sc2 = el.querySelector(".fp-list"); if(sc2 && st._keepFleetScroll) sc2.scrollTop = y;
-  st._keepFleetScroll = false;
-}
-
-/* ---- Events tab ---- */
-function evRow(e, pinned){
-  const on = st.evPin && st.evPin.id === e.id;
-  const open = e.kind === "towing" && !st.ack.has(e.id);
-  return '<div class="fev'+(on ? " on" : "")+(open ? " open" : "")+'" data-ev="'+esc(e.id)+'" tabindex="0" role="button" aria-label="'+esc(e.title + ", " + e.a.n + ", " + hhmm(e.at))+'">'+
-    '<span class="ev-i '+e.sev+'">'+ico(EV_ICON[e.kind])+'</span>'+
-    '<span class="fev-b"><span class="fev-t">'+esc(e.title)+'</span>'+
-      '<span class="fev-m"><b>'+esc(e.a.n)+'</b> · '+esc(e.place)+'</span>'+
-      (open ? '<span class="ev-acts"><button class="btn btn-danger btn-sm" data-evloc="'+esc(e.id)+'">Locate</button>'+
-        '<button class="btn btn-quiet btn-sm" data-evack="'+esc(e.id)+'">Acknowledge</button></span>'
-        : e.kind === "towing" ? '<span class="ev-ackd">'+ico("i-check")+'Acknowledged</span>' : '')+
-    '</span>'+
-    '<span class="fev-time">'+(pinned && e.key.slice(0, 10) !== TODAY ? esc(dayShort(e.key.slice(0, 10))) + " " : "")+hhmm(e.at)+'</span></div>';
-}
-function fleetEventsPane(){
-  const ef = st.ef, all = fleetEvents();
-  const n = k => all.filter(e => e.kind === k).length;
-  const shown = st.etype === "all" ? all : all.filter(e => e.kind === st.etype);
-  const pinned = shown.filter(e => e.kind === "towing" && !st.ack.has(e.id));
-  const rest = shown.filter(e => pinned.indexOf(e) === -1);
-  const veh = new Set(shown.map(e => e.a.imei)).size;
-  const days = [];
-  rest.forEach(e=>{ const dt = e.key.slice(0, 10); let g = days[days.length - 1]; if(!g || g.dt !== dt){ g = {dt:dt, list:[]}; days.push(g); } g.list.push(e); });
-  const custom = ef.preset === "custom";
-  /* event type is a dropdown (not chips) so new rule types don't widen the bar; counts in the options */
-  const typeSel = '<select class="tf-sel" id="ef-type" aria-label="Event type">'+
-    '<option value="all"'+(st.etype === "all" ? " selected" : "")+'>All events ('+all.length+')</option>'+
-    EV_TYPES.map(t=>'<option value="'+t[0]+'"'+(st.etype === t[0] ? " selected" : "")+'>'+t[1]+' ('+n(t[0])+')</option>').join("")+'</select>';
-  return fleetOnlyBar() + '<div class="fp-top">'+
-      '<div class="tf-r1"><select class="tf-sel" id="ef-preset" aria-label="Period">'+TF_PRESETS.map(p=>
-        '<option value="'+p[0]+'"'+(ef.preset === p[0] ? " selected" : "")+'>'+p[1]+'</option>').join("")+'</select>'+
-        typeSel+
-        '<button class="btn btn-quiet btn-sm ib-x" data-act="exev" title="Export CSV" aria-label="Export CSV"'+(shown.length ? '' : ' disabled')+'>'+ico("i-down")+'</button></div>'+
-      (custom ? '<div class="ef-dates"><input type="date" id="ef-from" value="'+ef.from+'" max="'+TODAY+'" aria-label="From"><span>to</span>'+
-        '<input type="date" id="ef-to" value="'+ef.to+'" max="'+TODAY+'" aria-label="To"></div>' : '')+
-    '</div>'+
-    '<div class="fp-sum"><span><b>'+shown.length+'</b> '+(shown.length === 1 ? "event" : "events")+' · '+veh+(veh === 1 ? " asset" : " assets")+'</span><span>'+esc(rangeLabel(ef))+'</span></div>'+
-    '<div class="fp-list">'+
-      (!shown.length ? '<div class="empty sm"><span class="ei">'+ico("i-check")+'</span><b>No events in this period</b><p>'+
-        (st.q || st.group !== "all" ? "Only assets matching the search and group are included." : "Try a longer period.")+'</p></div>' : '')+
-      (pinned.length ? '<div class="fp-dh crit"><span>Needs attention</span><span>'+pinned.length+'</span></div>'+pinned.map(e => evRow(e, true)).join("") : '')+
-      days.map(g=>'<div class="fp-dh"><span>'+esc(longDay(g.dt))+'</span><span>'+g.list.length+'</span></div>'+g.list.map(e => evRow(e, false)).join("")).join("")+
-    '</div>';
-}
-function findEvent(id){ for(const a of ASSETS){ const e = (_ev[a.imei] || eventsAll(a)).find(x => x.id === id); if(e) return e; } return null; }
-/* open an event: vehicle in the right card on Events, pin on the map */
-function openEvent(e){
-  /* picking from the full list keeps the list full; picking inside a filtered list keeps it filtered */
-  if(!fleetOnly()) st.fleetAllFor = e.a;
-  st.sel = e.a; st.detailOpen = true; st.trip = null; st.rmArm = false; st.follow = null;
-  stopPlay(); st.graph.open = false;
-  st.evPin = {id:e.id, x:e.x, y:e.y, sev:e.sev};
-  st._keepFleetScroll = true;
+/* ================= r39: left panel — Assets · Events · Places · History =================
+   Each tab has exactly these tools, no more:
+   Assets  — status chips, export (CSV/XLSX/DOCX/PDF/KML), search, add, share position, refresh, asset details;
+             column header (collapse groups, show all on map, follow all, sort by asset / time / speed / status);
+             per row: show on map, follow, ⋯ menu; paging.
+   Events  — search, refresh, export, delete all; sortable Time / Asset / Event table; paging.
+   Places  — Markers / Routes / Zones; search, refresh, add (drawn on the map), groups, import, export, delete selected;
+             select all, collapse groups, per row edit / delete; paging.
+   History — asset, period, time from / to, stops; Show / Hide / Export; route log (start, drives, stops, events, end). */
+Object.assign(st, {hide:new Set(), followAll:false, sort:{k:"name", dir:1}, esort:{k:"time", dir:-1}, evDel:new Set(), eq:"",
+  pg:{assets:{n:50, p:1}, events:{n:25, p:1}, places:{n:25, p:1}, od:{n:50, p:1}, pgroups:{n:25, p:1}},
+  hObj:null, hShown:false, hA:null, hRows:[], hRow:null, xpm:null});
+const findEvent = id => { for(const a of ASSETS){ const e = (_ev[a.imei] || eventsAll(a)).find(x => x.id === id); if(e) return e; } return null; };
+function goFleet(tab){
+  st.ltab = tab; st.listOpen = true; st.xpm = null;
+  if(tab !== "events" && tab !== "history") st.evPin = null;
   render();
 }
 
-/* ---- History tab ---- */
-function fleetTripRow(a, t, byTime){
-  const on = st.sel === a && st.trip === t.key && st.tf.from === st.hf.from && st.tf.to === st.hf.to;
-  return '<button class="tr-row ftr'+(on ? " on" : "")+'" data-htrip="'+ASSETS.indexOf(a)+':'+t.key+'" aria-pressed="'+on+'">'+
-    (byTime ? '<span class="tile">'+ico(kindIcon(a.kind))+'</span>' : '<span class="tr-no">'+pad2(t.no)+'</span>')+
-    '<span class="tr-m">'+(byTime ? '<span class="tr-v">'+esc(a.n)+'</span>' : '')+
-      '<span class="tr-r">'+esc(t.a)+' <span class="arr">→</span> '+esc(t.b)+'</span>'+
-      '<span class="tr-t"><span class="tr-d">'+esc(dayShort(t.dt))+'</span> · '+esc(tzR(t.t))+' · '+durTxt(t.min)+'</span>'+
-      (t.parts.length > 1 ? '<span class="tr-t">includes '+t.stops+(t.stops === 1 ? " stop" : " stops")+' · '+durTxt(t.stopMin)+'</span>' : '')+
-    '</span><span class="tr-km">'+fD(t.km)+'<small>'+dU()+'</small></span></button>';
+/* ---- paging: "Page: [n per page] « ‹ › »" under every list ---- */
+const PER = {assets:[50,100,200,250,500,1000,2000,5000,10000,20000,50000,100000,0], events:[25,50,100,200], places:[25,50,100,200,500,0], od:[25,50,100,200,0], pgroups:[25,50,100,200]};
+function pageOf(list, key){
+  const pg = st.pg[key], n = pg.n || list.length || 1, pages = Math.max(1, Math.ceil(list.length / n));
+  pg.p = clamp(pg.p, 1, pages); pg.pages = pages;
+  const from = (pg.p - 1) * n;
+  return {rows:list.slice(from, from + n), from:from, pages:pages, total:list.length};
 }
-function fleetLiveRow(a, live, byTime){
-  return '<div class="tr-row live ftr">'+(byTime ? '<span class="tile">'+ico(kindIcon(a.kind))+'</span>' : '<span class="tr-no">'+ico("i-live")+'</span>')+
-    '<span class="tr-m">'+(byTime ? '<span class="tr-v">'+esc(a.n)+'</span>' : '')+'<span class="tr-r">Current trip</span>'+
-    '<span class="tr-t"><span class="tr-d">'+esc(dayShort(TODAY))+'</span> · since '+fmtT(live.s0)+' · '+hm(live.mins)+'</span></span>'+
-    '<span class="tr-km">'+fD(live.km)+'<small>'+dU()+'</small></span></div>';
+function pagerHTML(key, P){
+  const pg = st.pg[key], b = (m, t, ch, off) => '<button class="ib" data-pgm="'+key+':'+m+'" title="'+t+'" aria-label="'+t+'"'+(off ? " disabled" : "")+'>'+ch+'</button>';
+  return '<div class="lpg"><label>Page: <select data-pgn="'+key+'" aria-label="Items per page">'+PER[key].map(n=>
+      '<option value="'+n+'"'+(n === pg.n ? " selected" : "")+'>'+(n ? n : "All (" + P.total + ")")+'</option>').join("")+'</select></label>'+
+    b("first", "First page", "«", pg.p <= 1)+b("prev", "Previous page", "‹", pg.p <= 1)+b("next", "Next page", "›", pg.p >= P.pages)+b("last", "Last page", "»", pg.p >= P.pages)+'</div>';
 }
-function fleetHistoryData(){
-  return fleetScope().map(a=>{
-    const trips = tripsInRange(a, st.hf).reduce((s, g)=>s.concat(g.trips), []);
-    const f = (a.s === "moving") ? dayFigures(a) : null;
-    const live = f && f.live && liveInRange(st.hf) ? f.live : null;
-    const km = trips.reduce((s, t)=>s + t.km, 0) + (live ? live.km : 0);
-    const drive = trips.reduce((s, t)=>s + t.min, 0) + (live ? live.mins : 0);
-    return {a:a, trips:trips, live:live, km:km, drive:drive, n:trips.length + (live ? 1 : 0)};
-  });
+function pagerEvent(e, redraw){
+  const t = e.target;
+  if(e.type === "change" && t.matches("[data-pgn]")){ const pg = st.pg[t.dataset.pgn]; pg.n = +t.value; pg.p = 1; redraw(); return true; }
+  const m = e.type === "click" && t.closest("[data-pgm]");
+  if(m){ const p = m.dataset.pgm.split(":"), pg = st.pg[p[0]];
+    pg.p = p[1] === "first" ? 1 : p[1] === "last" ? (pg.pages || 1) : pg.p + (p[1] === "next" ? 1 : -1); redraw(); return true; }
+  return false;
 }
-function fleetHistoryPane(){
-  const data = fleetHistoryData();
-  const moved = data.filter(d => d.n).sort((x, y)=> y.km - x.km), idle = data.filter(d => !d.n);
-  const tot = moved.reduce((s, d)=>({n:s.n + d.n, km:s.km + d.km, dr:s.dr + d.drive}), {n:0, km:0, dr:0});
-  let list;
-  if(!moved.length){
-    list = '<div class="empty sm"><b>No trips in this period</b><p>Try a longer period or a shorter minimum stop.</p></div>';
-  } else if(st.hview === "vehicle"){
-    list = moved.map(d=>{
-      const open = !st.hcol.has(d.a.imei);
-      return '<div class="fh">'+
-        '<button class="fh-veh" data-hveh="'+d.a.imei+'" aria-expanded="'+open+'">'+
-          '<span class="fh-chev'+(open ? " open" : "")+'">'+ico("i-chev")+'</span>'+
-          '<span class="tile">'+ico(kindIcon(d.a.kind))+'<span class="st" style="'+statusDot(d.a)+'"></span></span>'+
-          '<span class="fh-n"><b>'+esc(d.a.n)+'</b><small>'+d.n+(d.n === 1 ? " trip" : " trips")+' · '+hm(d.drive)+'</small></span>'+
-          '<span class="fh-km">'+fD(d.km)+'<small>'+dU()+'</small></span></button>'+
-        (open ? '<div class="tr-list">'+(d.live ? fleetLiveRow(d.a, d.live, false) : '')+d.trips.slice().reverse().map(t => fleetTripRow(d.a, t, false)).join("")+'</div>' : '')+
-      '</div>';
-    }).join("");
-  } else {
-    /* one timeline across the fleet, newest first, grouped by day */
-    const rows = [];
-    moved.forEach(d=>{ d.trips.forEach(t => rows.push({a:d.a, t:t, k:t.dt + "T" + fmtMin(t.s0)})); if(d.live) rows.push({a:d.a, live:d.live, k:TODAY + "T" + fmtMin(d.live.s0)}); });
-    rows.sort((x, y)=> x.k < y.k ? 1 : -1);
-    const days = [];
-    rows.forEach(r=>{ const dt = r.k.slice(0, 10); let g = days[days.length - 1]; if(!g || g.dt !== dt){ g = {dt:dt, rows:[], km:0}; days.push(g); } g.rows.push(r); g.km += r.live ? r.live.km : r.t.km; });
-    list = days.map(g=>'<div class="fp-dh"><span>'+esc(longDay(g.dt))+'</span><span>'+g.rows.length+' trips · '+fD(g.km)+' '+dU()+'</span></div>'+
-      '<div class="tr-list">'+g.rows.map(r => r.live ? fleetLiveRow(r.a, r.live, true) : fleetTripRow(r.a, r.t, true)).join("")+'</div>').join("");
-  }
-  const allOpen = moved.every(d => !st.hcol.has(d.a.imei));
-  return fleetOnlyBar() + '<div class="fp-top">'+ tripFilter("hf") +'</div>'+
-    '<div class="fp-sum"><span><b>'+tot.n+'</b> trips · <b>'+Math.round(tot.km * UN().k).toLocaleString("en-IN")+'</b> '+dU()+' · '+hm(tot.dr)+'</span>'+
-      '<span>'+moved.length+' of '+data.length+' moved</span></div>'+
-    '<div class="fp-view"><div class="seg2" role="radiogroup" aria-label="Group trips">'+
-      [["vehicle","By asset"],["time","By time"]].map(v=>'<label><input type="radio" name="hview" value="'+v[0]+'"'+(st.hview === v[0] ? " checked" : "")+'>'+v[1]+'</label>').join("")+'</div>'+
-      (st.hview === "vehicle" && moved.length ? '<button class="lnk" data-hall="'+(allOpen ? "close" : "open")+'">'+(allOpen ? "Collapse all" : "Expand all")+'</button>' : '')+'</div>'+
-    '<div class="fp-list">'+ list +
-      (idle.length ? '<p class="fp-idle">No trips: '+idle.map(d => esc(d.a.n)).join(", ")+'.</p>' : '')+
-    '</div>';
+/* export menus: CSV downloads; the other formats are produced by the backend */
+function xpMenu(id, fmts){
+  return st.xpm === id ? '<div class="xp-menu xp-f" role="menu">'+fmts.map(f=>'<button role="menuitem" data-xpf="'+id+':'+f+'">'+f.toUpperCase()+'</button>').join("")+'</div>' : '';
 }
-/* open a trip from the fleet list: vehicle on its Trips tab with the same period, route + graph */
-function openFleetTrip(a, key){
-  if(!fleetOnly()) st.fleetAllFor = a;
-  st.sel = a; st.tab = "graph"; st.detailOpen = true; st.rmArm = false; st.follow = null; st.evPin = null;
-  st.tf = Object.assign({}, st.hf); st.tfd = Object.assign({}, st.hf);
-  st.trip = key; stopPlay(); st.graph.i = 0; st.graph.zoom = 1; st.graph.open = true;
-  st._keepFleetScroll = true;
-  render();
-}
-
-/* ---- exports ---- */
-function downloadCSV(rows, name){
-  const cell = v => { v = String(v == null ? "" : v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
-  const url = URL.createObjectURL(new Blob(["﻿" + rows.map(r => r.map(cell).join(",")).join("\r\n")], {type:"text/csv;charset=utf-8"}));
+function downloadFile(text, name, type){
+  const url = URL.createObjectURL(new Blob([text], {type:type}));
   const link = document.createElement("a"); link.href = url; link.download = name;
   document.body.appendChild(link); link.click(); link.remove();
   setTimeout(()=> URL.revokeObjectURL(url), 1500);
 }
-function exportFleetEvents(){
-  const all = fleetEvents().filter(e => st.etype === "all" || e.kind === st.etype);
-  if(!all.length){ toast("Nothing to export"); return; }
-  downloadCSV([["Time","Asset","Registration","IMEI","Type","Event","Place","Details","Acknowledged"]].concat(
-    all.map(e => [e.key.replace("T", " "), e.a.n, e.a.reg, e.a.imei, e.kind, e.title, e.place, e.meta, e.kind === "towing" ? (st.ack.has(e.id) ? "yes" : "no") : ""])),
-    "events_" + st.ef.from + "_" + st.ef.to + ".csv");
-  toast("Downloaded " + all.length + " events as CSV");
+function downloadCSV(rows, name){
+  const cell = v => { v = String(v == null ? "" : v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+  downloadFile("﻿" + rows.map(r => r.map(cell).join(",")).join("\r\n"), name, "text/csv;charset=utf-8");
 }
-function exportFleetTrips(fmt){
-  const data = fleetHistoryData(), rows = [["Asset","Registration","IMEI","Group","Date","Trip","From","To","Start","End","Distance (km)","Driving (min)","Stops inside trip","Avg km/h","Max km/h","Idle (min)"]];
-  data.forEach(d => d.trips.forEach(t => rows.push([d.a.n, d.a.reg, d.a.imei, d.a.g || "Ungrouped", t.dt, pad2(t.no), t.a, t.b, fmtMin(t.s0), fmtMin(t.s1), t.km.toFixed(1), t.min, t.stops, t.av, t.mx, t.idle])));
-  const n = rows.length - 1;
-  if(!n){ toast("Nothing to export — no trips in this period"); return; }
-  if(fmt !== "csv"){ toast(fmt.toUpperCase() + " queued — " + n + " trips across the fleet, " + rangeLabel(st.hf)); return; }
-  downloadCSV(rows, "fleet-trips_" + st.hf.from + "_" + st.hf.to + ".csv");
-  toast("Downloaded " + n + " trips as CSV");
+function exportRows(fmt, rows, base, what){
+  if(rows.length < 2){ toast("Nothing to export"); return; }
+  if(fmt === "csv"){ downloadCSV(rows, base + ".csv"); toast("Downloaded " + (rows.length - 1) + " " + what + " as CSV"); return; }
+  toast(fmt.toUpperCase() + " export queued — " + (rows.length - 1) + " " + what);
+}
+/* a small yes / cancel window */
+function confirmBox(title, text, yes, onYes){
+  st._cf = onYes;
+  $("#cfsheet").innerHTML = '<div class="sheet-head"><div style="flex:1"><h2 id="cfhead">'+esc(title)+'</h2></div></div>'+
+    '<div class="form-body"><p class="cf-t">'+esc(text)+'</p></div>'+
+    '<div class="sheet-foot"><span></span><div class="foot-acts"><button class="btn btn-quiet" data-cf="no">Cancel</button><button class="btn btn-danger" data-cf="yes">'+esc(yes)+'</button></div></div>';
+  $("#cfmodal").classList.add("on"); $('#cfmodal [data-cf="yes"]').focus();
+}
+const closeConfirm = () => { $("#cfmodal").classList.remove("on"); st._cf = null; };
+
+/* ================= Assets tab ================= */
+const SORT_ST = {moving:0, idle:1, parked:2, offline:3, pending:4};
+function sortAssets(list){
+  const k = st.sort.k, d = st.sort.dir;
+  const v = k === "time" ? (a => PREFS.rowDetail === "reg" ? a.reg.toLowerCase() : a.s === "pending" ? 1e9 : a.ago)
+          : k === "speed" ? (a => a.s === "moving" ? a.spd : -1)
+          : k === "status" ? (a => SORT_ST[stKey(a)])
+          : (a => a.n.toLowerCase());
+  return list.slice().sort((x, y)=>{ const p = v(x), q = v(y); return (p < q ? -1 : p > q ? 1 : 0) * d; });
+}
+/* column header: collapse groups · show all on map · follow all · sortable columns */
+function renderLCols(list){
+  const grouped = st.group === "all" && GROUPS.length > 0, keys = grouped ? groupKeys(list) : [];
+  const shutAll = keys.length > 0 && keys.every(k => st.gshut.has(k));
+  const allOn = list.length > 0 && list.every(a => !st.hide.has(a.imei));
+  const lab = {reg:"Registration", status:"Status", pos:"Time", srv:"Time (server)"}[PREFS.rowDetail] || "Time";
+  const sb = (k, t) => { const on = st.sort.k === k;
+    return '<button class="sortb'+(on ? " on" + (st.sort.dir < 0 ? " desc" : "") : "")+'" data-lsort="'+k+'"'+(on ? ' aria-sort="'+(st.sort.dir > 0 ? "ascending" : "descending")+'"' : '')+'>'+t+ico("i-chev")+'</button>'; };
+  $("#lcols").innerHTML =
+    '<button class="lc-b lc-g'+(shutAll ? " shut" : "")+'" data-lh="groups" title="'+(shutAll ? "Expand all groups" : "Collapse all groups")+'" aria-label="'+(shutAll ? "Expand all groups" : "Collapse all groups")+'"'+(keys.length ? "" : " disabled")+'>'+ico("i-chev")+'</button>'+
+    '<label class="lc-cb" title="'+(allOn ? "Hide all on map" : "Show all on map")+'"><input type="checkbox" data-lh="vis"'+(allOn ? " checked" : "")+' aria-label="'+(allOn ? "Hide all on map" : "Show all on map")+'"></label>'+
+    '<button class="lc-b'+(st.followAll ? " on" : "")+'" data-lh="follow" title="'+(st.followAll ? "Stop following all" : "Follow all on map")+'" aria-label="'+(st.followAll ? "Stop following all" : "Follow all on map")+'" aria-pressed="'+st.followAll+'">'+ico("i-locate")+'</button>'+
+    '<span class="lc-n">'+sb("name", "Asset")+sb("time", lab)+'</span>'+
+    '<span class="lc-r">'+sb("speed", "Speed")+sb("status", "Status")+'</span>';
+}
+function renderAssetExport(){
+  const el = $("#axp");
+  if(!canAdmin()){ el.innerHTML = ""; return; }
+  el.innerHTML = '<button class="ib" data-xpo="assets" title="Export" aria-label="Export" aria-haspopup="menu" aria-expanded="'+(st.xpm === "assets")+'">'+ico("i-down")+'</button>'+
+    xpMenu("assets", ["csv","xlsx","docx","pdf","kml"]);
+}
+const aStText = a => a.s === "pending" ? "No data yet" : isIdle(a) ? "Idle" : statusLabel(a.s);
+const atStamp = a => { if(a.s === "pending") return ""; const d = new Date(NOW.getTime() - a.ago * 60000); return dmy(d) + " " + hhmm(d); };
+function exportAssets(fmt){
+  const list = sortAssets(visible());
+  exportRows(fmt, [["Name","IMEI","Group","Status","Last update","Speed ("+sU()+")","Location","Latitude","Longitude"]].concat(
+    list.map(a => [a.n, a.imei, a.g || "Ungrouped", aStText(a), atStamp(a), a.s === "moving" ? fS(a.spd) : 0, a.loc,
+      a.s === "pending" ? "" : a.lat.toFixed(6), a.s === "pending" ? "" : a.lng.toFixed(6)])), "assets_" + TODAY, "assets");
 }
 
-/* ---- left card wiring ---- */
+/* ---- asset details: every field of every asset in one table ---- */
+const OD = {f:"all", q:"", sort:{k:"n", dir:1}, hide:new Set(), menu:false};
+try{ OD.hide = new Set(JSON.parse(localStorage.getItem("fleet.odcols") || "[]")); }catch(e){}
+const odKey = a => isIdle(a) ? "idle" : a.s;
+const OD_TABS = [["all","All"],["moving","Moving"],["idle","Idle"],["parked","Parked"],["offline","Offline"],["pending","New"]];
+const driverOf = a => { const d = DRIVERS.find(x => x.veh === a.imei); return d ? d.name : (a.driver || ""); };
+const noFix = a => a.s === "pending";
+/* c.v = value for sorting, searching and CSV; c.f = how the cell shows it (default: the value) */
+const OD_COLS = [
+  {k:"n",     t:"Name",            v:a=>a.n, f:a=>'<b>'+esc(a.n)+'</b>'},
+  {k:"st",    t:"Status",          v:aStText, f:a=>'<span class="od-st"><i style="'+statusDot(a)+'"></i>'+esc(aStText(a))+'</span>'},
+  {k:"g",     t:"Group",           v:a=>a.g || "Ungrouped"},
+  {k:"imei",  t:"IMEI",            v:a=>a.imei, num:1},
+  {k:"reg",   t:"Registration",    v:a=>a.reg},
+  {k:"veh",   t:"Vehicle",         v:a=>a.veh},
+  {k:"kind",  t:"Type",            v:a=>a.kind ? a.kind[0].toUpperCase() + a.kind.slice(1) : ""},
+  {k:"model", t:"Device model",    v:a=>a.model},
+  {k:"proto", t:"Protocol",        v:a=>a.proto || "Teltonika"},
+  {k:"vin",   t:"VIN",             v:a=>a.vin, num:1},
+  {k:"sim",   t:"SIM number",      v:a=>a.sim, num:1},
+  {k:"drv",   t:"Driver",          v:driverOf},
+  {k:"srv",   t:"Server time",     v:a=>atStamp(a), num:1},
+  {k:"pos",   t:"Position time",   v:a=>atStamp(a), num:1},
+  {k:"lat",   t:"Latitude",        v:a=>noFix(a) ? "" : a.lat.toFixed(6), num:1},
+  {k:"lng",   t:"Longitude",       v:a=>noFix(a) ? "" : a.lng.toFixed(6), num:1},
+  {k:"alt",   t:"Altitude",        v:a=>noFix(a) ? "" : a.alt, f:a=>a.alt + " m", num:1},
+  {k:"ang",   t:"Angle",           v:a=>noFix(a) ? "" : a.ang, f:a=>a.ang + "° " + esc(a.hd), num:1},
+  {k:"spd",   t:"Speed",           v:a=>a.s === "moving" ? fS(a.spd) : 0, f:a=>(a.s === "moving" ? fS(a.spd) : 0) + " " + sU(), num:1},
+  {k:"conn",  t:"Connection",      v:a=>a.s === "offline" || a.s === "pending" ? "Offline" : "Online"},
+  {k:"eng",   t:"Engine",          v:a=>noFix(a) ? "" : engineOn(a) ? "On" : "Off"},
+  {k:"odo",   t:"Odometer",        v:a=>Math.round(a.odo * UN().k), f:a=>Math.round(a.odo * UN().k).toLocaleString("en-IN") + " " + dU(), num:1},
+  {k:"eh",    t:"Engine hours",    v:a=>a.eh || Math.round(a.odo / 32), f:a=>(a.eh || Math.round(a.odo / 32)).toLocaleString("en-IN") + " h", num:1},
+  {k:"volt",  t:"Vehicle battery", v:a=>a.volt || "", f:a=>a.volt.toFixed(1) + " V", num:1},
+  {k:"tbat",  t:"Tracker battery", v:a=>a.tbat || "", f:a=>a.tbat.toFixed(2) + " V", num:1},
+  {k:"gsm",   t:"GSM signal",      v:a=>noFix(a) ? "" : a.gsm, f:a=>a.gsm + " / 5", num:1},
+  {k:"gps",   t:"GPS satellites",  v:a=>noFix(a) ? "" : a.gps, num:1},
+  {k:"din",   t:"Digital input 1", v:a=>noFix(a) ? "" : engineOn(a) ? 1 : 0, num:1},
+  {k:"dout",  t:"Digital output 1",v:a=>noFix(a) ? "" : a.immob ? 1 : 0, num:1},
+  {k:"fuel",  t:"Fuel level",      v:a=>""},
+  {k:"temp",  t:"Temperature",     v:a=>""},
+  {k:"loc",   t:"Location",        v:a=>a.loc},
+  {k:"zone",  t:"Nearest zone",    v:a=>noFix(a) || !a.zone || a.zone === "—" ? "" : a.zone + (a.zkm ? " · " + a.zkm.toFixed(2) + " km" : "")}
+];
+const odCell = (c, a) => { const v = c.v(a); return v === "" || v == null ? '<span class="muted">—</span>' : c.f ? c.f(a) : esc(String(v)); };
+function odRows(){
+  let rows = OD.f === "all" ? ASSETS.slice() : ASSETS.filter(a => odKey(a) === OD.f);
+  const q = OD.q.toLowerCase().trim();
+  if(q) rows = rows.filter(a => OD_COLS.some(c => String(c.v(a)).toLowerCase().indexOf(q) !== -1));
+  const sc = OD_COLS.find(c => c.k === OD.sort.k);
+  if(sc) rows.sort((x, y)=>{ let p = sc.v(x), r = sc.v(y);
+    if(typeof p === "string") p = p.toLowerCase(); if(typeof r === "string") r = r.toLowerCase();
+    return (p < r ? -1 : p > r ? 1 : 0) * OD.sort.dir; });
+  return rows;
+}
+function openOD(){ OD.menu = false; renderOD(); $("#odmodal").classList.add("on"); }
+function closeOD(){ $("#odmodal").classList.remove("on"); OD.menu = false; }
+function renderOD(){
+  const n = k => k === "all" ? ASSETS.length : ASSETS.filter(a => odKey(a) === k).length;
+  const shown = OD_COLS.length - OD.hide.size;
+  $("#odbar").innerHTML =
+    '<div class="segs" role="group" aria-label="Filter by status">'+OD_TABS.filter(t => t[0] === "all" || n(t[0])).map(t=>
+      '<button class="seg'+(OD.f === t[0] ? " on" : "")+'" data-odf="'+t[0]+'">'+t[1]+' <b>'+n(t[0])+'</b></button>').join("")+'</div>'+
+    '<div class="search od-q">'+ico("i-search")+'<input id="od-q" type="search" placeholder="Search any column" autocomplete="off" aria-label="Search any column"></div>'+
+    '<span class="xp"><button class="btn btn-quiet btn-sm ib-x" data-od="cols" aria-haspopup="menu" aria-expanded="'+OD.menu+'" title="Columns ('+shown+' of '+OD_COLS.length+')" aria-label="Columns">'+ico("i-sliders")+'</button>'+
+      (OD.menu ? '<div class="xp-menu cols-menu" role="menu">'+OD_COLS.map(c=>'<label class="chk"><input type="checkbox" data-odcol="'+c.k+'"'+(OD.hide.has(c.k) ? "" : " checked")+(c.k === "n" ? " disabled" : "")+'> '+c.t+'</label>').join("")+
+        '<div class="cols-f"><button class="lnk" data-od="colsall">Show all</button></div></div>' : '')+'</span>'+
+    '<button class="btn btn-quiet btn-sm ib-x" data-od="export" title="Export CSV" aria-label="Export CSV">'+ico("i-down")+'</button>';
+  $("#od-q").value = OD.q;
+  renderODTable();
+}
+function renderODTable(){
+  const cols = OD_COLS.filter(c => !OD.hide.has(c.k)), rows = odRows(), P = pageOf(rows, "od");
+  const th = c => { const on = OD.sort.k === c.k;
+    return '<th><button class="sortb'+(on ? " on" + (OD.sort.dir < 0 ? " desc" : "") : "")+'" data-odsort="'+c.k+'"'+(on ? ' aria-sort="'+(OD.sort.dir > 0 ? "ascending" : "descending")+'"' : '')+'>'+c.t+ico("i-chev")+'</button></th>'; };
+  $("#odtable").innerHTML = '<table><thead><tr><th class="rn">#</th>'+cols.map(th).join("")+'</tr></thead><tbody>'+
+    (P.rows.length ? P.rows.map((a, i)=>'<tr><td class="rn num">'+(P.from + i + 1)+'</td>'+cols.map(c=>'<td'+(c.num ? ' class="num"' : '')+'>'+odCell(c, a)+'</td>').join("")+'</tr>').join("")
+      : '<tr><td colspan="'+(cols.length + 1)+'" class="muted nomatch">No assets match.</td></tr>')+'</tbody></table>';
+  $("#odpager").innerHTML = pagerHTML("od", P);
+}
+function exportOD(){
+  const cols = OD_COLS.filter(c => !OD.hide.has(c.k)), rows = odRows();
+  exportRows("csv", [cols.map(c => c.t)].concat(rows.map(a => cols.map(c => c.v(a)))), "asset-details_" + TODAY, "assets");
+}
+const saveODCols = () => { try{ localStorage.setItem("fleet.odcols", JSON.stringify([...OD.hide])); }catch(e){} };
+
+/* ================= Events tab ================= */
+function evAll(){
+  let all = [];
+  scopeAssets().forEach(a => { all = all.concat(eventsAll(a).filter(e => !st.evDel.has(e.id))); });
+  return all;
+}
+const evTime = e => e.key.replace("T", " ");
+function evShown(){
+  const q = st.eq.toLowerCase().trim(), es = st.esort;
+  let list = evAll();
+  if(q) list = list.filter(e => (evTime(e) + " " + e.a.n + " " + e.title).toLowerCase().indexOf(q) !== -1);
+  const sv = {time:e => e.key, asset:e => e.a.n.toLowerCase(), event:e => e.title.toLowerCase()}[es.k];
+  return list.sort((x, y)=>{ const p = sv(x), r = sv(y), d = p < r ? -1 : p > r ? 1 : 0; return d ? d * es.dir : (x.key < y.key ? 1 : -1); });
+}
+function eventsPane(){
+  return '<div class="lp-bar"><div class="search">'+ico("i-search")+'<input id="ev-q" type="search" placeholder="Search" aria-label="Search events" autocomplete="off"></div>'+
+      '<button class="ib" data-ev="refresh" title="Refresh" aria-label="Refresh events">'+ico("i-refresh")+'</button>'+
+      '<span class="xp"><button class="ib" data-xpo="events" title="Export" aria-label="Export events" aria-haspopup="menu" aria-expanded="'+(st.xpm === "events")+'">'+ico("i-down")+'</button>'+xpMenu("events", ["csv","docx","xlsx","pdf"])+'</span>'+
+      '<button class="ib" data-ev="delall" title="Delete all events" aria-label="Delete all events">'+ico("i-trash")+'</button>'+
+    '</div><div class="ev-wrap" id="evtable"></div>';
+}
+function renderEvTable(){
+  const el = $("#evtable"); if(!el) return;
+  const list = evShown(), P = pageOf(list, "events"), es = st.esort;
+  const th = (k, t) => { const on = es.k === k;
+    return '<th><button class="sortb'+(on ? " on" + (es.dir < 0 ? " desc" : "") : "")+'" data-esort="'+k+'"'+(on ? ' aria-sort="'+(es.dir > 0 ? "ascending" : "descending")+'"' : '')+'>'+t+ico("i-chev")+'</button></th>'; };
+  const del = $('#lp-fleet [data-ev="delall"]'); if(del) del.disabled = !evAll().length;
+  el.innerHTML = '<div class="ev-scroll"><table class="evt"><thead><tr>'+th("time", "Time")+th("asset", "Asset")+th("event", "Event")+'</tr></thead><tbody>'+
+    (P.rows.length ? P.rows.map(e => '<tr class="'+(st.evPin && st.evPin.id === e.id ? "on" : "")+'" data-evrow="'+esc(e.id)+'" tabindex="0" role="button" aria-label="'+esc(e.title + " for " + e.a.n + "; show on map")+'">'+
+        '<td class="num">'+esc(evTime(e))+'</td><td title="'+esc(e.a.n)+'">'+esc(e.a.n)+'</td><td title="'+esc(e.title)+'">'+esc(e.title)+'</td></tr>').join("")
+      : '<tr><td colspan="3" class="muted ev-none">'+(st.eq.trim() ? "No events match the search." : "No recent events.")+'</td></tr>')+
+    '</tbody></table></div>'+ pagerHTML("events", P);
+}
+function exportEvents(fmt){
+  exportRows(fmt, [["Time","Asset","IMEI","Event","Place"]].concat(evShown().map(e => [evTime(e), e.a.n, e.a.imei, e.title, e.place])), "events_" + TODAY, "events");
+}
+/* open an event: asset in the bottom panel, pin on the map */
+function openEvent(e){
+  st.sel = e.a; st.detailOpen = true; st.trip = null; st.rmArm = false; st.follow = null;
+  stopPlay(); st.graph.open = false;
+  st.evPin = {id:e.id, x:e.x, y:e.y, sev:e.sev};
+  render();
+}
+
+/* ================= History tab ================= */
+const histObj = () => ASSETS.find(a => a.imei === st.hObj) || st.sel || ASSETS.find(a => a.s !== "pending");
+const hhOpts = (v, n) => Array.from({length:n}, (_, i)=>'<option'+(+v === i ? " selected" : "")+'>'+pad2(i)+'</option>').join("");
+/* compact: asset · period + stops · Show / Hide / Export. The from / to date and time
+   only show for "Custom range"; any other period fills them in by itself */
+function historyPane(){
+  const d = st.hfd, a = histObj();
+  const tm = (p, lab) => '<div class="hf-t"><label for="h-'+p+'">'+lab+'</label>'+
+    '<input type="date" class="hf-d" id="h-'+p+'" value="'+d[p]+'" max="'+TODAY+'" aria-label="Date '+lab.toLowerCase()+'">'+
+    '<input type="time" class="hf-d" id="h-'+p+'T" value="'+d[p + "T"]+'" aria-label="Time '+lab.toLowerCase()+'"></div>';
+  return '<div class="hf">'+
+      '<select class="tf-sel" id="h-obj" aria-label="Asset">'+scopeAssets().filter(x => x.s !== "pending").map(x=>'<option value="'+x.imei+'"'+(a === x ? " selected" : "")+'>'+esc(x.n)+'</option>').join("")+'</select>'+
+      '<div class="hf-2"><select class="tf-sel" id="h-preset" aria-label="Period">'+TF_PRESETS.map(o=>'<option value="'+o[0]+'"'+(d.preset === o[0] ? " selected" : "")+'>'+o[1]+'</option>').join("")+'</select>'+
+        '<select class="tf-sel" id="h-stop" aria-label="Minimum stop">'+STOP_OPTS.map(o=>'<option value="'+o[0]+'"'+(+d.stop === o[0] ? " selected" : "")+'>Stops '+o[1]+'</option>').join("")+'</select></div>'+
+      (d.preset === "custom" ? '<div class="hf-range">'+tm("from", "From")+tm("to", "To")+'</div>' : '')+
+      '<div class="hf-acts"><button class="btn btn-primary btn-sm" data-h="show" title="Load the route for this period">Show</button>'+
+        '<button class="btn btn-quiet btn-sm" data-h="hide" title="Remove the route from the map and the bottom panel"'+(st.hShown ? "" : " disabled")+'>Hide</button>'+
+        '<span class="xp"><button class="btn btn-quiet btn-sm" data-xpo="history" aria-haspopup="menu" aria-expanded="'+(st.xpm === "history")+'"'+(st.hShown && st.hRows.length ? "" : " disabled")+'>Export</button>'+xpMenu("history", ["csv","xlsx","docx","pdf"])+'</span></div>'+
+    '</div><div class="hlog" id="hlog"></div>';
+}
+/* the route log, oldest first: route start, drives, stops (parking), events, route end */
+const dtm = (dt, m) => dt + " " + fmtT(m);
+function histBuild(a, tf){
+  const days = tripsInRange(a, tf).slice().reverse(), trips = [];
+  days.forEach(g => g.trips.forEach(t => trips.push(t)));
+  const f = a.s === "moving" ? dayFigures(a) : null, live = f && f.live && liveInRange(tf) ? f.live : null;
+  const rows = [], end = pts => pts ? {x:pts[pts.length - 1][0], y:pts[pts.length - 1][1]} : {x:px(a), y:py(a)};
+  const beg = pts => pts ? {x:pts[0][0], y:pts[0][1]} : {x:px(a), y:py(a)};
+  const m2 = x => +x.slice(0, 2) * 60 + +x.slice(3, 5);
+  const lo = {dt:tf.from, m:m2(tf.fromT)};
+  const hiKey = tfHi(tf) < nowKey() ? tfHi(tf) : nowKey();
+  const hi = {dt:hiKey.slice(0, 10), m:m2(hiKey.slice(11))};
+  const legs = trips.map(t => ({dt:t.dt, s0:t.s0, s1:t.s1, km:t.km, min:t.min, mx:t.mx, av:t.av, idle:t.idle, key:t.key, pts:tripPts(a, t.key)}));
+  if(live) legs.push({dt:TODAY, s0:live.s0, s1:NOW_MIN, km:live.km, min:live.mins, mx:a.spd, av:a.spd, idle:0, key:null, live:true, pts:null});
+  const gap = (x0, x1) => (Date.parse(x1.dt) - Date.parse(x0.dt)) / 60000 + x1.m - x0.m;
+  const fmtGap = m => m >= 60 ? Math.floor(m / 60) + " h " + (m % 60) + " min" : m + " min";
+  const km = legs.reduce((s, l)=>s + l.km, 0), mv = legs.reduce((s, l)=>s + l.min, 0);
+  const totalMin = Math.max(0, gap(lo, hi)), stop = Math.max(0, totalMin - mv);
+  const top = legs.reduce((s, l)=>Math.max(s, l.mx), 0), avg = mv ? Math.round(km / (mv / 60)) : 0;
+  const sum = "Route length: " + fD(km, 2) + " " + dU() + "\nMove duration: " + fmtGap(mv) + "\nStop duration: " + fmtGap(stop) +
+    "\nTop speed: " + fS(top) + " " + sU() + "\nAverage speed: " + fS(avg) + " " + sU() + "\nEngine idle: " + legs.reduce((s, l)=>s + l.idle, 0) + " min";
+  rows.push(Object.assign({kind:"start", time:dtm(lo.dt, lo.m), text:"Start", tip:"Route start — Start · " + dtm(lo.dt, lo.m) + "\n" + sum}, legs.length ? beg(legs[0].pts) : {x:px(a), y:py(a)}));
+  let prev = lo;
+  legs.forEach((l, i)=>{
+    const at = {dt:l.dt, m:l.s0}, idle = gap(prev, at);
+    if(idle >= tf.stop)
+      rows.push(Object.assign({kind:"parking", time:dtm(prev.dt, prev.m), text:fmtGap(idle),
+        tip:"Arrived: " + dtm(prev.dt, prev.m) + "\nDeparted: " + dtm(l.dt, l.s0) + "\nEngine idle: 0 min"}, i ? end(legs[i - 1].pts) : beg(l.pts)));
+    rows.push(Object.assign({kind:"drive", time:dtm(l.dt, l.s0), text:l.live ? fmtGap(l.min) + " · moving now" : fmtGap(l.min), key:l.key, live:!!l.live,
+      tip:"Route length: " + fD(l.km, 2) + " " + dU() + "\nTop speed: " + fS(l.mx) + " " + sU() + "\nAverage speed: " + fS(l.av) + " " + sU()}, beg(l.pts)));
+    prev = {dt:l.dt, m:l.s1};
+  });
+  const tail = gap(prev, hi);
+  if(legs.length && !legs[legs.length - 1].live && tail >= tf.stop)
+    rows.push(Object.assign({kind:"parking", time:dtm(prev.dt, prev.m), text:fmtGap(tail),
+      tip:"Arrived: " + dtm(prev.dt, prev.m) + "\nDeparted: —\nEngine idle: 0 min"}, end(legs[legs.length - 1].pts)));
+  if(!legs.length && totalMin > 0)
+    rows.push({kind:"parking", time:dtm(lo.dt, lo.m), text:fmtGap(totalMin), tip:"Arrived: " + dtm(lo.dt, lo.m) + "\nDeparted: —\nEngine idle: 0 min", x:px(a), y:py(a)});
+  eventsAll(a).filter(e => e.key >= tfLo(tf) && e.key <= tfHi(tf) && !st.evDel.has(e.id)).forEach(e=>
+    rows.push({kind:"event", time:evTime(e), text:e.title, tip:"Event — " + e.title + " · " + evTime(e), x:e.x, y:e.y, sev:e.sev, id:e.id}));
+  const ord = {start:0, drive:1, parking:2, event:3, end:4};
+  rows.sort((x, y)=> x.time < y.time ? -1 : x.time > y.time ? 1 : ord[x.kind] - ord[y.kind]);
+  const last = legs.length ? legs[legs.length - 1] : null;
+  rows.push(Object.assign({kind:"end", time:dtm(hi.dt, hi.m), text:"End", tip:"Route end — End · " + dtm(hi.dt, hi.m) + "\n" + sum},
+    last && !last.live ? end(last.pts) : {x:px(a), y:py(a)}));
+  rows.forEach(r => { r.tip += "\nClick row to show on map."; });
+  return {rows:rows, keys:legs.filter(l => l.key != null).map(l => l.key)};
+}
+const H_ICON = {start:'<span class="hl-i start">'+'▶'+'</span>', end:'<span class="hl-i end">'+'■'+'</span>', parking:'<span class="hl-i park">P</span>',
+  drive:'<span class="hl-i drive">'+ico("i-route")+'</span>', event:'<span class="hl-i ev">'+ico("i-alert")+'</span>'};
+function renderHLog(){
+  const el = $("#hlog"); if(!el) return;
+  if(!st.hShown){ el.innerHTML = ""; return; }
+  el.innerHTML = '<div class="hl-sum"><span>'+st.hRows.length+' rows</span><span>'+esc(rangeLabel(st.hf))+'</span></div>'+
+    '<div class="hl-scroll"><table class="hlt"><thead><tr><th aria-hidden="true"></th><th>Time</th><th>Information</th></tr></thead><tbody>'+
+    st.hRows.map((r, i)=>'<tr class="'+(st.hRow === i ? "on" : "")+'" data-hrow="'+i+'" tabindex="0" role="button" title="'+esc(r.tip)+'" aria-label="Show on map: '+esc(r.text)+'">'+
+      '<td>'+H_ICON[r.kind]+'</td><td class="num">'+esc(r.time)+'</td><td>'+esc(r.text)+'</td></tr>').join("")+'</tbody></table></div>';
+}
+function histShow(){
+  const a = histObj(); if(!a) return;
+  if(tfLo(st.hfd) > tfHi(st.hfd)){ toast("The start is after the end"); return; }
+  st.hf = Object.assign({}, st.hfd); st.hObj = a.imei;
+  const b = histBuild(a, st.hf);
+  st.hShown = true; st.hA = a; st.hRows = b.rows; st.hKeys = b.keys; st.hRow = null; st._fleetAll = true;
+  st.sel = a; st.detailOpen = true; st.trip = null; st.evPin = null; st.follow = null; st.followAll = false;
+  stopPlay(); st.graph.open = false;
+  render();
+}
+function histHide(){
+  st.hShown = false; st.hRows = []; st.hKeys = []; st.hRow = null; st.hA = null; st._fleetAll = true;
+  st.trip = null; st.evPin = null; stopPlay(); st.graph.open = false;
+  render();
+}
+function histPick(i){
+  const r = st.hRows[i], a = st.hA; if(!r || !a) return;
+  st.hRow = i; st.sel = a; st.detailOpen = true;
+  if(r.kind === "drive" && r.key != null){
+    st.evPin = null; st.tab = "graph"; st.tf = Object.assign({}, st.hf); st.tfd = Object.assign({}, st.hf);
+    st.trip = r.key; stopPlay(); st.graph.i = 0; st.graph.zoom = 1; st.graph.open = true;
+  } else { st.trip = null; st.graph.open = false; st.evPin = {id:"h" + i, x:r.x, y:r.y, sev:r.sev || "info"}; }
+  render();
+}
+/* ⋯ → Show history → period: History tab with that asset and period, route shown */
+function goHistory(a, preset){
+  st.hObj = a.imei; setFilter("hf", preset); st.hfd = Object.assign({}, st.hf);
+  st.ltab = "history"; st.listOpen = true;
+  histShow();
+}
+function exportHistory(fmt){
+  exportRows(fmt, [["Time","Type","Information"]].concat(st.hRows.map(r => [r.time, {start:"Route start", end:"Route end", parking:"Parking / stop", drive:"Trip / movement", event:"Event"}[r.kind], r.text])),
+    "history_" + (st.hA ? st.hA.n.replace(/\W+/g, "-") : "asset") + "_" + st.hf.from + "_" + st.hf.to, "rows");
+}
+
+/* ================= left card: tabs + panes ================= */
+function renderLTabs(){
+  $("#ltabs").innerHTML = [["vehicles","Assets"],["events","Events"],["places","Places"],["history","History"]].map(t=>
+    '<button role="tab" data-ltab="'+t[0]+'" aria-selected="'+(st.ltab === t[0])+'" class="'+(st.ltab === t[0] ? "on" : "")+'">'+T(t[1])+'</button>').join("");
+  const v = st.ltab === "vehicles";
+  $("#listtop").hidden = !v;
+  $("#lp-assets").hidden = !v;
+  $("#lp-places").hidden = st.ltab !== "places";
+  $("#lp-fleet").hidden = v || st.ltab === "places";
+}
+function renderLeft(){
+  renderLTabs();
+  if(st.ltab === "vehicles") renderList(); else if(st.ltab === "places") renderPlaces(); else renderFleet();
+}
+/* Events and History share #lp-fleet. The top bar is drawn once per tab so typing keeps focus */
+function renderFleet(){
+  const el = $("#lp-fleet");
+  if(el.dataset.tab !== st.ltab || st._fleetAll){
+    el.innerHTML = st.ltab === "events" ? eventsPane() : historyPane();
+    el.dataset.tab = st.ltab; st._fleetAll = false;
+    const q = $("#ev-q"); if(q) q.value = st.eq;
+  }
+  if(st.ltab === "events") renderEvTable(); else renderHLog();
+}
+const redrawFleet = () => { st._fleetAll = true; renderFleet(); };
+
+/* ================= Places: markers, routes, zones ================= */
+const PL = {type:"zones", q:"", sel:new Set(), gshut:new Set(), form:null, seq:0};
+const PL_T = {markers:["Marker","Markers","i-pin"], routes:["Route","Routes","i-route"], zones:["Zone","Zones","i-zone"]};
+const PIN_COL = ["#2F6FEB","#0E9F6E","#D9822B","#C8253A","#7A5AF8","#0E8FA8","#3B454E","#E8A23A"];
+/* one list of place groups, shared by markers, routes and zones */
+const PLGROUPS = [{n:"Depots", d:"Our own parking and service yards"}, {n:"Airport", d:"RGIA terminal and staging"},
+  {n:"Fuel", d:"Fuel stations we use"}, {n:"Service", d:"Workshops and service centres"}, {n:"Airport runs", d:"Regular airport routes"}, {n:"City", d:"Routes inside the city"}];
+const KM_LAT = 110.57, kmLng = lat => 111.32 * Math.cos(lat * Math.PI / 180);
+function zoneRing(lat, lng, km, n, seed){
+  const s = Math.round(seed * 10) + 3, pts = [];
+  for(let j = 0; j < n; j++){
+    const t = j / n * Math.PI * 2 + seed, r = km * (.82 + .18 * (((j + 1) * s) % 5) / 4);
+    pts.push([+(lat + r / KM_LAT * Math.sin(t)).toFixed(5), +(lng + r / kmLng(lat) * Math.cos(t)).toFixed(5)]);
+  }
+  return pts;
+}
+const plId = () => "pl" + (++PL.seq);
+const PLC = {
+  markers:[
+    {n:"Fuel station — Madhapur",        g:"Fuel",    col:PIN_COL[2], pts:[[17.4483,78.3915]], desc:"Open 24 hours", r:0.1},
+    {n:"Fuel station — Shamshabad",      g:"Fuel",    col:PIN_COL[2], pts:[[17.2550,78.4210]], desc:"Last fuel stop before the airport", r:0.1},
+    {n:"Service centre — Kondapur",      g:"Service", col:PIN_COL[0], pts:[[17.4620,78.3570]], desc:"Authorised service for Hyundai and Maruti", r:0.2},
+    {n:"Customer pickup — Secunderabad", g:"",        col:PIN_COL[4], pts:[[17.4399,78.4983]], desc:"Railway station, platform 1 exit", r:0.1}
+  ],
+  routes:[
+    {n:"HITEC City to RGIA via ORR",    g:"Airport runs", col:"#2F6FEB", dev:0.5, nv:true, pts:[[17.4475,78.3770],[17.4180,78.3440],[17.3600,78.3520],[17.2950,78.3880],[17.2403,78.4294]]},
+    {n:"Banjara Hills to Secunderabad", g:"City",         col:"#0E9F6E", dev:0.3, nv:true, pts:[[17.4156,78.4347],[17.4250,78.4590],[17.4330,78.4800],[17.4399,78.4983]]}
+  ],
+  zones:[
+    {n:"HITEC City Depot",    g:"Depots",  col:"#2F6FEB", nv:true,  area:"Off", pts:zoneRing(17.4475, 78.3770, .9, 8, .2)},
+    {n:"Banjara Hub",         g:"Depots",  col:"#2F6FEB", nv:true,  area:"Off", pts:zoneRing(17.4156, 78.4347, .7, 7, .5)},
+    {n:"Kukatpally yard",     g:"Depots",  col:"#2F6FEB", nv:true,  area:"Off", pts:zoneRing(17.4948, 78.3996, .8, 8, .9)},
+    {n:"Uppal workshop",      g:"Depots",  col:"#2F6FEB", nv:true,  area:"Off", pts:zoneRing(17.4050, 78.5591, .6, 6, .3)},
+    {n:"City centre",         g:"",        col:"#7A5AF8", nv:true,  area:"On",  pts:zoneRing(17.3850, 78.4867, 2.6, 10, .1)},
+    {n:"Airport staging bay", g:"Airport", col:"#D9822B", nv:false, area:"Off", pts:zoneRing(17.2470, 78.4250, 1.0, 8, .7)},
+    {n:"Rajiv Gandhi International Airport — staging bay C", g:"Airport", col:"#D9822B", nv:false, area:"Off", pts:zoneRing(17.2330, 78.4380, .5, 6, .4)}
+  ]
+};
+Object.keys(PLC).forEach(t => PLC[t].forEach(p => { p.id = plId(); p.on = true; ["desc","g"].forEach(k => { if(p[k] == null) p[k] = ""; }); }));
+const plFind = id => { for(const t in PLC){ const p = PLC[t].find(x => x.id === id); if(p) return p; } return null; };
+function plArea(pts){
+  if(pts.length < 3) return 0;
+  const k = kmLng(pts[0][0]); let s = 0;
+  for(let i = 0; i < pts.length; i++){ const p = pts[i], q = pts[(i + 1) % pts.length]; s += p[1] * k * q[0] * KM_LAT - q[1] * k * p[0] * KM_LAT; }
+  return Math.abs(s / 2);
+}
+
+/* map drawing of places + the one being added or edited */
+const mX = p => (p[1] - BOX.lng0) / (BOX.lng1 - BOX.lng0) * VW, mY = p => (1 - (p[0] - BOX.lat0) / (BOX.lat1 - BOX.lat0)) * VH;
+const mPts = pts => pts.map(p => mX(p).toFixed(1) + "," + mY(p).toFixed(1)).join(" ");
+function placeShapes(){
+  const k = 1 / mapScale(), f2 = v => (v * k).toFixed(2), F = PL.form;
+  const lab = (x, y, t, c) => '<text x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" text-anchor="middle" class="kml-t" fill="'+c+'" style="font-size:'+f2(6.5)+'px;stroke-width:'+f2(2.2)+'px">'+esc(t)+'</text>';
+  const zone = (z, draft) => {
+    if(z.pts.length < 2) return '';
+    const xs = z.pts.map(mX), ys = z.pts.map(mY), a = plArea(z.pts);
+    const name = z.n.replace(/ — .*/, "") + (z.area === "On" && a ? " (" + (a < 1 ? a.toFixed(2) : a.toFixed(1)) + " km²)" : "");
+    return (z.pts.length > 2 ? '<polygon points="'+mPts(z.pts)+'" fill="'+z.col+'" fill-opacity=".14" stroke="'+z.col+'" stroke-width="'+f2(draft ? 1.8 : 1.3)+'"'+(draft ? ' stroke-dasharray="'+f2(5)+' '+f2(3)+'"' : '')+' stroke-linejoin="round"/>'
+      : '<polyline points="'+mPts(z.pts)+'" fill="none" stroke="'+z.col+'" stroke-width="'+f2(1.8)+'" stroke-dasharray="'+f2(5)+' '+f2(3)+'"/>')+
+      (z.nv && z.pts.length > 2 ? lab((Math.min.apply(null, xs) + Math.max.apply(null, xs)) / 2, Math.min.apply(null, ys) - 3 * k, name, z.col) : '');
+  };
+  const route = (r, draft) => {
+    if(r.pts.length < 2) return '';
+    const pts = mPts(r.pts), band = Math.max(2 * r.dev / KM_LAT * (VH / (BOX.lat1 - BOX.lat0)), .8), m = r.pts[Math.floor(r.pts.length / 2)];
+    return '<polyline points="'+pts+'" fill="none" stroke="'+r.col+'" stroke-opacity=".16" stroke-width="'+band.toFixed(2)+'" stroke-linecap="round" stroke-linejoin="round"/>'+
+      '<polyline points="'+pts+'" fill="none" stroke="'+r.col+'" stroke-width="'+f2(2)+'" stroke-dasharray="'+f2(6)+' '+f2(4)+'" stroke-linecap="round" stroke-linejoin="round"/>'+
+      (r.nv ? lab(mX(m), mY(m) - 6 * k, r.n, r.col) : '');
+  };
+  const marker = m => {
+    if(!m.pts.length) return '';
+    const x = mX(m.pts[0]), y = mY(m.pts[0]), s = k * .8;
+    return '<g transform="translate('+x.toFixed(1)+' '+y.toFixed(1)+') scale('+s.toFixed(3)+')">'+
+      '<path d="M0 0 C-6 -8 -9 -11 -9 -16 A9 9 0 1 1 9 -16 C9 -11 6 -8 0 0Z" fill="'+m.col+'" stroke="#FFFFFF" stroke-width="2"/><circle cy="-16" r="3.2" fill="#FFFFFF"/></g>';
+  };
+  let g = '';
+  const editing = F && F.id;
+  PLC.zones.forEach(z => { if(z.on && z.id !== editing) g += zone(z, false); });
+  PLC.routes.forEach(r => { if(r.on && r.id !== editing) g += route(r, false); });
+  PLC.markers.forEach(m => { if(m.on && m.id !== editing) g += marker(m); });
+  if(F){
+    g += F.type === "zones" ? zone(F, true) : F.type === "routes" ? route(F, true) : marker(F);
+    if(F.type !== "markers") F.pts.forEach(p => { g += '<circle cx="'+mX(p).toFixed(1)+'" cy="'+mY(p).toFixed(1)+'" r="'+f2(3.2)+'" fill="#FFFFFF" stroke="'+F.col+'" stroke-width="'+f2(1.6)+'"/>'; });
+  }
+  return g ? '<g class="places" style="pointer-events:none">'+g+'</g>' : '';
+}
+
+/* the Places pane */
+function plFiltered(){
+  const q = PL.q.toLowerCase().trim();
+  return PLC[PL.type].filter(p => !q || p.n.toLowerCase().indexOf(q) !== -1);
+}
+const plGroupKeys = list => PLGROUPS.map(g => g.n).concat([""]).filter(g => list.some(p => p.g === g));
+const plOrder = list => plGroupKeys(list).reduce((o, g)=> o.concat(list.filter(p => p.g === g).sort((a, b)=> a.n.localeCompare(b.n))), []);
+function placesPane(){
+  const t = PL.type, T1 = PL_T[t][0], ib = (k, tt, icon) => '<button class="ib" data-pl="'+k+'" title="'+tt+'" aria-label="'+tt+'">'+ico(icon)+'</button>';
+  return '<div class="seg2 pl-type" role="radiogroup" aria-label="Place type">'+Object.keys(PL_T).map(k=>
+      '<label><input type="radio" name="pltype" value="'+k+'"'+(k === t ? " checked" : "")+'>'+PL_T[k][1]+' ('+PLC[k].length+')</label>').join("")+'</div>'+
+    '<div class="lp-bar"><div class="search">'+ico("i-search")+'<input id="pl-q" type="search" placeholder="Search places" aria-label="Search places" autocomplete="off"></div>'+
+      ib("refresh", "Refresh", "i-refresh")+ib("add", "Add " + T1.toLowerCase(), "i-plus")+ib("groups", "Groups", "i-groups-cog")+
+      ib("import", "Import", "i-upload")+ib("export", "Export", "i-down")+ib("delsel", "Delete selected", "i-trash")+'</div>'+
+    '<div class="pl-wrap" id="pllist"></div>';
+}
+function renderPlList(){
+  const el = $("#pllist"); if(!el) return;
+  const t = PL.type, Tn = PL_T[t], list = plFiltered(), ord = plOrder(list), P = pageOf(ord, "places");
+  const ids = P.rows.map(p => p.id), allOn = ids.length > 0 && ids.every(id => PL.sel.has(id));
+  const keys = plGroupKeys(list), allShut = keys.length > 0 && keys.every(g => PL.gshut.has(t + "|" + g));
+  const sc = el.querySelector(".pl-scroll"), y = sc ? sc.scrollTop : 0;
+  const row = p => {
+    const sw = t === "zones" ? '<span class="pl-sw z" style="--c:'+p.col+'"></span>' : '<span class="pl-sw" style="color:'+p.col+'">'+ico(Tn[2])+'</span>';
+    return '<div class="plr'+(PL.sel.has(p.id) ? " picked" : "")+'"><input type="checkbox" data-plsel="'+p.id+'"'+(PL.sel.has(p.id) ? " checked" : "")+' aria-label="Select '+esc(p.n)+'">'+sw+
+      '<span class="pl-nm" title="'+esc(p.n)+'">'+esc(p.n)+'</span>'+
+      '<button class="ib" data-pledit="'+p.id+'" title="Edit" aria-label="Edit '+Tn[0].toLowerCase()+'">'+ico("i-edit")+'</button>'+
+      '<button class="ib" data-pldel="'+p.id+'" title="Delete" aria-label="Delete '+Tn[0].toLowerCase()+'">'+ico("i-trash")+'</button></div>';
+  };
+  el.innerHTML =
+    '<div class="pl-head"><label class="lc-cb" title="Select all '+Tn[1].toLowerCase()+'"><input type="checkbox" data-plall'+(allOn ? " checked" : "")+(ids.length ? "" : " disabled")+' aria-label="Select all '+Tn[1].toLowerCase()+'"></label>'+
+      '<span class="pl-hn">Name</span><button class="lc-b lc-g'+(allShut ? " shut" : "")+'" data-pl="gall" title="Expand/collapse all groups" aria-label="Expand or collapse all groups"'+(keys.length ? "" : " disabled")+'>'+ico("i-chev")+'</button></div>'+
+    '<div class="pl-scroll">'+(!list.length
+      ? '<p class="pl-none">'+(PL.q.trim() ? "No " + Tn[1].toLowerCase() + " match the search." : "No " + Tn[1].toLowerCase() + ". Add " + Tn[1].toLowerCase() + " on the map.")+'</p>'
+      : plGroupKeys(P.rows).map(g=>{
+          const key = t + "|" + g, shut = PL.gshut.has(key);
+          return '<div class="lgrp'+(shut ? " shut" : "")+'"><button class="lg-h" data-plg="'+esc(key)+'" aria-expanded="'+!shut+'">'+ico("i-chev")+
+            '<span class="lg-n">'+esc(g || "Ungrouped")+' ('+list.filter(p => p.g === g).length+')</span></button>'+
+            (shut ? '' : P.rows.filter(p => p.g === g).map(row).join(""))+'</div>';
+        }).join(""))+'</div>'+ pagerHTML("places", P);
+  const sc2 = el.querySelector(".pl-scroll"); if(sc2) sc2.scrollTop = y;
+}
+function renderPlaces(){
+  const el = $("#lp-places");
+  if(el.dataset.type !== PL.type || !el.firstChild){ el.innerHTML = placesPane(); el.dataset.type = PL.type; $("#pl-q").value = PL.q; }
+  renderPlList();
+}
+function plDelete(ids, t){
+  const list = PLC[t];
+  ids.forEach(id => { const i = list.findIndex(p => p.id === id); if(i < 0) return; list.splice(i, 1); PL.sel.delete(id); });
+  $("#lp-places").dataset.type = ""; renderPlaces(); renderMap();
+}
+
+/* properties panel for a new or edited place: sits on the map so clicks on the map add points */
+const PL_NEW = {markers:"New marker 1", routes:"New route 1", zones:"New zone 1"};
+function plOpen(t, p){
+  const f = p ? Object.assign({type:t}, JSON.parse(JSON.stringify(p))) :
+    {type:t, id:null, n:PL_NEW[t], g:"", desc:"", on:true, nv:true, col:t === "markers" ? PIN_COL[0] : "#C8253A", r:0.1, dev:0.5, area:"Off", pts:[], icons:"default"};
+  if(f.nv == null) f.nv = true; if(f.icons == null) f.icons = "default";
+  PL.form = f; renderPlForm();
+  if(p && p.pts.length){
+    const xs = p.pts.map(mX), ys = p.pts.map(mY), x0 = Math.min.apply(null, xs), x1 = Math.max.apply(null, xs), y0 = Math.min.apply(null, ys), y1 = Math.max.apply(null, ys);
+    st.follow = null; st.followAll = false;
+    st.zoom = +clamp(Math.min(VW / (x1 - x0 + 160), VH / (y1 - y0 + 160)), 1, 4).toFixed(3); st.zc = [(x0 + x1) / 2, (y0 + y1) / 2];
+    /* centre it in the part of the map not covered by the list and this panel */
+    const r = $("#mapslot").getBoundingClientRect(), sc = Math.max(r.width / (VW / st.zoom), r.height / (VH / st.zoom));
+    const covered = $("#plpanel").getBoundingClientRect().right - r.left;
+    if(sc > 0 && covered > 0) st.zc[0] -= covered / 2 / sc;
+  }
+  renderMap();
+  setTimeout(()=>{ const i = $("#pf-n"); if(i){ i.focus(); i.select(); } }, 30);
+}
+function plClose(){ PL.form = null; $("#plpanel").hidden = true; $("#plpanel").innerHTML = ""; $("#maparea").classList.remove("drawing"); renderMap(); }
+function plFormRead(){
+  const f = PL.form; if(!f) return null;
+  const v = id => { const i = $("#" + id); return i ? i : null; };
+  if(v("pf-n")) f.n = v("pf-n").value;
+  if(v("pf-g")) f.g = v("pf-g").value;
+  if(v("pf-d")) f.desc = v("pf-d").value;
+  if(v("pf-col")) f.col = v("pf-col").value;
+  if(v("pf-on")) f.on = v("pf-on").checked;
+  if(v("pf-nv")) f.nv = v("pf-nv").checked;
+  if(v("pf-r")) f.r = v("pf-r").value;
+  if(v("pf-dev")) f.dev = v("pf-dev").value;
+  if(v("pf-area")) f.area = v("pf-area").value;
+  return f;
+}
+function plPtsText(){
+  const f = PL.form, need = f.type === "zones" ? 3 : 2;
+  if(f.type === "markers") return f.pts.length ? f.pts[0][0].toFixed(6) + ", " + f.pts[0][1].toFixed(6) : (f.id ? "Click on the map to change position" : "Click on the map to set position");
+  return 'Points on map: <strong>'+f.pts.length+'</strong>'+(f.pts.length < need ? ' — need at least '+need : '');
+}
+function plRefreshPts(){
+  const f = PL.form; if(!f) return;
+  const t = $("#pf-pts"); if(t) t.innerHTML = plPtsText();
+  const u = $('[data-pf="undo"]'), c = $('[data-pf="clear"]');
+  if(u) u.disabled = !f.pts.length; if(c) c.disabled = !f.pts.length;
+}
+function renderPlForm(){
+  const f = PL.form, t = f.type, T1 = PL_T[t][0], el = $("#plpanel");
+  const fld = (lab, html, id) => '<div class="pp-r"><label'+(id ? ' for="'+id+'"' : '')+'>'+lab+'</label><div class="pp-c">'+html+'</div></div>';
+  const chk = (id, lab, on) => '<label class="pp-chk"><input type="checkbox" id="'+id+'"'+(on ? " checked" : "")+'>'+lab+'</label>';
+  const groups = '<select id="pf-g"><option value="">Ungrouped</option>'+PLGROUPS.map(g=>'<option'+(g.n === f.g ? " selected" : "")+'>'+esc(g.n)+'</option>').join("")+'</select>';
+  let body = fld("Name", '<input id="pf-n" maxlength="80" value="'+esc(f.n)+'">', "pf-n");
+  if(t === "markers"){
+    body += fld("Description", '<input id="pf-d" maxlength="120" value="'+esc(f.desc)+'">', "pf-d")+
+      fld("Group", groups, "pf-g")+ chk("pf-on", "Marker visible", f.on)+
+      fld("Radius (km)", '<input id="pf-r" inputmode="decimal" value="'+esc(String(f.r))+'">', "pf-r")+
+      fld("Position", '<div class="pp-pts" id="pf-pts"></div>')+
+      '<div class="pp-icons"><div class="pp-tabs" role="tablist"><button role="tab" data-pf="icons:default" aria-selected="'+(f.icons === "default")+'" class="'+(f.icons === "default" ? "on" : "")+'">Default</button>'+
+        '<button role="tab" data-pf="icons:custom" aria-selected="'+(f.icons === "custom")+'" class="'+(f.icons === "custom" ? "on" : "")+'">Custom</button></div>'+
+        (f.icons === "default" ? '<div class="pp-grid">'+PIN_COL.map(c=>'<button class="pp-ic'+(c === f.col ? " on" : "")+'" data-pfic="'+c+'" title="Marker icon" aria-label="Marker icon '+c+'" aria-pressed="'+(c === f.col)+'" style="color:'+c+'">'+ico("i-pin")+'</button>').join("")+'</div>'
+          : '<p class="pp-none">No custom icons.</p>')+'</div>';
+  } else {
+    body += fld("Group", groups, "pf-g")+
+      fld("Color", '<input type="color" id="pf-col" value="'+f.col+'">', "pf-col")+
+      chk("pf-on", T1 + " visible", f.on)+ chk("pf-nv", "Name visible", f.nv)+
+      (t === "routes" ? fld("Deviation (km)", '<input id="pf-dev" inputmode="decimal" value="'+esc(String(f.dev))+'">', "pf-dev")
+        : fld("Measure area", '<select id="pf-area"><option value="Off"'+(f.area === "Off" ? " selected" : "")+'>Off</option><option value="On"'+(f.area === "On" ? " selected" : "")+'>On</option></select>', "pf-area"))+
+      fld(t === "routes" ? "Path" : "Vertices", '<div class="pp-pts" id="pf-pts"></div><div class="pp-pb"><button class="btn btn-quiet btn-sm" data-pf="undo">Undo last point</button>'+
+        '<button class="btn btn-quiet btn-sm" data-pf="clear">'+(t === "routes" ? "Clear path" : "Clear polygon")+'</button></div>'+
+        (t === "zones" ? '<p class="pp-tip">Tip: right-click the map to remove the last point (same as Undo).</p>' : ''));
+  }
+  el.innerHTML = '<div class="pp-h"><h3>'+T1+' properties</h3><button class="d-close" data-pf="close" aria-label="Close">'+ico("i-close")+'</button></div>'+
+    '<div class="pp-b">'+body+'<p class="pp-err" id="pf-err" hidden></p></div>'+
+    '<div class="pp-f"><button class="btn btn-quiet btn-sm" data-pf="close">Cancel</button><button class="btn btn-primary btn-sm" data-pf="save">Save</button></div>';
+  el.hidden = false; $("#maparea").classList.add("drawing");
+  plRefreshPts();
+}
+function plSave(){
+  const f = plFormRead(), err = $("#pf-err"), t = f.type;
+  const fail = m => { err.textContent = m; err.hidden = false; };
+  if(!f.n.trim()) return fail("Name is required.");
+  if(t === "markers" && !f.pts.length) return fail("Select a point on map.");
+  if(t === "routes" && f.pts.length < 2) return fail("Add at least two points on the map (click to draw the route).");
+  if(t === "zones" && f.pts.length < 3) return fail("Add at least three points on the map (click to draw the polygon).");
+  const rec = {n:f.n.trim(), g:f.g, col:f.col, on:f.on, pts:f.pts};
+  if(t === "markers") Object.assign(rec, {desc:f.desc.trim(), r:+f.r || 0.1});
+  if(t === "routes") Object.assign(rec, {nv:f.nv, dev:+f.dev || 0.5});
+  if(t === "zones") Object.assign(rec, {nv:f.nv, area:f.area});
+  if(f.id) Object.assign(plFind(f.id), rec); else PLC[t].push(Object.assign({id:plId()}, rec));
+  PL.form = null; $("#plpanel").hidden = true; $("#maparea").classList.remove("drawing");
+  toast(PL_T[t][0] + " saved.");
+  $("#lp-places").dataset.type = ""; renderPlaces(); renderMap();
+}
+
+/* place groups window: one list for all place types (name + description) */
+const PG = {sel:new Set(), edit:null};
+function openPg(){ PG.sel.clear(); PG.edit = null; renderPg(); $("#pgmodal").classList.add("on"); }
+function closePg(){ $("#pgmodal").classList.remove("on"); PG.edit = null; $("#lp-places").dataset.type = ""; renderPlaces(); }
+function renderPg(){
+  const head = '<div class="sheet-head"><span class="sheet-ico">'+ico("i-groups-cog")+'</span><div style="flex:1"><h2 id="pghead">'+(PG.edit ? (PG.edit.i == null ? "Add group" : "Edit group") : "Groups")+'</h2></div>'+
+    '<button class="d-close" data-pg="close" aria-label="Close">'+ico("i-close")+'</button></div>';
+  if(PG.edit){
+    $("#pgsheet").innerHTML = head + '<div class="form-body">'+
+      '<div class="f'+(PG.edit.err ? " err" : "")+'"><label for="pg-n">Name<span class="req">*</span></label><input id="pg-n" maxlength="40" value="'+esc(PG.edit.n)+'"><span class="msg">Group name is required</span></div>'+
+      '<div class="f"><label for="pg-d">Description</label><input id="pg-d" maxlength="120" value="'+esc(PG.edit.d)+'"></div></div>'+
+      '<div class="sheet-foot"><span></span><div class="foot-acts"><button class="btn btn-quiet" data-pg="cancel">Cancel</button><button class="btn btn-primary" data-pg="save">Save</button></div></div>';
+    setTimeout(()=> $("#pg-n") && $("#pg-n").focus(), 30);
+    return;
+  }
+  const P = pageOf(PLGROUPS, "pgroups"), pg = st.pg.pgroups;
+  const allOn = P.rows.length > 0 && P.rows.every(g => PG.sel.has(g.n));
+  $("#pgsheet").innerHTML = head + '<div class="form-body pg-body">'+
+    '<div class="set-table"><table><thead><tr><th class="cb"><input type="checkbox" data-pgall'+(allOn ? " checked" : "")+' aria-label="Select all"></th><th>Name</th><th>Description</th><th class="r"></th></tr></thead><tbody>'+
+    (P.rows.length ? P.rows.map(g=>{ const i = PLGROUPS.indexOf(g);
+      return '<tr class="'+(PG.sel.has(g.n) ? "picked" : "")+'"><td class="cb"><input type="checkbox" data-pgsel="'+i+'"'+(PG.sel.has(g.n) ? " checked" : "")+' aria-label="Select '+esc(g.n)+'"></td>'+
+        '<td><b>'+esc(g.n)+'</b></td><td class="muted">'+esc(g.d || "")+'</td>'+
+        '<td class="r acts"><button class="ib" data-pgedit="'+i+'" title="Edit" aria-label="Edit '+esc(g.n)+'">'+ico("i-edit")+'</button><button class="ib" data-pgdel="'+i+'" title="Delete" aria-label="Delete '+esc(g.n)+'">'+ico("i-trash")+'</button></td></tr>'; }).join("")
+      : '<tr><td colspan="4" class="muted">No groups.</td></tr>')+'</tbody></table></div></div>'+
+    '<div class="sheet-foot pg-foot"><div class="pg-tools"><button class="ib" data-pg="add" title="Add group" aria-label="Add group">'+ico("i-plus")+'</button>'+
+      '<button class="ib" data-pg="refresh" title="Refresh" aria-label="Refresh">'+ico("i-refresh")+'</button>'+
+      '<button class="ib" data-pg="delsel" title="Delete selected" aria-label="Delete selected"'+(PG.sel.size ? "" : " disabled")+'>'+ico("i-trash")+'</button></div>'+
+      '<div class="pg-nav"><button class="ib" data-pgm="pgroups:first" title="First page" aria-label="First page"'+(pg.p <= 1 ? " disabled" : "")+'>|‹</button>'+
+        '<button class="ib" data-pgm="pgroups:prev" title="Previous page" aria-label="Previous page"'+(pg.p <= 1 ? " disabled" : "")+'>‹</button>'+
+        '<span>Page '+pg.p+' of '+P.pages+'</span>'+
+        '<button class="ib" data-pgm="pgroups:next" title="Next page" aria-label="Next page"'+(pg.p >= P.pages ? " disabled" : "")+'>›</button>'+
+        '<button class="ib" data-pgm="pgroups:last" title="Last page" aria-label="Last page"'+(pg.p >= P.pages ? " disabled" : "")+'>›|</button>'+
+        '<select data-pgn="pgroups" aria-label="Rows per page">'+PER.pgroups.map(n=>'<option'+(n === pg.n ? " selected" : "")+'>'+n+'</option>').join("")+'</select></div>'+
+      '<span class="pg-view">View '+(P.total ? P.from + 1 : 0)+' - '+(P.from + P.rows.length)+' of '+P.total+'</span></div>';
+}
+function pgDelete(names){
+  names.forEach(n => { const i = PLGROUPS.findIndex(g => g.n === n); if(i < 0) return; PLGROUPS.splice(i, 1);
+    Object.keys(PLC).forEach(t => PLC[t].forEach(p => { if(p.g === n) p.g = ""; })); PG.sel.delete(n); });
+  renderPg();
+}
+function pgSave(){
+  const n = $("#pg-n").value.trim(), d = $("#pg-d").value.trim(), e = PG.edit;
+  if(!n){ e.err = true; e.n = n; e.d = d; renderPg(); return; }
+  if(PLGROUPS.some((g, i) => g.n.toLowerCase() === n.toLowerCase() && i !== e.i)){ toast("There is already a group with this name"); return; }
+  if(e.i == null) PLGROUPS.push({n:n, d:d});
+  else { const old = PLGROUPS[e.i].n; PLGROUPS[e.i] = {n:n, d:d}; Object.keys(PLC).forEach(t => PLC[t].forEach(p => { if(p.g === old) p.g = n; })); }
+  PG.edit = null; renderPg(); toast("Group saved successfully.");
+}
+
+/* import / export: one .plc file with markers, routes, zones and their groups */
+function plExport(){
+  const data = {format:"plc", version:1, groups:PLGROUPS, markers:PLC.markers, routes:PLC.routes, zones:PLC.zones};
+  downloadFile(JSON.stringify(data, null, 1), "places_" + TODAY + ".plc", "application/json");
+  toast("Markers exported successfully.");
+}
+function plImport(txt){
+  let d; try{ d = JSON.parse(txt); }catch(e){ return -1; }
+  if(!d || d.format !== "plc") return -1;
+  let n = 0;
+  (d.groups || []).forEach(g => { if(g && g.n && !PLGROUPS.some(x => x.n === g.n)) PLGROUPS.push({n:String(g.n), d:String(g.d || "")}); });
+  ["markers","routes","zones"].forEach(t => (d[t] || []).forEach(p => {
+    if(!p || !p.n || !Array.isArray(p.pts) || !p.pts.length) return;
+    PLC[t].push(Object.assign({}, p, {id:plId(), on:p.on !== false, g:p.g || "", desc:p.desc || ""})); n++;
+  }));
+  return n;
+}
+
+/* ================= wiring ================= */
 $("#ltabs").addEventListener("click", e=>{
   const b = e.target.closest("[data-ltab]"); if(!b) return;
-  st.ltab = b.dataset.ltab; st._hxp = false;
-  if(st.ltab !== "events") st.evPin = null;
+  st.ltab = b.dataset.ltab; st.xpm = null;
+  if(st.ltab !== "events" && st.ltab !== "history") st.evPin = null;
   render();
 });
 $("#ltabs").addEventListener("keydown", e=>{
-  const ids = ["vehicles","events","history"], at = ids.indexOf(st.ltab);
+  const ids = ["vehicles","events","places","history"], at = ids.indexOf(st.ltab);
   const to = {ArrowRight:at + 1, ArrowLeft:at - 1}[e.key]; if(to === undefined) return;
-  e.preventDefault(); st.ltab = ids[(to + 3) % 3]; if(st.ltab !== "events") st.evPin = null; render();
+  e.preventDefault(); st.ltab = ids[(to + ids.length) % ids.length]; if(st.ltab !== "events" && st.ltab !== "history") st.evPin = null; render();
   const b = $('#ltabs [data-ltab="' + st.ltab + '"]'); if(b) b.focus();
 });
+/* export menus open from any tab; a click elsewhere closes them */
+document.addEventListener("click", e=>{
+  const x = e.target.closest("[data-xpo]"), f = e.target.closest("[data-xpf]");
+  if(f){ const p = f.dataset.xpf.split(":"); st.xpm = null;
+    if(p[0] === "assets") exportAssets(p[1]); else if(p[0] === "events") exportEvents(p[1]); else exportHistory(p[1]);
+    p[0] === "assets" ? renderAssetExport() : redrawFleet(); return; }
+  if(x){ const id = x.dataset.xpo; st.xpm = st.xpm === id ? null : id; id === "assets" ? renderAssetExport() : redrawFleet(); return; }
+  if(st.xpm && !e.target.closest(".xp-f")){ const id = st.xpm; st.xpm = null; id === "assets" ? renderAssetExport() : redrawFleet(); }
+});
+
+/* Assets tab: toolbar + column header */
+$("#lshare").addEventListener("click", ()=> openSharePick());
+$("#lrefresh").addEventListener("click", ()=>{ render(); toast("Asset list refreshed · " + hhmm(NOW)); });
+$("#ldetails").addEventListener("click", ()=> openOD());
+$("#lcols").addEventListener("click", e=>{
+  const s = e.target.closest("[data-lsort]");
+  if(s){ const k = s.dataset.lsort; st.sort = st.sort.k === k ? {k:k, dir:-st.sort.dir} : {k:k, dir:k === "speed" ? -1 : 1}; st.pg.assets.p = 1; renderList(); renderRail(); return; }
+  const b = e.target.closest("[data-lh]"); if(!b || b.tagName === "INPUT") return;
+  if(b.dataset.lh === "groups"){ const keys = groupKeys(visible()), shut = keys.every(k => st.gshut.has(k));
+    keys.forEach(k => shut ? st.gshut.delete(k) : st.gshut.add(k)); renderList(); return; }
+  if(b.dataset.lh === "follow"){
+    st.followAll = !st.followAll;
+    if(st.followAll){ st.follow = null; st.zoom = 1; st.zc = null; st.trip = null; }
+    render(); toast(st.followAll ? "Following all assets" : "Stopped following all assets");
+  }
+});
+$("#lcols").addEventListener("change", e=>{
+  if(e.target.dataset.lh !== "vis") return;
+  const list = visible(), show = e.target.checked;
+  list.forEach(a => show ? st.hide.delete(a.imei) : st.hide.add(a.imei));
+  render();
+});
+$("#lpager").addEventListener("click", e=>{ pagerEvent(e, ()=>{ renderList(); $("#rows").scrollTop = 0; }); });
+$("#lpager").addEventListener("change", e=>{ pagerEvent(e, ()=>{ renderList(); $("#rows").scrollTop = 0; }); });
+
+$("#odmodal").addEventListener("click", e=>{
+  const t = e.target;
+  if(t === e.currentTarget || t.closest('[data-od="close"]')){ closeOD(); return; }
+  if(pagerEvent(e, renderODTable)) return;
+  if(OD.menu && !t.closest(".xp")){ OD.menu = false; renderOD(); }
+  const f = t.closest("[data-odf]");
+  if(f){ OD.f = f.dataset.odf; st.pg.od.p = 1; renderOD(); return; }
+  const s = t.closest("[data-odsort]");
+  if(s){ const k = s.dataset.odsort; OD.sort = OD.sort.k === k ? {k:k, dir:-OD.sort.dir} : {k:k, dir:1}; renderODTable(); return; }
+  const b = t.closest("[data-od]"); if(!b) return;
+  const k = b.dataset.od;
+  if(k === "cols"){ OD.menu = !OD.menu; renderOD(); return; }
+  if(k === "colsall"){ OD.hide.clear(); saveODCols(); renderOD(); return; }
+  if(k === "export") exportOD();
+});
+$("#odmodal").addEventListener("change", e=>{
+  if(pagerEvent(e, renderODTable)) return;
+  const c = e.target.closest("[data-odcol]"); if(!c) return;
+  c.checked ? OD.hide.delete(c.dataset.odcol) : OD.hide.add(c.dataset.odcol);
+  saveODCols(); renderOD();
+});
+$("#odmodal").addEventListener("input", e=>{ if(e.target.id === "od-q"){ OD.q = e.target.value; st.pg.od.p = 1; renderODTable(); } });
+
+/* Events + History (#lp-fleet) */
 $("#lp-fleet").addEventListener("click", e=>{
   const t = e.target;
-  const fa = t.closest("[data-fall]");
-  if(fa){ st.fleetAllFor = fa.dataset.fall === "1" ? st.sel : null; renderFleet(); return; }
-  const ack = t.closest("[data-evack]");
-  if(ack){ st.ack.add(ack.dataset.evack); st._keepFleetScroll = true; render(); toast("Alert acknowledged"); return; }
-  const loc = t.closest("[data-evloc]");
-  if(loc){ const ev = findEvent(loc.dataset.evloc); if(ev){ openEvent(ev); toast("Showing " + ev.a.n + " on the map"); } return; }
-  const et = t.closest("[data-etype]");
-  if(et){ st.etype = et.dataset.etype; renderFleet(); return; }
-  const row = t.closest("[data-ev]");
-  if(row){ const ev = findEvent(row.dataset.ev); if(ev) openEvent(ev); return; }
-  const hv = t.closest("[data-hveh]");
-  if(hv){ const k = hv.dataset.hveh; st.hcol.has(k) ? st.hcol.delete(k) : st.hcol.add(k); st._keepFleetScroll = true; renderFleet(); return; }
-  const ha = t.closest("[data-hall]");
-  if(ha){ if(ha.dataset.hall === "close") scopeAssets().forEach(a => st.hcol.add(a.imei)); else st.hcol.clear(); renderFleet(); return; }
-  const ht = t.closest("[data-htrip]");
-  if(ht){ const p = ht.dataset.htrip.split(":"); openFleetTrip(ASSETS[+p[0]], +p[1]); return; }
-  const hx = t.closest("[data-hxp]");
-  if(hx){ st._hxp = false; exportFleetTrips(hx.dataset.hxp); renderFleet(); return; }
-  const act = t.closest("[data-act]");
-  if(!act){ if(st._hxp){ st._hxp = false; renderFleet(); } return; }
-  const k = act.dataset.act;
-  if(k === "exev"){ exportFleetEvents(); return; }
-  if(k === "hxp"){ st._hxp = !st._hxp; renderFleet(); return; }
-  st._hxp = false;
-  if(k === "hfshow"){ st.hf = Object.assign({}, st.hfd); renderFleet(); toast("Showing " + rangeLabel(st.hf)); return; }
-  if(k === "hfcancel"){ st.hfd = Object.assign({}, st.hf); renderFleet(); return; }
+  if(pagerEvent(e, ()=>{ renderEvTable(); const l = $("#lp-fleet .ev-scroll"); if(l) l.scrollTop = 0; })) return;
+  const es = t.closest("[data-esort]");
+  if(es){ const k = es.dataset.esort; st.esort = st.esort.k === k ? {k:k, dir:-st.esort.dir} : {k:k, dir:k === "time" ? -1 : 1}; st.pg.events.p = 1; renderEvTable(); return; }
+  const er = t.closest("[data-evrow]");
+  if(er){ const ev = findEvent(er.dataset.evrow); if(ev) openEvent(ev); return; }
+  const ev = t.closest("[data-ev]");
+  if(ev){
+    if(ev.dataset.ev === "refresh"){ renderEvTable(); toast("Events refreshed · " + hhmm(NOW)); return; }
+    if(ev.dataset.ev === "delall") confirmBox("Delete events", "Are you sure to delete events?", "Yes", ()=>{
+      evAll().forEach(x => { st.evDel.add(x.id); if(x.kind === "towing") st.ack.add(x.id); });
+      st.evPin = null; render(); toast("Events deleted");
+    });
+    return;
+  }
+  const hr = t.closest("[data-hrow]");
+  if(hr){ histPick(+hr.dataset.hrow); return; }
+  const h = t.closest("[data-h]");
+  if(h){ if(h.dataset.h === "show") histShow(); else if(h.dataset.h === "hide") histHide(); }
 });
 $("#lp-fleet").addEventListener("keydown", e=>{
-  if((e.key === "Enter" || e.key === " ") && e.target.matches("[data-ev]")){ e.preventDefault(); const ev = findEvent(e.target.dataset.ev); if(ev) openEvent(ev); }
-  if(e.key === "Enter" && /^hf-/.test(e.target.id || "")){ e.target.dispatchEvent(new Event("change", {bubbles:true})); const s = $('[data-act="hfshow"]'); if(s && !s.disabled) s.click(); }
+  if((e.key === "Enter" || e.key === " ") && e.target.matches("[data-evrow]")){ e.preventDefault(); const ev = findEvent(e.target.dataset.evrow); if(ev) openEvent(ev); }
+  if((e.key === "Enter" || e.key === " ") && e.target.matches("[data-hrow]")){ e.preventDefault(); histPick(+e.target.dataset.hrow); }
 });
+$("#lp-fleet").addEventListener("input", e=>{ if(e.target.id === "ev-q"){ st.eq = e.target.value; st.pg.events.p = 1; renderEvTable(); } });
 $("#lp-fleet").addEventListener("change", e=>{
-  const id = e.target.id, v = e.target.value;
-  if(e.target.name === "hview"){ st.hview = v; renderFleet(); return; }
-  if(id === "ef-type"){ st.etype = v; renderFleet(); return; }
-  if(id === "ef-preset"){
-    if(v === "custom"){ st.ef.preset = "custom"; renderFleet(); return; }
-    setFilter("ef", v); st.evPin = null; render(); return;
+  if(pagerEvent(e, renderEvTable)) return;
+  const id = e.target.id, v = e.target.value, d = st.hfd;
+  if(id === "h-obj"){ st.hObj = v; return; }
+  if(id === "h-preset"){
+    if(v !== "custom"){ const r = presetRange(v); Object.assign(d, r); }
+    d.preset = v; redrawFleet(); return;
   }
-  if(id === "ef-from" || id === "ef-to"){
-    if(!v) return;
-    const next = Object.assign({}, st.ef, id === "ef-from" ? {from:v} : {to:v});
-    if(next.from > next.to){ toast("The start is after the end"); renderFleet(); return; }
-    st.ef = next; renderFleet(); return;
-  }
-  if(id === "hf-preset"){
-    if(v === "custom"){ st.hfd.preset = "custom"; renderFleet(); $("#hf-from").focus(); return; }
-    setFilter("hf", v); renderFleet(); return;
-  }
-  if(id === "hf-stop"){ st.hf.stop = st.hfd.stop = +v; renderFleet(); return; }
-  if(/^hf-(from|fromT|to|toT)$/.test(id)){
-    if(!v) return;
-    st.hfd[id.slice(3)] = v; st.hfd.preset = "custom";
-    renderFleet(); const again = document.getElementById(id); if(again) again.focus();
+  if(id === "h-stop"){ d.stop = +v; return; }
+  if(/^h-(from|to)T?$/.test(id)){ if(!v) return; d[id.slice(2)] = v; }
+});
+
+/* Places */
+$("#lp-places").addEventListener("click", e=>{
+  const t = e.target;
+  if(pagerEvent(e, renderPlList)) return;
+  const cb = t.closest("[data-plsel]");
+  if(cb){ cb.checked ? PL.sel.add(cb.dataset.plsel) : PL.sel.delete(cb.dataset.plsel); renderPlList(); return; }
+  const ca = t.closest("[data-plall]");
+  if(ca){ pageOf(plOrder(plFiltered()), "places").rows.forEach(p => ca.checked ? PL.sel.add(p.id) : PL.sel.delete(p.id)); renderPlList(); return; }
+  const ed = t.closest("[data-pledit]");
+  if(ed){ plOpen(PL.type, plFind(ed.dataset.pledit)); return; }
+  const del = t.closest("[data-pldel]");
+  if(del){ const p = plFind(del.dataset.pldel), ty = PL.type;
+    confirmBox("Delete " + PL_T[ty][0].toLowerCase(), "Delete " + p.n + "?", "Delete", ()=>{ plDelete([p.id], ty); toast(PL_T[ty][0] + " deleted."); }); return; }
+  const g = t.closest("[data-plg]");
+  if(g){ const k = g.dataset.plg; PL.gshut.has(k) ? PL.gshut.delete(k) : PL.gshut.add(k); renderPlList(); return; }
+  const b = t.closest("[data-pl]"); if(!b) return;
+  const k = b.dataset.pl, ty = PL.type, Tn = PL_T[ty];
+  if(k === "refresh"){ renderPlList(); renderMap(); toast(Tn[1] + " refreshed · " + hhmm(NOW)); }
+  else if(k === "add") plOpen(ty, null);
+  else if(k === "groups") openPg();
+  else if(k === "import") $("#pl-file").click();
+  else if(k === "export") plExport();
+  else if(k === "gall"){ const keys = plGroupKeys(plFiltered()).map(x => ty + "|" + x), shut = keys.every(x => PL.gshut.has(x));
+    keys.forEach(x => shut ? PL.gshut.delete(x) : PL.gshut.add(x)); renderPlList(); }
+  else if(k === "delsel"){
+    const ids = PLC[ty].filter(p => PL.sel.has(p.id)).map(p => p.id);
+    if(!ids.length){ toast("Please select at least one " + Tn[0].toLowerCase() + " to delete."); return; }
+    confirmBox("Delete selected", "Are you sure you want to delete " + ids.length + " " + Tn[0].toLowerCase() + "(s)?", "Delete", ()=>{
+      plDelete(ids, ty); toast("Successfully deleted " + ids.length + " " + Tn[0].toLowerCase() + "(s)."); });
   }
 });
+$("#lp-places").addEventListener("input", e=>{ if(e.target.id === "pl-q"){ PL.q = e.target.value; st.pg.places.p = 1; renderPlList(); } });
+$("#lp-places").addEventListener("change", e=>{
+  if(pagerEvent(e, renderPlList)) return;
+  if(e.target.name === "pltype"){ PL.type = e.target.value; PL.sel.clear(); st.pg.places.p = 1; renderPlaces(); }
+});
+$("#pl-file").addEventListener("change", e=>{
+  const f = e.target.files[0]; e.target.value = ""; if(!f) return;
+  if(!/\.plc$/i.test(f.name)){ toast("Invalid file format. Expected .plc file."); return; }
+  const r = new FileReader();
+  r.onload = () => { const n = plImport(String(r.result));
+    toast(n < 0 ? "Failed to import markers. Please check file format." : "Successfully imported " + n + " items.");
+    $("#lp-places").dataset.type = ""; renderPlaces(); renderMap(); };
+  r.readAsText(f);
+});
+/* map clicks add points to the place being drawn; right-click removes the last one */
+const mapLatLng = e => {
+  const svg = $("#mapslot svg"), p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY;
+  const q = p.matrixTransform(svg.getScreenCTM().inverse());
+  return [+(BOX.lat0 + (1 - q.y / VH) * (BOX.lat1 - BOX.lat0)).toFixed(6), +(BOX.lng0 + q.x / VW * (BOX.lng1 - BOX.lng0)).toFixed(6)];
+};
+$("#mapslot").addEventListener("click", e=>{
+  const f = PL.form; if(!f || !$("#mapslot svg")) return;
+  plFormRead();
+  if(f.type === "markers") f.pts = [mapLatLng(e)]; else f.pts.push(mapLatLng(e));
+  plRefreshPts(); renderMap();
+});
+$("#mapslot").addEventListener("contextmenu", e=>{
+  const f = PL.form; if(!f || f.type === "markers") return;
+  e.preventDefault(); plFormRead(); f.pts.pop(); plRefreshPts(); renderMap();
+});
+$("#plpanel").addEventListener("click", e=>{
+  const ic = e.target.closest("[data-pfic]");
+  if(ic){ plFormRead(); PL.form.col = ic.dataset.pfic; renderPlForm(); renderMap(); return; }
+  const b = e.target.closest("[data-pf]"); if(!b) return;
+  const k = b.dataset.pf, f = PL.form;
+  if(k === "close") plClose();
+  else if(k === "save") plSave();
+  else if(k === "undo"){ plFormRead(); f.pts.pop(); plRefreshPts(); renderMap(); }
+  else if(k === "clear"){ plFormRead(); f.pts = []; plRefreshPts(); renderMap(); }
+  else if(/^icons:/.test(k)){ plFormRead(); f.icons = k.split(":")[1]; renderPlForm(); }
+});
+$("#plpanel").addEventListener("input", e=>{ plFormRead(); if(/pf-(col|nv|on|area)/.test(e.target.id)) renderMap(); });
+$("#plpanel").addEventListener("change", e=>{ plFormRead(); renderMap(); });
+$("#plpanel").addEventListener("keydown", e=>{ if(e.key === "Enter" && e.target.matches("input:not([type=checkbox]):not([type=color])")){ e.preventDefault(); plSave(); } });
+$("#pgmodal").addEventListener("click", e=>{
+  const t = e.target;
+  if(t === e.currentTarget){ closePg(); return; }
+  if(pagerEvent(e, renderPg)) return;
+  const ca = t.closest("[data-pgall]");
+  if(ca){ pageOf(PLGROUPS, "pgroups").rows.forEach(g => ca.checked ? PG.sel.add(g.n) : PG.sel.delete(g.n)); renderPg(); return; }
+  const cb = t.closest("[data-pgsel]");
+  if(cb){ const n = PLGROUPS[+cb.dataset.pgsel].n; cb.checked ? PG.sel.add(n) : PG.sel.delete(n); renderPg(); return; }
+  const ed = t.closest("[data-pgedit]");
+  if(ed){ const i = +ed.dataset.pgedit; PG.edit = {i:i, n:PLGROUPS[i].n, d:PLGROUPS[i].d || ""}; renderPg(); return; }
+  const dl = t.closest("[data-pgdel]");
+  if(dl){ const n = PLGROUPS[+dl.dataset.pgdel].n;
+    confirmBox("Delete group", "Are you sure you want to delete this group?", "Delete", ()=>{ pgDelete([n]); toast("Group deleted successfully."); }); return; }
+  const b = t.closest("[data-pg]"); if(!b) return;
+  const k = b.dataset.pg;
+  if(k === "close") closePg();
+  else if(k === "add"){ PG.edit = {i:null, n:"", d:""}; renderPg(); }
+  else if(k === "refresh"){ renderPg(); toast("Groups refreshed"); }
+  else if(k === "cancel"){ PG.edit = null; renderPg(); }
+  else if(k === "save") pgSave();
+  else if(k === "delsel"){ const names = [...PG.sel];
+    confirmBox("Delete groups", "Are you sure you want to delete " + names.length + " group(s)?", "Delete", ()=>{ pgDelete(names); toast("Successfully deleted " + names.length + " group(s)."); }); }
+});
+$("#pgmodal").addEventListener("change", e=>{ pagerEvent(e, renderPg); });
+$("#pgmodal").addEventListener("keydown", e=>{ if(e.key === "Enter" && /^pg-[nd]$/.test(e.target.id)){ e.preventDefault(); pgSave(); } });
+$("#cfmodal").addEventListener("click", e=>{
+  if(e.target === e.currentTarget || e.target.closest('[data-cf="no"]')){ closeConfirm(); return; }
+  if(e.target.closest('[data-cf="yes"]')){ const f = st._cf; closeConfirm(); if(f) f(); }
+});
+
+/* ---- tooltips for icon buttons: the button's name shows right away on hover or keyboard focus ---- */
+(function(){
+  const tip = document.createElement("div"); tip.className = "itip"; tip.setAttribute("role", "tooltip"); document.body.appendChild(tip);
+  let cur = null, tm = 0;
+  const pick = t => { const el = t && t.closest && t.closest("button, a, label, [role=button]"); if(!el || el.dataset.tv != null) return null;
+    if(el.title){ el.dataset.tip = el.title; el.removeAttribute("title"); }
+    const txt = el.dataset.tip || el.getAttribute("aria-label") || "";
+    return txt && !el.textContent.trim().replace(/[«‹›»|▶■]/g, "") ? el : null; };
+  function show(el){
+    if(!el.isConnected) return;
+    tip.textContent = el.dataset.tip || el.getAttribute("aria-label"); tip.classList.add("on");
+    const r = el.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
+    let top = r.bottom + 6; if(top + h > innerHeight - 6) top = r.top - h - 6;
+    tip.style.left = clamp(r.left + r.width / 2 - w / 2, 6, innerWidth - w - 6) + "px"; tip.style.top = top + "px";
+  }
+  function hide(){ clearTimeout(tm); tip.classList.remove("on"); cur = null; }
+  document.addEventListener("pointerover", e=>{ const el = pick(e.target); if(el === cur) return; hide(); if(!el) return; cur = el; tm = setTimeout(()=> show(el), 200); });
+  document.addEventListener("pointerout", e=>{ if(cur && !cur.contains(e.relatedTarget)) hide(); });
+  document.addEventListener("focusin", e=>{ if(!e.target.matches(":focus-visible")) return; const el = pick(e.target); hide(); if(el){ cur = el; show(el); } });
+  document.addEventListener("focusout", hide);
+  document.addEventListener("pointerdown", hide, true);
+  addEventListener("scroll", hide, true);
+})();
+
+/* "Follow (new window)": the link opens this page with #follow=<IMEI> — a map that tracks just that asset */
+function followFromHash(){
+  const m = /^#follow=(\d{6,})$/.exec(location.hash); if(!m) return;
+  const a = ASSETS.find(x => x.imei === m[1]); if(!a || a.s === "pending") return;
+  $("#do-login").click();
+  st.follow = a; st.followAll = false; st.sel = null; st.listOpen = false;
+  document.title = "Following " + a.n;
+  render();
+}
+setTimeout(followFromHash, 0);
 
 /* ================= admin control panel (r21) =================
    The owner's back office for the whole GPS server: customer accounts, every tracker, trackers nobody has
@@ -6883,16 +7932,20 @@ $("#do-login").addEventListener("click", ()=>{
   startFromPrefs();
   render();
 });
-$("#q").addEventListener("input", e=>{ st.q = e.target.value.trim(); st.sel = null; st.trip = null; render(); });
-$("#gsel").addEventListener("change", e=>{
-  if(e.target.value === "__manage"){ e.target.value = st.group; openSettings("objects", "groups"); return; }
-  st.group = e.target.value; st.sel = null; st.trip = null; render();
+$("#q").addEventListener("input", e=>{
+  st.q = e.target.value.trim(); st.sel = null; st.trip = null; st.pg.assets.p = 1; st.pg.events.p = 1; render();
 });
 $("#segs").addEventListener("click", e=>{
   const b = e.target.closest("[data-filter]"); if(!b) return;
   st.filter = b.dataset.filter; st.sel = null; st.trip = null; render();
 });
 $("#rows").addEventListener("click", e=>{
+  const vis = e.target.closest("[data-vis]");
+  if(vis){ const a = ASSETS[+vis.dataset.vis]; vis.checked ? st.hide.delete(a.imei) : st.hide.add(a.imei); render(); return; }
+  const fol = e.target.closest("[data-fol]");
+  if(fol){ const a = ASSETS[+fol.dataset.fol];
+    if(fol.checked){ st.follow = a; st.followAll = false; st.trip = null; } else if(st.follow === a) st.follow = null;
+    render(); return; }
   const lg = e.target.closest("[data-lgrp]");
   if(lg){ const k = lg.dataset.lgrp; st.gshut.has(k) ? st.gshut.delete(k) : st.gshut.add(k); renderList(); return; }
   const add = e.target.closest("[data-add]");
@@ -6933,7 +7986,7 @@ $("#detail").addEventListener("click", e=>{
   const rt = e.target.closest("[data-rtab]");
   if(rt){ st.detailOpen = true; st.tab = rt.dataset.rtab; renderDetail(); return; }
   const go = e.target.closest("[data-goto]");
-  if(go){ if(go.dataset.goto === "trips") goFleet("history"); return; }
+  if(go){ if(go.dataset.goto === "trips" && st.sel) goHistory(st.sel, "today"); return; }
   const tfp = e.target.closest("[data-tfp]");
   if(tfp){ setTripFilter(tfp.dataset.tfp); st.trip = null; refreshPane(); tripChanged(); return; }
   const day = e.target.closest("[data-day]");
@@ -7050,13 +8103,16 @@ $("#tripbanner").addEventListener("click", e=>{
 });
 $("#followpill").addEventListener("click", e=>{
   if(!e.target.closest('[data-act="unfollow"]')) return;
+  if(st.followAll){ st.followAll = false; render(); toast("Stopped following all assets"); return; }
   const n = st.follow ? st.follow.n : ""; st.follow = null; render(); toast("Stopped following " + n);
 });
-$("#recentre").addEventListener("click", ()=>{ st.follow = null; st.zoom = 1; st.zc = null; saveMapView(); render(); toast("Map fitted to all assets"); });
+$("#recentre").addEventListener("click", ()=>{ st.follow = null; st.followAll = false; PL.focus = null; st.zoom = 1; st.zc = null; saveMapView(); render(); toast("Map fitted to all assets"); });
 $("#zin").addEventListener("click", ()=>{
+  if(st.followAll){ st.followAll = false; renderLeft(); }
   if(!st.zc) st.zc = st.sel && st.sel.s !== "pending" ? [px(st.sel), py(st.sel)] : [VW/2, VH/2];
   st.zoom = Math.min(4, +(st.zoom * 1.5).toFixed(3)); saveMapView(); renderMap(); });
 $("#zout").addEventListener("click", ()=>{
+  if(st.followAll){ st.followAll = false; renderLeft(); }
   st.zoom = Math.max(1, +(st.zoom / 1.5).toFixed(3)); if(st.zoom < 1.01){ st.zoom = 1; } saveMapView(); renderMap(); });
 $("#layersbtn").addEventListener("click", e=>{ e.stopPropagation(); toggleLayers(); });
 $("#layerpop").addEventListener("change", e=>{
@@ -7069,12 +8125,6 @@ $("#layerpop").addEventListener("click", e=>{
 document.addEventListener("pointerdown", e=>{
   if(!$("#layerpop").hidden && !e.target.closest("#layerpop") && !e.target.closest("#layersbtn")) toggleLayers(false);
 });
-$("#lgall").addEventListener("click", e=>{
-  const keys = groupKeys(visible());
-  if(e.currentTarget.dataset.all === "open") keys.forEach(k => st.gshut.delete(k)); else keys.forEach(k => st.gshut.add(k));
-  renderList();
-});
-
 /* Live cards: arrows scroll one card; the arrows follow the scroll position */
 $("#detail").addEventListener("click", e=>{
   const b = e.target.closest("[data-dkscroll]"); if(!b) return;
@@ -7157,7 +8207,8 @@ $("#gpanel").addEventListener("keydown", e=>{
 $("#vmenu").addEventListener("click", e=>{
   const it = e.target.closest("[data-vm]"); if(!it || it.disabled) return;
   const a = st._vm;
-  if(it.dataset.vm === "gmaps"){ closeVMenu(); return; }   /* the link opens itself */
+  if(it.tagName === "A"){ closeVMenu(); return; }   /* links open themselves in a new tab */
+  if(it.dataset.vm === "history"){ st._vmHist = !st._vmHist; openVMenu(ASSETS.indexOf(a), st._vmBtn); return; }
   runVAction(it.dataset.vm, a);
 });
 $("#vmenu").addEventListener("keydown", e=>{
@@ -7174,6 +8225,7 @@ document.addEventListener("pointerdown", e=>{
 });
 
 /* share / command windows */
+$("#shmodal").addEventListener("change", e=>{ if(e.target.id === "sh-asset"){ st._sh = ASSETS[+e.target.value]; st._shNew = null; renderShare(); } });
 $("#shmodal").addEventListener("click", e=>{
   if(e.target === $("#shmodal")){ closeShare(); return; }
   const b = e.target.closest("[data-sh]"); if(!b) return;
@@ -7257,10 +8309,18 @@ $("#bell").addEventListener("click", e=>{ e.stopPropagation(); NTF.open ? ntfClo
 $("#addq").addEventListener("click", ()=> openAssetForm("quick"));
 $("#amodal").addEventListener("click", e=>{
   if(e.target === $("#amodal") || e.target.closest('[data-aact="close"]')){ closeAdd(); return; }
+  const tb = e.target.closest("[data-aftab]");
+  if(tb){ afReadTab(); AF.tab = tb.dataset.aftab; renderAF(); return; }
+  if(e.target.closest('[data-aact="icpick"]')){ afReadTab(); openIconPicker(); return; }
   if(e.target.closest('[data-aact="save"]')) saveAssetForm();
 });
 $("#amodal").addEventListener("submit", e=>{ e.preventDefault(); saveAssetForm(); });
-$("#amodal").addEventListener("input", e=>{ const f = e.target.closest(".f.err"); if(f) f.classList.remove("err"); });
+$("#amodal").addEventListener("input", e=>{
+  const f = e.target.closest(".f.err"); if(f) f.classList.remove("err");
+  /* tail colour: the picker and the hex box stay in step */
+  if(e.target.matches("[data-tailc]")){ const h = e.target.closest(".tailc").querySelector("[data-tailhex]"); h.value = e.target.value.slice(1).toUpperCase(); }
+  if(e.target.matches("[data-tailhex]")){ const v = e.target.value.replace(/[^0-9a-f]/gi, ""); if(v.length === 6) e.target.closest(".tailc").querySelector("[data-tailc]").value = "#" + v; }
+});
 $("#acct").addEventListener("click", ()=> openSettings("account"));
 
 /* ================= notifications (r37) =================
@@ -7441,6 +8501,13 @@ document.addEventListener("keydown", e=>{
   if(NTF.open){ ntfClose(true); return; }
   if(!$("#layerpop").hidden){ toggleLayers(false); $("#layersbtn").focus(); }
   else if($("#vmenu").classList.contains("on")) closeVMenu(true);
+  else if($("#pgmodal").classList.contains("on")) closePg();
+  else if(OD.menu){ OD.menu = false; renderOD(); }
+  else if($("#odmodal").classList.contains("on")) closeOD();
+  else if($("#cfmodal").classList.contains("on")) closeConfirm();
+  else if($("#icmodal").classList.contains("on")) closeIconPicker();
+  else if(st.xpm){ const id = st.xpm; st.xpm = null; id === "assets" ? renderAssetExport() : redrawFleet(); }
+  else if(PL.form) plClose();
   else if($("#admodal").classList.contains("on")) closeAMd();
   else if($("#addrawer").classList.contains("on")) closeADr();
   else if(ADM.xp || ADM.colMenu){ ADM.xp = false; ADM.colMenu = false; renderAdmin(); }
@@ -7451,7 +8518,6 @@ document.addEventListener("keydown", e=>{
   else if($("#lmodal").classList.contains("on")) closeLog();
   else if(st.menu) closeMenu();
   else if(st._xp){ st._xp = false; refreshPane(); }
-  else if(st._hxp){ st._hxp = false; renderFleet(); }
 });
 
 /* ---------------- themed dropdowns ----------------
