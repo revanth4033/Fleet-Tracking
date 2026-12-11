@@ -44,6 +44,14 @@ Each HTML file has one `<style>` block, the markup, and one `<script>` block.
 - Comment banners such as `/* ================= admin control panel` and `/* ================= notifications` mark the main sections.
 - Dropdowns and date/time inputs are restyled automatically by shared components (`DD`, `PK`).
 
+## Notes for developers
+
+Open points to settle before building these parts:
+
+- **Map layer dropdown:** the top-right corner of the map, on the live map and on the "Follow in new window" page, has a **Map layer** dropdown (OpenStreetMap, Google, Bing, Mapbox, Yandex). The dropdown is a **placeholder**. It changes nothing until a map SDK replaces the schematic map. Wire it to the real basemaps.
+- **Driver button (Assets → Asset details → Actions):** in the current production app this button does nothing. In the prototype it opens Settings → Drivers as a placeholder. **Decide what it should do**, for example open a window to assign or change the driver of that asset.
+- **Schematic map:** the map is a drawing, not a real map. Positions, routes, zones and tails are drawn from fake data.
+
 ## Tools
 
 `tools/layout-check.js` is a spacing and alignment checker used during design QA. Open the prototype's sign-in screen, then paste the file's contents into the browser console. It signs in, walks through every page and lists spacing problems, such as large gaps, dividers touching content, misaligned checkboxes and sideways overflow. An empty `R: []` means everything passed.

@@ -18,7 +18,7 @@ const check = (label, root) => { const out = []; if(!root) return [label + " MIS
       if(kids[i-1].classList.contains("set-foot")) out.push(label + " CONTENT-AFTER-SAVEBAR");
       if(kids[i-1].matches(".stabs,[role=tablist],.set-head,.adr-head,.dk-head")){ const ft = firstText(kids[i]); if(ft && ft.top - a.bottom < 8) out.push(label + " TOUCHES-ABOVE " + Math.round(ft.top - a.bottom)); } } });
   root.querySelectorAll("form, .form-body, .set-form").forEach(el => { const r = el.getBoundingClientRect(), kids = [...el.children].filter(vis); if(!kids.length) return;
-    const trail = r.bottom - (parseFloat(getComputedStyle(el).paddingBottom) || 0) - Math.max(...kids.map(k => k.getBoundingClientRect().bottom)); if(trail > 40) out.push(label + " EMPTY-IN-FORM " + Math.round(trail)); });
+    const trail = r.bottom - (parseFloat(getComputedStyle(el).paddingBottom) || 0) - Math.max(...kids.map(k => k.getBoundingClientRect().bottom)); if(trail > 40 && !el.closest("#asheet.tabbed")) out.push(label + " EMPTY-IN-FORM " + Math.round(trail)); });   /* Edit asset is a fixed size on purpose */
   root.querySelectorAll(".set-table").forEach(t => { const tb = t.querySelector("table"); if(tb && t.getBoundingClientRect().width - tb.getBoundingClientRect().width > 4) out.push(label + " TABLE-BOX-WIDER"); });
   /* every checkbox centred on its first text line and 15px tall (an .f input rule once made them 34px and 9px low) */
   root.querySelectorAll("label.chk").forEach(l => { const i = l.querySelector("input"); if(!i) return; const ir = i.getBoundingClientRect(); if(!ir.height) return;
@@ -66,10 +66,23 @@ for(const t of ["markers","routes","zones"]){ $('#lp-places input[value="'+t+'"]
 $("#lp-places [data-pledit]").click(); await W(200); C("places/properties", $("#plpanel")); $('#plpanel [data-pf="close"]').click(); await W(100);
 $('#lp-places [data-pl="groups"]').click(); await W(200); C("places/groups", $("#pgmodal")); $('#pgmodal [data-pg="close"]').click(); await W(100);
 $('#ltabs [data-ltab="vehicles"]').click(); await W(200);
-$("#ldetails").click(); await W(250); C("assets/details", $("#odmodal")); $('#odmodal [data-od="close"]').click(); await W(100);
+$("#ldetails").click(); await W(250); C("assets/details", $("#odmodal"));
+{ const sh = $("#odmodal .sheet").getBoundingClientRect(), bar = [...$("#odbar").children].map(e => e.getBoundingClientRect());
+  if(Math.max(...bar.map(r => r.top)) - Math.min(...bar.map(r => r.top)) > 8) R.push("assets/details TOOLBAR-WRAPS");
+  if(bar[0].left - sh.left < 12) R.push("assets/details TOOLBAR-TOUCHES-EDGE");
+  $('#odmodal [data-od="cols"]').click(); await W(150); const m = $("#odmodal .cols-menu");
+  if(m){ const r = m.getBoundingClientRect(); if(r.left < sh.left || r.right > sh.right || r.bottom > sh.bottom) R.push("assets/details MENU-OUT-OF-WINDOW"); }
+  $('#odmodal [data-od="cols"]').click(); await W(100); }
+$('#odmodal [data-od="close"]').click(); await W(100);
+/* Share position manager: list and the new-link form */
+$("#lshare").click(); await W(200); C("share/list", $("#shmodal")); $('#shmodal [data-sh="new"]').click(); await W(200); C("share/form", $("#shmodal")); $('#shmodal [data-sh="close"]').click(); await W(100);
 /* Edit asset: Main · Icon tabs and the icon picker */
 $("#rows [data-more]").click(); await W(120); $('#vmenu [data-vm="edit"]').click(); await W(200); C("asset/edit-main", $("#amodal"));
-$('[data-aftab="icon"]').click(); await W(150); C("asset/edit-icon", $("#amodal"));
+for(const t of ["icon","fuel","accuracy","sensors","service","custom","info"]){ $('[data-aftab="'+t+'"]').click(); await W(150); C("asset/edit-" + t, $("#amodal"));
+  const fb = $("#asheet .form-body"); if(fb && fb.scrollWidth > fb.clientWidth + 2) R.push("asset/edit-" + t + " H-OVERFLOW"); }
+$('[data-aftab="sensors"]').click(); await W(120); $('#asheet [data-obedit]').click(); await W(150); C("asset/sensor-dialog", $("#obmodal")); $('#obmodal [data-obx="close"]').click(); await W(80);
+$('[data-aftab="service"]').click(); await W(120); $('#asheet [data-obedit]').click(); await W(150); C("asset/service-dialog", $("#obmodal")); $('#obmodal [data-obx="close"]').click(); await W(80);
+$('[data-aftab="icon"]').click(); await W(150);
 $('[data-aact="icpick"]').click(); await W(150); C("asset/icon-picker", $("#icmodal")); $('#icmodal [data-ic="close"]').click(); await W(80);
 $('#amodal [data-aact="close"]').click(); await W(100);
 /* notifications panel (r37) */

@@ -2227,7 +2227,8 @@ td.ev-none{white-space:normal;text-align:center;padding:var(--s6) var(--s4) !imp
 .f .tailc input[type=color]{width:52px;flex:none;padding:2px 4px;cursor:pointer}
 .f .tailc input.mono{flex:1;text-transform:uppercase}
 /* windows opened from another window sit above it */
-#icmodal,#cfmodal{z-index:70}
+#icmodal,#obmodal,#cfmodal{z-index:70}
+#cfmodal{z-index:75}
 .ic-sheet{width:min(560px,100%)}
 .ic-body{gap:var(--s3)}
 .ic-h{font-size:12px;font-weight:600;color:var(--n80)}
@@ -2243,6 +2244,131 @@ td.ev-none{white-space:normal;text-align:center;padding:var(--s6) var(--s4) !imp
 .ic-del{position:absolute;top:-6px;right:-6px;width:18px;height:18px;border-radius:50%;background:var(--n90);color:var(--n0);font-size:12px;line-height:1;display:grid;place-items:center}
 .ic-none{margin:0;font-size:12px;color:var(--n60)}
 .tile img.cico,.d-tile img.cico{width:18px;height:18px;object-fit:contain}
+/* Edit asset: the other tabs */
+.af-tabs{overflow-x:auto;scrollbar-width:none;gap:var(--s4)}
+.af-tabs::-webkit-scrollbar{display:none}
+.af-tabs button{white-space:nowrap;flex:none}
+.ob-list{display:flex;flex-direction:column;gap:var(--s3)}
+.ob-list .set-table td{white-space:normal}
+.ob-list .set-table td.acts{white-space:nowrap}
+/* tabbed Edit asset keeps one size, so switching tabs doesn't make the window jump (asked for by the user) */
+#asheet.tabbed{height:min(640px,86vh)}
+#asheet.tabbed .form-body{flex:1}
+.ob-tools{display:flex;align-items:center;gap:4px}
+.ob-tools .ib{border:1px solid var(--n30)}
+.ob-tools .muted{font-size:12px;margin-left:var(--s2)}
+.ob-menu{left:0;right:auto;width:170px}
+.ob-menu button[disabled]{opacity:.4;cursor:not-allowed}
+.ob-none{text-align:center;padding:var(--s5) var(--s4) !important}
+.svc-x{color:var(--r60);font-weight:500}
+.ob-list td svg{width:14px;height:14px;color:var(--g60)}
+.ob-list td.r svg{color:inherit}
+td.info-params{white-space:normal !important;word-break:break-word;font-size:11.5px;line-height:1.5}
+.cnum{display:flex;align-items:center;gap:8px}
+.f .cnum > input[type=checkbox],.f .acc-row input[type=checkbox]{width:15px;height:15px;flex:none;margin:0;accent-color:var(--a60);cursor:pointer}
+.cnum .inwrap{flex:1;min-width:0}
+.acc-row{display:flex;align-items:center;gap:var(--s3);flex-wrap:wrap;min-height:38px}
+.acc-row .chk{flex:1 1 280px;min-width:0;align-items:center}
+.f .acc-row select{width:240px;flex:none}
+.acc-l{flex:1;font-size:12.5px;color:var(--n80)}
+.ob-sheet{width:min(640px,100%)}
+.pair table{width:100%;font-size:12.5px}
+.pair th{text-align:left;font-size:11.5px;font-weight:500;color:var(--n70);padding:4px 6px;border-bottom:1px solid var(--n20)}
+.pair td{padding:4px 6px}
+.pair td:last-child,.pair th:last-child{width:36px}
+.f .pair input{height:32px}
+.pair-add{display:flex;gap:6px;margin-top:6px}
+.pair-add input{flex:1;min-width:0}
+/* Asset details window: status tabs on the left; search, columns and export on the right; table fills the rest */
+.od-sheet{width:min(1280px,100%);height:86vh}
+.od-body{flex:1;min-height:0;display:flex;flex-direction:column;padding:var(--s4) var(--s5) 0}
+.od-bar{flex:none;display:flex;align-items:center;gap:var(--s2);margin-bottom:var(--s3);flex-wrap:wrap}
+.od-bar .segs{flex:none}
+.od-q{flex:0 1 280px;max-width:280px;margin-left:auto}
+.od-bar .xp{flex:none}
+.od-bar .cols-menu{right:0;left:auto;top:calc(100% + 6px);z-index:30;max-height:min(420px,60vh)}
+.od-grid{flex:1;min-height:0}
+.od-grid table{font-size:12px}
+.od-grid th{padding:7px 10px;white-space:nowrap;background:var(--n5)}
+.od-grid td{padding:7px 10px}
+.od-grid td.rn,.od-grid th.rn{color:var(--n60);width:1%;padding-left:var(--s4)}
+.od-st{display:inline-flex;align-items:center;gap:6px}
+.od-st i{width:8px;height:8px;border-radius:50%;border:1px solid transparent;flex:none}
+#odpager .lpg{border-top:0;padding:var(--s3) 0}
+/* status filter: one row of state icons with their counts */
+.list-top .segs{flex-wrap:nowrap}
+.list-top .seg.sico{flex:1 1 0;min-width:0;padding:5px 4px;gap:5px}
+.st-ic{display:grid;place-items:center;flex:none}
+.st-ic svg{width:14px;height:14px}
+.list-top .seg.sico b{font-size:12px}
+.list-top .seg.sico.on .st-ic{color:var(--n0) !important}
+.lt-chips{align-items:center}
+.rail-btn .st-ic svg{width:15px;height:15px}
+.rail-btn.on .st-ic{color:var(--n0) !important}
+/* asset rows tinted by state, or by an alert rule's highlight colour (no edge stripe) */
+.row.tint{background:color-mix(in srgb,var(--rt) 9%,var(--n0))}
+.row.tint:hover{background:color-mix(in srgb,var(--rt) 15%,var(--n0))}
+.row.tint.on{background:var(--n10)}
+.st-warn{color:var(--a50)}
+/* Follow (new window) page */
+body.follow-only .strip,body.follow-only #list,body.follow-only #detail,body.follow-only .ntf-toasts{display:none !important}
+body.follow-only .live{--lw:0px;--lpw:0px}
+.followinfo{top:calc(var(--gap) + 44px);left:var(--gap);width:300px;padding:var(--s3) var(--s4);box-shadow:var(--e-float);border-radius:var(--rx-card)}
+.followinfo[hidden]{display:none}
+.fi-h{display:flex;flex-direction:column;gap:2px;margin-bottom:var(--s2)}
+.fi-h b{font-size:13px}
+.fi-h span{font-size:11.5px;color:var(--n60)}
+.fi-t{width:100%;font-size:12px}
+.fi-t th{text-align:left;font-weight:500;color:var(--n60);padding:3px 8px 3px 0;white-space:nowrap;vertical-align:top}
+.fi-t td{padding:3px 0;color:var(--n90)}
+.fi-wait{margin:0;font-size:12.5px;color:var(--n60)}
+/* Object details: status dropdown, actions column, First / Prev / Page / Next / Last */
+.od-f{flex:0 0 auto;width:auto;min-width:150px}
+.od-grid td.acts{white-space:nowrap}
+.od-pg{display:flex;align-items:center;gap:var(--s2);flex-wrap:wrap;padding:var(--s3) 0;font-size:12px;color:var(--n70)}
+.od-pg label{display:flex;align-items:center;gap:6px;margin-left:var(--s3)}
+.od-pg select{height:28px;border:1px solid var(--n40);border-radius:var(--rx-ctl);padding:0 22px 0 8px;background:var(--n0);font-size:12px}
+.od-view{margin-left:auto;color:var(--n60)}
+/* events: column resize handles */
+.evt th{position:sticky;overflow:visible}
+.col-rs{position:absolute;top:0;right:-3px;bottom:0;width:7px;cursor:col-resize;z-index:2}
+.col-rs::after{content:"";position:absolute;top:6px;bottom:6px;left:3px;width:1px;background:var(--n30)}
+.col-rs:hover::after,.col-rs.on::after{background:var(--n70);width:2px}
+/* places: eye = show all on map; a route's swatch toggles it */
+.pl-eye{width:22px}
+.pl-eye.on{background:var(--a10);color:var(--a70)}
+.pl-swb{width:18px;height:22px;border-radius:4px}
+.pl-swb:hover{background:var(--n10)}
+/* history: type-to-find asset */
+.ac{position:relative}
+.ac-in{width:100%;height:30px;padding:0 26px 0 9px;border-radius:var(--rx-ctl);border:1px solid var(--n40);background:var(--n0);font-size:12px;color:var(--n100)}
+.ac-in:focus{outline:none;border-color:var(--n90);box-shadow:0 0 0 3px var(--n20)}
+.ac-chev{position:absolute;right:8px;top:50%;transform:translateY(-50%) rotate(90deg);color:var(--n60);pointer-events:none;display:grid}
+.ac-chev svg{width:12px;height:12px}
+.ac-list{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:40;max-height:260px;overflow:auto;padding:4px;background:var(--n0);border:1px solid var(--n30);border-radius:var(--rx-card);box-shadow:var(--e-overlay)}
+.ac-list[hidden]{display:none}
+.ac-o{display:flex;justify-content:space-between;gap:var(--s3);padding:6px 8px;border-radius:var(--rx-row);font-size:12.5px;cursor:pointer}
+.ac-o small{color:var(--n60);font-variant-numeric:tabular-nums;font-size:11px}
+.ac-o.hi,.ac-o:hover{background:var(--n5)}
+.ac-o.cur{font-weight:600}
+.ac-none{padding:8px;font-size:12px;color:var(--n60)}
+/* Share position manager */
+.sh-sheet{width:min(980px,100%);max-height:86vh}
+.sh-body{gap:var(--s3)}
+.sh-tools{display:flex;align-items:center;gap:var(--s2)}
+.sh-q{flex:1;max-width:none}
+.sh-tools .ib{border:1px solid var(--n30)}
+.sh-st{display:inline-block;padding:1px 7px;border-radius:var(--rx-tag);font-size:11px;font-weight:600;background:var(--n10);color:var(--n70)}
+.sh-st.on{background:var(--g10);color:var(--g70)}
+td.sh-none{text-align:center;padding:var(--s6) var(--s4) !important;white-space:normal}
+.sh-url{display:flex;align-items:center;gap:var(--s2);flex-wrap:wrap;padding:var(--s2) var(--s3);border:1px solid var(--n20);border-radius:var(--rx-row);background:var(--n5)}
+.sh-url .mono{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:12px}
+.lsrch{flex:none;padding:6px var(--s4);border-top:1px solid var(--n20);font-size:11.5px;color:var(--n60);font-variant-numeric:tabular-nums}
+.lsrch[hidden]{display:none}
+.maplayer{top:var(--gap);right:calc(var(--rw) + var(--gap));padding:3px}
+.maplayer select{height:30px;border:0;padding:0 26px 0 10px;font-size:12.5px;background:transparent;color:var(--n100);cursor:pointer}
+/* alert pop-ups start below the map layer picker */
+.ntf-toasts{top:116px}
 /* tooltips for icon buttons */
 .itip{position:fixed;z-index:200;pointer-events:none;padding:4px 8px;border-radius:var(--rx-tag);background:var(--n90);color:var(--n0);font-size:11.5px;font-weight:500;line-height:1.35;white-space:nowrap;opacity:0;transform:translateY(-2px);transition:opacity .12s,transform .12s}
 .itip.on{opacity:1;transform:none}
@@ -2322,6 +2448,17 @@ td.ev-none{white-space:normal;text-align:center;padding:var(--s6) var(--s4) !imp
 <symbol id="i-window" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5"/><path d="M3 8.5h18"/><path d="M15 20.5l5.5-5.5M16 15h4.5v4.5"/></symbol>
 <symbol id="i-person" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.8" r="2.3"/><path d="M9.5 21v-5.5L8 15v-4.5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2V15l-1.5.5V21"/></symbol>
 <symbol id="i-arrow-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m6 11 6-6 6 6"/></symbol>
+<!-- asset state glyphs for the status filter: all · moving · parked · idle · offline · expired -->
+<!-- connection: GPS & GSM · GSM only (GPS not valid) · no connection -->
+<symbol id="i-conn-full" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 20v-4M10 20v-8M15 20V8"/><circle cx="19.5" cy="5" r="2.4" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-conn-gsm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 20v-4M10 20v-8M15 20V8"/><circle cx="19.5" cy="5" r="2" stroke-width="1.6"/></symbol>
+<symbol id="i-conn-no" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 20v-4M10 20v-8M15 20V8"/><path d="M3.5 3.5 20.5 20.5"/></symbol>
+<symbol id="i-st-all" viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="4" width="4" height="4" rx="1"/><rect x="10" y="4" width="4" height="4" rx="1"/><rect x="16" y="4" width="4" height="4" rx="1"/><rect x="4" y="10" width="4" height="4" rx="1"/><rect x="10" y="10" width="4" height="4" rx="1"/><rect x="16" y="10" width="4" height="4" rx="1"/><rect x="4" y="16" width="4" height="4" rx="1"/><rect x="10" y="16" width="4" height="4" rx="1"/><rect x="16" y="16" width="4" height="4" rx="1"/></symbol>
+<symbol id="i-st-moving" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V5"/><path d="m5.5 11.5 6.5-6.5 6.5 6.5"/></symbol>
+<symbol id="i-st-parked" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></symbol>
+<symbol id="i-st-idle" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4.2" height="14" rx="1.2"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.2"/></symbol>
+<symbol id="i-st-offline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M6.4 17.6 17.6 6.4"/></symbol>
+<symbol id="i-st-expired" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/><path d="m10 13 4 4M14 13l-4 4"/></symbol>
 <!-- asset icons: Lucide (lucide.dev), ISC licence -->
 <symbol id="ai-smartphone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2" ry="2" /><path d="M12 18h.01" /></symbol>
 <symbol id="ai-tablet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="20" x="4" y="2" rx="2" ry="2" /><line x1="12" x2="12.01" y1="18" y2="18" /></symbol>
@@ -2429,7 +2566,7 @@ td.ev-none{white-space:normal;text-align:center;padding:var(--s6) var(--s4) !imp
         <p class="lg-regmsg" id="lg-regmsg" role="status"></p>
         <div class="lg-regacts"><button type="button" class="btn btn-quiet" data-lg="back">Back to sign in</button><button type="button" class="btn btn-primary" data-lg="create">Create account</button></div>
       </div>
-      <p class="login-foot">Demo build r40 — any credentials will work.</p>
+      <p class="login-foot">Demo build r42 — any credentials will work.</p>
     </div>
   </div>
 </section>
@@ -2480,12 +2617,13 @@ td.ev-none{white-space:normal;text-align:center;padding:var(--s6) var(--s4) !imp
           <!-- collapse groups · show all on map · follow all · sortable columns -->
           <div class="lcols" id="lcols"></div>
           <div class="rows" id="rows"></div>
+          <div class="lsrch" id="lsrch" role="status" hidden></div>
           <div id="lpager"></div>
         </div>
         <div class="lpane fleet" id="lp-fleet" role="tabpanel" hidden></div>
         <!-- Places: markers, routes and zones -->
         <div class="lpane fleet places" id="lp-places" role="tabpanel" hidden></div>
-        <input type="file" id="pl-file" accept=".plc" hidden>
+        <input type="file" id="pl-file" accept=".plc,.json" hidden>
       </div>
       <div class="rail" id="lrail"></div>
     </aside>
@@ -2493,6 +2631,15 @@ td.ev-none{white-space:normal;text-align:center;padding:var(--s6) var(--s4) !imp
     <div class="maparea" id="maparea">
       <div id="mapslot"></div>
       <div class="mapctl followpill" id="followpill" hidden></div>
+      <!-- Follow (new window) page: what the followed asset last sent -->
+      <div class="mapctl followinfo" id="followinfo" hidden></div>
+      <!-- basemap picker, top-right of the map (live map and Follow page). PLACEHOLDER — switches nothing until the map SDK is wired -->
+      <div class="mapctl maplayer" id="maplayer">
+        <select id="fl-layer" aria-label="Map layer" title="Map layer">
+          <option>OpenStreetMap</option><option>Google Roadmap</option><option>Google Satellite</option><option selected>Google Hybrid</option>
+          <option>Google Terrain</option><option>Bing Road</option><option>Bing Aerial</option><option>Mapbox Streets</option><option>Yandex</option>
+        </select>
+      </div>
       <!-- marker / route / zone properties while adding or editing one: clicks on the map add its points -->
       <div class="mapctl plpanel" id="plpanel" role="dialog" aria-label="Place properties" hidden></div>
       <div class="mapctl maptools">
@@ -2574,18 +2721,7 @@ td.ev-none{white-space:normal;text-align:center;padding:var(--s6) var(--s4) !imp
 
 <!-- SHARE LIVE LOCATION -->
 <div class="modal" id="shmodal" role="dialog" aria-modal="true" aria-labelledby="shhead">
-  <div class="sheet form">
-    <div class="sheet-head">
-      <span class="sheet-ico"><svg><use href="#i-share"/></svg></span>
-      <div style="flex:1"><h2 id="shhead">Share live location</h2><p>A view-only link to one asset, for a set time.</p></div>
-      <button class="d-close" data-sh="close" aria-label="Close"><svg><use href="#i-close"/></svg></button>
-    </div>
-    <div class="form-body" id="shbody"></div>
-    <div class="sheet-foot">
-      <span class="hint">Revoke a link any time; it stops working at once.</span>
-      <div class="foot-acts"><button class="btn btn-quiet" data-sh="close">Done</button><button class="btn btn-primary" data-sh="create">Create link</button></div>
-    </div>
-  </div>
+  <div class="sheet sh-sheet" id="shsheet"></div>
 </div>
 
 <!-- SEND COMMAND -->
@@ -2631,6 +2767,10 @@ td.ev-none{white-space:normal;text-align:center;padding:var(--s6) var(--s4) !imp
 <!-- SELECT ICON (Edit asset → Icon): renderIconPicker() -->
 <div class="modal" id="icmodal" role="dialog" aria-modal="true" aria-labelledby="ichead">
   <div class="sheet form ic-sheet" id="icsheet"></div>
+</div>
+<!-- SENSOR / SERVICE / CUSTOM FIELD / VIRTUAL ACC PROPERTIES (Edit asset): renderOb() -->
+<div class="modal" id="obmodal" role="dialog" aria-modal="true" aria-labelledby="obhead">
+  <div class="sheet form ob-sheet" id="obsheet"></div>
 </div>
 <!-- YES / CANCEL: confirmBox() -->
 <div class="modal" id="cfmodal" role="alertdialog" aria-modal="true" aria-labelledby="cfhead">
@@ -2771,6 +2911,10 @@ const st = {nav:"live", filter:"all", group:"all", q:"", sel:null, tab:"live", t
             hfd: {preset:"today", from:TODAY, fromT:"00:00", to:TODAY, toT:"23:59", stop:5},
             hview:"vehicle", hcol:new Set(), gshut:new Set(), zoom:1, zc:null,
             graph:{open:false, sensor:"spd", i:0, playing:false, rate:1, zoom:1, h:236}};
+/* several assets can be followed at once (the follow tick on each row). st.follow = the one followed asset;
+   setting it replaces the set, null clears it */
+st.follows = new Set();
+Object.defineProperty(st, "follow", {get(){ return st.follows.size === 1 ? [...st.follows][0] : null; }, set(v){ st.follows.clear(); if(v) st.follows.add(v); }});
 
 /* ---------------- settings data ----------------
    Seed records so every settings screen has something real to show.
@@ -2795,7 +2939,7 @@ const DAYS = [["mon","Mon"],["tue","Tue"],["wed","Wed"],["thu","Thu"],["fri","Fr
 const ALL_DAYS = DAYS.map(d=>d[0]);
 const RULES = [
   {name:"Overspeed above 80 km/h", type:"overspeed", val:80,  veh:[], days:ALL_DAYS.slice(), from:"00:00", to:"23:59", ch:["app","push"],          emails:"", phones:"", cool:"15", active:true},
-  {name:"Towing",                  type:"towing",    val:"",  veh:[], days:ALL_DAYS.slice(), from:"00:00", to:"23:59", ch:["app","push","sms"],    emails:"", phones:"+91 98490 00000", cool:"0", active:true},
+  {name:"Towing",                  type:"towing",    val:"",  veh:[], days:ALL_DAYS.slice(), from:"00:00", to:"23:59", ch:["app","push","sms"],    emails:"", phones:"+91 98490 00000", cool:"0", hl:"red", active:true},
   {name:"Offline for 3 hours",      type:"offline",   val:180, veh:[], days:ALL_DAYS.slice(), from:"00:00", to:"23:59", ch:["app","email"],         emails:"ops@rentals.co.in", phones:"", cool:"60", active:true},
   {name:"Parked over 2 h at airport", type:"stopped", val:120, veh:["352094082110043","352094082122380"], days:ALL_DAYS.slice(), from:"06:00", to:"23:00", ch:["app"], emails:"", phones:"", cool:"60", active:true},
   {name:"Power cut",               type:"powercut",  val:"",  veh:[], days:ALL_DAYS.slice(), from:"00:00", to:"23:59", ch:["app","push"],          emails:"", phones:"", cool:"0", active:true},
@@ -2935,11 +3079,14 @@ function bars(val, max){
   for(let i=1;i<=max;i++) h += '<span class="'+(i<=val?'f':'')+'" style="height:'+(3 + i*(8/max))+'px"></span>';
   return h + '</span>';
 }
+/* engine on/off · connection: GPS & GSM connected / GSM connected, GPS not valid / no connection */
+const connState = a => a.s === "offline" || a.s === "pending" ? "no" : gpsOk(a) ? "full" : "gsm";
+const CONN = {full:["i-conn-full","st-on","GPS & GSM connected"], gsm:["i-conn-gsm","st-warn","GSM connected, GPS not valid"], no:["i-conn-no","st-off","No connection"]};
 function stateIcons(a){
-  const e = engineOn(a), g = gpsOk(a);
+  const e = engineOn(a), c = CONN[connState(a)];
   return '<span class="states">'+
     '<svg class="'+(e?"st-on":"st-off")+'"><title>Engine '+(e?"on":"off")+'</title><use href="#'+(e?"i-power":"i-power-off")+'"/></svg>'+
-    '<svg class="'+(g?"st-on":"st-off")+'"><title>GPS '+(g?"connected":"no fix")+'</title><use href="#'+(g?"i-gps":"i-gps-off")+'"/></svg>'+
+    '<svg class="'+c[1]+'"><title>'+c[2]+'</title><use href="#'+c[0]+'"/></svg>'+
   '</span>';
 }
 
@@ -3098,8 +3245,9 @@ function alongPath(pts, f){
   }
   return {x:pts[0][0], y:pts[0][1], ang:0};
 }
-function tripPath(a, i){
+function tripPath(a, i, col, wd){
   const pts = tripPts(a, i); if(!pts) return '';
+  if(col) return '<polyline points="'+pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')+'" fill="none" stroke="'+col+'" stroke-width="'+(wd || 4.5)+'" stroke-linecap="round" stroke-linejoin="round"/>';
   const sx = pts[0][0], sy = pts[0][1];
   let dots = '';
   for(let k=1;k<pts.length-1;k++)
@@ -3135,13 +3283,21 @@ function kmlShapes(){
   return g ? '<g class="kml" style="pointer-events:none">'+g+'</g>' : '';
 }
 /* how much the map is magnified: markers are counter-scaled so they keep their size */
-const following = () => { const f = st.follow; return !!f && f.s !== "pending" && f.s !== "offline" && st.trip === null; };
-const mapScale = () => st.followAll ? 1 : following() ? Math.max(2, st.zoom || 1) : (st.zoom || 1);
+const followList = () => [...st.follows].filter(a => a.s !== "pending" && a.s !== "offline");
+const following = () => followList().length > 0 && st.trip === null;
+/* one followed asset: centred at 2×+; several: the map fits all of them */
+function followFit(){
+  const L = followList();
+  if(L.length === 1) return {z:Math.max(2, st.zoom || 1), c:[px(L[0]), py(L[0])]};
+  const xs = L.map(px), ys = L.map(py), x0 = Math.min.apply(null, xs), x1 = Math.max.apply(null, xs), y0 = Math.min.apply(null, ys), y1 = Math.max.apply(null, ys);
+  return {z:clamp(Math.min(VW / (x1 - x0 + 140), VH / (y1 - y0 + 140)), 1, 4), c:[(x0 + x1) / 2, (y0 + y1) / 2]};
+}
+const mapScale = () => st.followAll ? 1 : following() ? followFit().z : (st.zoom || 1);
 function mapView(){
   const z = mapScale();
   if(z <= 1) return '0 0 '+VW+' '+VH;
   const w = VW / z, h = VH / z;
-  if(following()) return (px(st.follow) - w/2).toFixed(1)+' '+(py(st.follow) - h/2).toFixed(1)+' '+w.toFixed(1)+' '+h.toFixed(1);
+  if(following()){ const c = followFit().c; return (c[0] - w/2).toFixed(1)+' '+(c[1] - h/2).toFixed(1)+' '+w.toFixed(1)+' '+h.toFixed(1); }
   const c = st.zc || [VW/2, VH/2];
   return clamp(c[0] - w/2, 0, VW - w).toFixed(1)+' '+clamp(c[1] - h/2, 0, VH - h).toFixed(1)+' '+w.toFixed(1)+' '+h.toFixed(1);
 }
@@ -3166,7 +3322,7 @@ function renderMap(){
   let g = kmlShapes() + placeShapes();
   /* History → Show: every drive of the period stays on the map until Hide */
   if(st.hShown && st.hA) [...new Set(st.hKeys)].forEach(k => { if(!(sel === st.hA && st.trip === k)) g += tripPath(st.hA, k); });
-  if(sel && st.trip !== null) g += tripPath(sel, st.trip);
+  if(sel && st.trip !== null) g += st.hShown && sel === st.hA ? tripPath(sel, st.trip) + tripPath(sel, st.trip, PREFS.routeHi, 4.5) : tripPath(sel, st.trip);
   /* tails behind moving assets (Edit asset → Icon → Tail) */
   list.forEach(a=>{ if(a.s === "moving" && !st.hide.has(a.imei)) g += tailShape(a); });
   /* an asset with no packet yet has no position, so nothing to plot; hidden ones are left off */
@@ -3189,9 +3345,9 @@ function renderMap(){
     '<svg class="mapsvg" viewBox="'+vb+'" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Fleet positions">'+
     basemap() + g + '</svg>';
   const fp = $("#followpill");
-  if(f){
+  if(st.follows.size){
     fp.hidden = false;
-    fp.innerHTML = '<i></i><span>Following '+esc(f.n)+'</span><button data-act="unfollow">Stop</button>';
+    fp.innerHTML = '<i></i><span>Following '+(st.follows.size === 1 ? esc([...st.follows][0].n) : st.follows.size + ' assets')+'</span><button data-act="unfollow">Stop</button>';
   } else if(st.followAll){
     fp.hidden = false;
     fp.innerHTML = '<i></i><span>Following all assets</span><button data-act="unfollow">Stop</button>';
@@ -3220,18 +3376,19 @@ function renderGroupSelect(){
   sel.value = st.group;
 }
 /* status chips: All · Moving · Idle · Parked · Offline · Expired, always shown */
+/* [key, label, count, icon, colour] — each state is an icon; its name shows in the tooltip */
 function statusDefs(c){
-  return [["all","All",c.total,""],["moving","Moving",c.moving,"background:var(--c-mov)"],["idle","Idle",c.idle,"background:var(--c-idle)"],
-    ["parked","Parked",c.parked,"background:var(--c-par)"],["offline","Offline",c.offline,"border:1.5px solid var(--c-par)"],
-    ["expired","Expired",c.expired,"border:1.5px solid var(--r50);background:var(--r10)"]];
+  return [["all","All",c.total,"i-st-all","var(--n80)"],["moving","Moving",c.moving,"i-st-moving","var(--c-mov)"],["idle","Idle",c.idle,"i-st-idle","var(--c-idle)"],
+    ["parked","Parked",c.parked,"i-st-parked","var(--c-par)"],["offline","Offline",c.offline,"i-st-offline","var(--n60)"],
+    ["expired","Expired",c.expired,"i-st-expired","var(--r50)"]];
 }
+const stIco = d => '<span class="st-ic" style="color:'+d[4]+'">'+ico(d[3])+'</span>';
 function renderStrip(){
   const c = counts(ASSETS);
   if(st.filter === "pending") st.filter = "all";
   $("#segs").innerHTML = statusDefs(c).map(d=>
-    '<button class="seg'+(st.filter===d[0]?" on":"")+'" data-filter="'+d[0]+'" title="'+esc(T(d[1]))+' ('+d[2]+')">'+
-    (d[3] ? '<i style="'+d[3]+'"></i>' : '')+
-    '<span class="seg-t">'+esc(T(d[1]))+'</span> <b>'+d[2]+'</b></button>').join("");
+    '<button class="seg sico'+(st.filter===d[0]?" on":"")+'" data-filter="'+d[0]+'" data-tipx title="'+esc(T(d[1]))+' ('+d[2]+')" aria-label="'+esc(T(d[1]))+', '+d[2]+'" aria-pressed="'+(st.filter===d[0])+'">'+
+    stIco(d)+'<b>'+d[2]+'</b></button>').join("");
   renderGroupSelect();
   ntfBadge();
   const ab = $("#adminbtn");
@@ -3244,6 +3401,7 @@ function renderList(){
   const list = sortAssets(visible());
   renderLCols(list); renderAssetExport();
   if(!list.length){
+    const ls0 = $("#lsrch"); ls0.hidden = !st.q; ls0.textContent = st.q ? "0 match(es) · full-fleet search" : "";
     const digits = /^\d{6,15}$/.test(st.q);
     $("#rows").innerHTML = '<div class="row-empty">'+
       (digits ? 'No asset with this IMEI.' : 'No assets match.<br>Clear the search or pick another group.')+
@@ -3257,6 +3415,8 @@ function renderList(){
   const ord = grouped ? groupKeys(list).reduce((o, k)=> o.concat(list.filter(a => (a.g || "Ungrouped") === k)), []) : list;
   const P = pageOf(ord, "assets");
   $("#lpager").innerHTML = pagerHTML("assets", P);
+  /* while searching: how many assets match, across the whole fleet */
+  const ls = $("#lsrch"); ls.hidden = !st.q; ls.textContent = st.q ? list.length.toLocaleString("en-IN") + " match(es) · full-fleet search" : "";
   if(grouped){
     $("#rows").innerHTML = groupKeys(P.rows).map(k=>{
       const all = list.filter(a => (a.g || "Ungrouped") === k), rows = P.rows.filter(a => (a.g || "Ungrouped") === k), shut = st.gshut.has(k) && !st.q;
@@ -3288,20 +3448,33 @@ function rowHTML(a){
       ? 'background:var(--n0);border-color:var(--n40);box-shadow:inset 0 0 0 1.5px var(--c-off)'
       : pend ? 'background:var(--n0);border-color:var(--n0);box-shadow:inset 0 0 0 1.5px var(--n50)'
       : 'background:'+statusFill(stKey(a));
-    const rv = pend ? "New" : a.s === "moving" ? fS(a.spd) : (a.s === "parked" ? a.dur : ago(a.ago).replace(" ago",""));
-    const rk = pend ? "no packet yet" : a.s === "moving" ? sU() : isIdle(a) ? "idling" : (a.s === "parked" ? "stopped" : "offline");
+    /* right column: speed, always */
+    const rv = pend ? "New" : a.s === "moving" ? fS(a.spd) : 0;
+    const rk = pend ? "no packet yet" : sU();
+    const tint = rowTint(a);
     /* the row and its ⋯ button are siblings: a button can't hold another button */
-    const hid = st.hide.has(a.imei), fol = st.follow === a, noFollow = pend || a.s === "offline";
+    const hid = st.hide.has(a.imei), fol = st.follows.has(a), noFollow = pend || a.s === "offline";
     /* show on map · follow, then the row itself */
     return '<div class="rowwrap'+(fol?" following":"")+(hid?" hid":"")+'">'+
       '<label class="rchk" title="'+(hid?"Show on map":"Hide from map")+'"><input type="checkbox" data-vis="'+i+'"'+(hid?"":" checked")+(pend?" disabled":"")+' aria-label="Show '+esc(a.n)+' on map"></label>'+
       '<label class="rchk" title="'+(fol?"Stop following":"Follow on map")+'"><input type="checkbox" data-fol="'+i+'"'+(fol?" checked":"")+(noFollow?" disabled":"")+' aria-label="Follow '+esc(a.n)+' on map"></label>'+
-      '<button class="row'+(st.sel===a?" on":"")+(a.alarm?" alarm":"")+'" data-idx="'+i+'">'+
+      '<button class="row'+(st.sel===a?" on":"")+(a.alarm && !tint.hl?" alarm":"")+(tint.c?" tint":"")+'" data-idx="'+i+'"'+(tint.c ? ' style="--rt:'+tint.c+'"' : '')+(tint.hl ? ' title="Highlighted by the alert rule: '+esc(tint.hl)+'"' : '')+'>'+
       '<span class="tile">'+assetIco(a)+'<span class="st" style="'+dot+'"></span></span>'+
       '<span style="min-width:0"><span class="nm">'+esc(a.n)+'</span>'+
       '<span class="sub">'+(isExpired(a) ? '<span class="xtag">Expired</span>' : '')+esc(rowLine(a))+'</span></span>'+
       '<span class="rt"><span class="rv">'+esc(String(rv))+'</span><span class="rk">'+rk+'</span>'+(pend?'':stateIcons(a))+'</span>'+
     '</button><button class="rowmore" data-more="'+i+'" aria-label="Actions for '+esc(a.n)+'" aria-haspopup="menu">'+ico("i-more")+'</button></div>';
+}
+/* list row colour: an alert rule's highlight colour first, otherwise the state colour (Settings → User interface) */
+const HL_COLS = [["","Off"],["red","Red"],["orange","Orange"],["yellow","Yellow"],["green","Green"],["blue","Blue"],["purple","Purple"]];
+const RULE_EVENT = {overspeed:"overspeed", towing:"towing", offline:"silent", lowbatt:"lowbatt", zone_in:"zone"};
+function rowTint(a){
+  if(a.s === "pending") return {};
+  const r = RULES.find(x => x.active && x.hl && RULE_EVENT[x.type] && (!x.veh.length || x.veh.indexOf(a.imei) !== -1) &&
+    (_ev[a.imei] || eventsAll(a)).some(e => e.kind === RULE_EVENT[x.type] && e.key.slice(0, 10) === TODAY && !st.evDel.has(e.id)));
+  if(r) return {c:ARW[r.hl], hl:r.name};
+  if(a.alarm) return {};
+  return {c:a.s === "offline" ? "var(--c-off)" : a.s === "moving" ? "var(--c-mov)" : isIdle(a) ? "var(--c-idle)" : "var(--c-par)"};
 }
 function statusDot(a){
   return a.s === "offline" ? 'background:var(--n0);border-color:var(--n40);box-shadow:inset 0 0 0 1.5px var(--c-off)'
@@ -3311,7 +3484,7 @@ function statusDot(a){
 /* collapsed list: expand, search, the status filters as dots, then one tile per vehicle */
 function renderRail(){
   const c = counts(ASSETS), list = sortAssets(visible());
-  const f = (k, label, n, dot) => '<button class="rail-btn'+(st.filter===k?" on":"")+'" data-filter="'+k+'" title="'+label+' ('+n+')" aria-label="'+label+', '+n+'">'+
+  const f = (k, label, n, dot) => '<button class="rail-btn'+(st.filter===k?" on":"")+'" data-filter="'+k+'" data-tipx title="'+label+' ('+n+')" aria-label="'+label+', '+n+'">'+
     dot+'<span class="rb-n">'+n+'</span></button>';
   const nAl = openAlerts().length;
   const tabs = [["vehicles","Assets","i-car"],["events","Events","i-bell"],["places","Places","i-zone"],["history","History","i-route"]].map(t=>
@@ -3327,8 +3500,7 @@ function renderRail(){
     '<span class="rail-sep"></span>'+ tabs + '<span class="rail-sep"></span>'+
     '<button class="rail-btn" data-rail="search" title="Search" aria-label="Search">'+ico("i-search")+'</button>'+
     '<span class="rail-sep"></span>'+
-    f("all","All assets",c.total,ico("i-car"))+
-    statusDefs(c).filter(d => d[0] !== "all").map(d => f(d[0], T(d[1]), d[2], '<i style="'+d[3]+'"></i>')).join("")+
+    statusDefs(c).map(d => f(d[0], d[0] === "all" ? "All assets" : T(d[1]), d[2], stIco(d))).join("")+
     '<span class="rail-sep"></span>'+
     '<div class="rail-list">'+ list.map(a=>
       '<button class="rail-v'+(st.sel===a?" on":"")+(a.alarm?" alarm":"")+'" data-idx="'+ASSETS.indexOf(a)+'" data-tv="'+esc(a.n)+'" data-tk="'+esc(isIdle(a) ? "Idling" : statusLabel(a.s))+'" aria-label="'+esc(a.n)+'">'+
@@ -4475,11 +4647,11 @@ function renderGraphBar(){
 const HIST_PRESETS = TF_PRESETS.filter(p => p[0] !== "custom");
 function vmenuItems(a){
   const noPos = a.s === "pending";
-  const pano = "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=" + a.lat.toFixed(6) + "," + a.lng.toFixed(6);
+  const pano = "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=" + a.lat.toFixed(6) + "," + a.lng.toFixed(6) + "&heading=" + Math.round(a.ang || 0) + "&pitch=0&fov=90";
   const items = [{k:"history", icon:"i-history", t:"Show history", s:"", off:noPos, sub:true}];
   if(st._vmHist && !noPos) HIST_PRESETS.forEach(p => items.push({k:"hist:" + p[0], t:p[1], subitem:true}));
   return items.concat([
-    {k:"follow",  icon:"i-locate",  t:st.follow === a ? "Stop following" : "Follow on map", s:"", off:noPos || a.s === "offline"},
+    {k:"follow",  icon:"i-locate",  t:st.follows.has(a) ? "Stop following" : "Follow on map", s:"", off:noPos || a.s === "offline"},
     {k:"followwin", icon:"i-window", t:"Follow in new window", s:"", off:noPos || a.s === "offline", href:location.href.split("#")[0] + "#follow=" + a.imei},
     {k:"street",  icon:"i-person",  t:"Street View", s:"", off:noPos, href:pano},
     {k:"share",   icon:"i-share",   t:"Share live location", s:"", off:noPos || a.s === "offline"},
@@ -4487,7 +4659,7 @@ function vmenuItems(a){
     {k:"edit",    icon:"i-edit",    t:"Edit asset", s:"", off:!can("edit")}
   ]);
 }
-function openVMenu(idx, btn){
+function openVMenu(idx, btn, pt){
   const a = ASSETS[idx]; if(!a) return;
   const m = $("#vmenu");
   st._vm = a;
@@ -4500,8 +4672,8 @@ function openVMenu(idx, btn){
     return '<button role="menuitem" class="vm-i" data-vm="'+it.k+'"'+(it.off ? ' disabled' : '')+'>'+inner+'</button>';
   }).join("");
   m.classList.add("on");
-  const r = btn.getBoundingClientRect(), w = m.offsetWidth, h = m.offsetHeight;
-  m.style.left = Math.min(innerWidth - w - 8, r.right - 8) + "px";
+  const r = pt ? {right:pt.x + 8, top:pt.y} : btn.getBoundingClientRect(), w = m.offsetWidth, h = m.offsetHeight;
+  m.style.left = Math.max(8, Math.min(innerWidth - w - 8, r.right - 8)) + "px";
   m.style.top  = Math.max(8, Math.min(innerHeight - h - 8, r.top)) + "px";
   btn.setAttribute("aria-expanded", "true"); st._vmBtn = btn;
   const first = m.querySelector(st._vmHist ? ".vm-sub" : ".vm-i:not([disabled])"); if(first) first.focus();
@@ -4517,8 +4689,8 @@ function runVAction(k, a){
   closeVMenu();
   if(/^hist:/.test(k)){ st.nav = "live"; goHistory(a, k.slice(5)); return; }
   if(k === "follow"){
-    if(st.follow === a){ st.follow = null; toast("Stopped following " + a.n); }
-    else { st.follow = a; st.followAll = false; st.trip = null; toast("Following " + a.n); }
+    if(st.follows.has(a)){ st.follows.delete(a); toast("Stopped following " + a.n); }
+    else { st.follows.add(a); st.followAll = false; st.trip = null; toast("Following " + a.n); }
     render(); return;
   }
 
@@ -4528,39 +4700,85 @@ function runVAction(k, a){
 }
 
 /* ---------------- share live location ---------------- */
-const SHARE_EXP = [[60,"1 hour"],[480,"8 hours"],[1440,"24 hours"],[10080,"7 days"]];
-function openShare(a){ st._sh = a; st._shPick = false; st._shNew = null; renderShare(); $("#shmodal").classList.add("on"); }
-function openSharePick(){
-  const a = st.sel && st.sel.s !== "pending" && st.sel.s !== "offline" ? st.sel : ASSETS.find(x => x.s !== "pending" && x.s !== "offline");
-  openShare(a); st._shPick = true; renderShare();
+/* Share position: a manager for every live-location link on the account.
+   List (search, reload, delete selected) → New / Edit link: recipient, asset, active, expiry, auto-delete, public URL.
+   Links live on their asset (a.shares) so notifications can warn before one expires. */
+const SH = {view:"list", q:"", sel:new Set(), f:null};
+const allShares = () => { const out = []; ASSETS.forEach(a => (a.shares || []).forEach(s => out.push({a:a, s:s}))); return out; };
+const shLocal = ms => { const d = new Date(ms); return dmy(d) + "T" + hhmm(d); };
+const shDefaultExp = () => shLocal(NOW.getTime() + 24 * 3600000);
+function shDraft(s, a){
+  return s ? {id:s.id, imei:a.imei, name:s.note || "", email:s.email || "", phone:s.phone || "", sendEmail:false, sendSms:false, active:s.active !== false,
+              expOn:!!s.until, expAt:s.until ? shLocal(s.until) : shDefaultExp(), autoDel:!!s.autoDel, speed:s.speed !== false, url:s.url}
+           : {id:null, imei:a ? a.imei : "", name:"", email:"", phone:"", sendEmail:false, sendSms:false, active:true, expOn:true, expAt:shDefaultExp(), autoDel:false, speed:true, url:""};
 }
+function openShare(a){ SH.view = "form"; SH.f = shDraft(null, a); renderShare(); $("#shmodal").classList.add("on"); }
+function openSharePick(){ SH.view = "list"; SH.q = ""; SH.sel.clear(); renderShare(); $("#shmodal").classList.add("on"); }
 function closeShare(){ $("#shmodal").classList.remove("on"); }
-function renderShare(){
-  const a = st._sh; if(!a) return;
-  const live = a.shares.filter(s => s.until > NOW.getTime());
-  const until = ms => { const d = new Date(ms); return dayShort(dmy(d)) + ", " + hhmm(d); };
-  $("#shbody").innerHTML =
-    (st._shPick ? '<div class="f"><label for="sh-asset">Asset</label><select id="sh-asset">'+ASSETS.filter(x => x.s !== "pending" && x.s !== "offline").map(x=>
-      '<option value="'+ASSETS.indexOf(x)+'"'+(x === a ? " selected" : "")+'>'+esc(x.n)+'</option>').join("")+'</select></div>' : '')+
-    '<p class="sh-lead">Anyone with the link sees <b>'+esc(a.n)+'</b> moving on a map until the link expires. They can\'t see other assets, history or controls.</p>'+
-    '<div class="f-row">'+
-      '<div class="f"><label for="sh-exp">Link expires after</label><select id="sh-exp">'+SHARE_EXP.map(o=>'<option value="'+o[0]+'"'+(o[0] === 1440 ? " selected" : "")+'>'+o[1]+'</option>').join("")+'</select></div>'+
-      '<div class="f"><label for="sh-note">Label<span class="opt">optional</span></label><input id="sh-note" maxlength="40" placeholder="e.g. Customer pickup"></div>'+
-    '</div>'+
-    '<label class="chk"><input type="checkbox" id="sh-spd" checked> Show speed and heading</label>'+
-    (st._shNew ? '<div class="sh-new"><span class="num">'+esc(st._shNew.url)+'</span><button class="btn btn-quiet btn-sm" data-sh="copy">'+ico("i-copy")+'Copy</button></div>' : '')+
-    '<div class="sh-list"><div class="sh-lh">Active links · '+live.length+'</div>'+
-      (live.length ? live.map(s=>'<div class="sh-row"><span><b>'+esc(s.note || "Shared link")+'</b><small>Expires '+esc(until(s.until))+'</small></span>'+
-        '<button class="btn btn-quiet btn-sm" data-sh="revoke" data-id="'+s.id+'">Revoke</button></div>').join("")
-        : '<div class="sh-none">No active links for this asset.</div>')+
-    '</div>';
+function shFields(){
+  return [
+    ["Recipient", [{k:"name", label:"Name", ph:"e.g. John Smith", max:60}, {k:"email", label:"Email", type:"email", ph:"name@company.in", check:v => v && !/^\S+@\S+\.\S+$/.test(v) ? "Enter a valid email address." : ""},
+      {k:"phone", label:"Phone", type:"tel", ph:"+91 98480 00000"}, chkF("sendEmail", "Send share link via email"), chkF("sendSms", "Send share link via SMS")]],
+    ["Share settings", [{k:"imei", label:"Asset", type:"select", req:true, opts:()=>[["","— Select asset —"]].concat(ASSETS.filter(x => x.s !== "pending").map(x => [x.imei, x.n]))},
+      {k:"expAt", label:"Expires", type:"datetime-local", when:d => d.expOn},
+      chkF("active", "Active — recipient can open the link"), chkF("expOn", "Set expiry date"), chkF("autoDel", "Auto-delete after expiry"), chkF("speed", "Show speed and heading"),
+      {k:"url", label:"Public URL", type:"custom", full:true, read:() => SH.f.url, render:d => d.url
+        ? '<div class="sh-url"><span class="mono">'+esc(d.url)+'</span><button type="button" class="btn btn-quiet btn-sm" data-sh="copy">'+ico("i-copy")+'Copy</button><a class="btn btn-quiet btn-sm" href="'+esc(d.url)+'" target="_blank" rel="noopener">Open ↗</a></div>'+
+          '<span class="help">Anyone with this URL can see this asset\'s live position while the link is active.</span>'
+        : '<span class="help">The public URL is generated after you save.</span>'}]]
+  ];
 }
-function createShare(){
-  const a = st._sh, mins = +$("#sh-exp").value;
-  const id = Math.random().toString(36).slice(2, 10);
-  const s = {id:id, url:"https://track.example.in/s/" + id, note:$("#sh-note").value.trim(), until:NOW.getTime() + mins * 60000, speed:$("#sh-spd").checked};
-  a.shares.unshift(s); st._shNew = s;
-  renderShare(); toast("Link created — expires in " + SHARE_EXP.find(o=>o[0] === mins)[1]);
+const shExp = s => s.until ? dayShort(dmy(new Date(s.until))) + ", " + hhmm(new Date(s.until)) : "Never";
+const shLive = s => s.active !== false && (!s.until || s.until > NOW.getTime());
+function shListHTML(){
+  const q = SH.q.toLowerCase().trim();
+  const rows = allShares().filter(r => !q || [r.s.note, r.s.email, r.s.phone, r.a.n].join(" ").toLowerCase().indexOf(q) !== -1);
+  const allOn = rows.length > 0 && rows.every(r => SH.sel.has(r.s.id));
+  return '<div class="set-table"><table><thead><tr><th class="cb"><input type="checkbox" data-shall'+(allOn ? " checked" : "")+(rows.length ? "" : " disabled")+' aria-label="Select all"></th>'+
+      '<th>Name</th><th>Email</th><th>Phone</th><th>Asset</th><th>Active</th><th>Expires on</th><th>Link</th><th class="r"></th></tr></thead><tbody>'+
+    (rows.length ? rows.map(r => { const s = r.s, on = SH.sel.has(s.id);
+      return '<tr class="'+(on ? "picked" : "")+'"><td class="cb"><input type="checkbox" data-shsel="'+s.id+'"'+(on ? " checked" : "")+' aria-label="Select link"></td>'+
+        '<td><b>'+esc(s.note || "—")+'</b></td><td>'+esc(s.email || "—")+'</td><td class="num">'+esc(s.phone || "—")+'</td><td>'+esc(r.a.n)+'</td>'+
+        '<td>'+(shLive(s) ? '<span class="sh-st on">Active</span>' : '<span class="sh-st">'+(s.active === false ? "Off" : "Expired")+'</span>')+'</td>'+
+        '<td class="num">'+esc(shExp(s))+'</td>'+
+        '<td class="acts"><button class="ib" data-sh="copyrow" data-id="'+s.id+'" title="Copy share URL" aria-label="Copy share URL">'+ico("i-copy")+'</button>'+
+          '<a class="ib" href="'+esc(s.url)+'" target="_blank" rel="noopener" title="Open link" aria-label="Open link">'+ico("i-ext")+'</a></td>'+
+        '<td class="r acts"><button class="ib" data-shedit="'+s.id+'" title="Edit" aria-label="Edit share link">'+ico("i-edit")+'</button>'+
+          '<button class="ib" data-shdel="'+s.id+'" title="Delete" aria-label="Delete share link">'+ico("i-trash")+'</button></td></tr>'; }).join("")
+      : '<tr><td colspan="9" class="muted sh-none">'+(q ? "No links match your search." : "No share links yet. Click + New share link to create one.")+'</td></tr>')+
+    '</tbody></table></div>';
+}
+function renderShare(){
+  const list = SH.view === "list";
+  $("#shsheet").innerHTML =
+    '<div class="sheet-head"><span class="sheet-ico">'+ico("i-share")+'</span><div style="flex:1"><h2 id="shhead">'+(list ? "Share live position" : SH.f.id ? "Edit share link" : "New share link")+'</h2></div>'+
+      '<button class="d-close" data-sh="close" aria-label="Close" title="Close">'+ico("i-close")+'</button></div>'+
+    (list
+      ? '<div class="form-body sh-body"><div class="sh-tools"><button class="btn btn-primary btn-sm" data-sh="new">'+ico("i-plus")+'New share link</button>'+
+          '<div class="search sh-q">'+ico("i-search")+'<input id="sh-q" type="search" placeholder="Search by recipient, email, phone or asset" aria-label="Search share links" autocomplete="off"></div>'+
+          '<button class="ib" data-sh="reload" title="Reload list" aria-label="Reload list">'+ico("i-refresh")+'</button>'+
+          '<button class="ib" data-sh="delsel" title="Delete selected" aria-label="Delete selected"'+(SH.sel.size ? "" : " disabled")+'>'+ico("i-trash")+'</button></div>'+
+          '<div id="shlist">'+shListHTML()+'</div></div>'+
+        '<div class="sheet-foot"><span class="hint">Delete a link or switch it off and it stops working at once.</span><div class="foot-acts"><button class="btn btn-quiet btn-sm" data-sh="close">Close</button></div></div>'
+      : '<form class="form-body adm-form" id="shform" novalidate autocomplete="off">'+aGroups(shFields(), SH.f, "sh")+'<button type="submit" hidden></button></form>'+
+        '<div class="sheet-foot"><button class="lnk" data-sh="back">'+ico("i-back")+'All share links</button><div class="foot-acts"><button class="btn btn-quiet btn-sm" data-sh="back">Cancel</button>'+
+          '<button class="btn btn-primary btn-sm" data-sh="save">'+(SH.f.id ? "Save changes" : "Create share link")+'</button></div></div>');
+  const q = $("#sh-q"); if(q) q.value = SH.q;
+}
+function shSave(){
+  const F = flat(shFields()), o = readFields(F, SH.f, "sh"); SH.f = o;
+  document.querySelectorAll("#shsheet .f.err").forEach(e => e.classList.remove("err"));
+  if(showErrs(checkFields(F, o, true), "sh")) return;
+  const a = ASSETS.find(x => x.imei === o.imei);
+  let s = null;
+  if(o.id){ ASSETS.forEach(x => { const i = (x.shares || []).findIndex(y => y.id === o.id); if(i !== -1){ s = x.shares[i]; if(x !== a){ x.shares.splice(i, 1); a.shares.unshift(s); } } }); }
+  if(!s){ const id = Math.random().toString(36).slice(2, 10); s = {id:id, url:"https://track.example.in/s/" + id}; a.shares.unshift(s); }
+  Object.assign(s, {note:o.name.trim(), email:o.email.trim(), phone:o.phone.trim(), active:o.active, until:o.expOn && o.expAt ? Date.parse(o.expAt + ":00+05:30") : null, autoDel:o.autoDel, speed:o.speed});
+  const sent = [o.sendEmail && s.email ? "emailed to " + s.email : "", o.sendSms && s.phone ? "sent by SMS to " + s.phone : ""].filter(Boolean).join(" and ");
+  const isNew = !o.id;
+  SH.f = shDraft(s, a);
+  renderShare(); ntfBadge();
+  toast((isNew ? "Share link created" : "Share link saved") + (sent ? " — " + sent : ""));
 }
 
 /* ---------------- send command ----------------
@@ -4698,25 +4916,41 @@ function openAssetForm(mode, a, imei){
                                 model:a.model || "", sim:a.sim || "", odoType:a.odoType || "gps", odo:String(a.odo || 0), ehType:a.ehType || "off", eh:String(a.eh || 0)}
     : {name:mode === "dup" ? a.n + " (copy)" : "", imei:imei || "", veh:"", vin:"", plate:"", g:"", driver:"", trailer:"", model:"", sim:"", odoType:"gps", odo:"", ehType:"off", eh:""};
   AF.tab = "main"; AF.ic = mode === "edit" ? icDraft(a) : null;
+  AF.fu = mode === "edit" ? Object.assign({}, a.fuel) : null; AF.ac = mode === "edit" ? JSON.parse(JSON.stringify(a.acc)) : null;
+  OBS.sel.clear(); OBS.menu = false;
   closeMenu(); renderAF(); $("#amodal").classList.add("on");
   setTimeout(()=>{ const i = $("#asheet .form-body input:not([readonly])"); if(i) i.focus(); }, 30);
 }
 function renderAF(){
   const t = {quick:"Add asset", full:"Add asset", edit:"Edit asset", dup:"Duplicate asset"}[AF.mode];
   $("#asheet").classList.toggle("wide3", AF.mode === "full" || AF.mode === "edit");
+  $("#asheet").classList.toggle("tabbed", AF.mode === "edit");
   $("#asheet").innerHTML = '<div class="sheet-head"><span class="sheet-ico">'+ico("i-chip")+'</span><div style="flex:1"><h2 id="ahead">'+t+'</h2>'+
       (AF.mode === "dup" ? '<p>'+esc(AF.a.n)+'</p>' : '')+'</div><button type="button" class="d-close" data-aact="close" aria-label="Close">'+ico("i-close")+'</button></div>'+
-    /* Edit asset has tabs: Main · Icon */
-    (AF.mode === "edit" ? '<div class="stabs af-tabs" role="tablist">'+[["main","Main"],["icon","Icon"]].map(t=>
+    /* Edit asset has tabs: Main · Icon · Fuel consumption · Accuracy · Sensors · Service · Custom fields · Info */
+    (AF.mode === "edit" ? '<div class="stabs af-tabs" role="tablist">'+AF_TABS.map(t=>
       '<button type="button" role="tab" data-aftab="'+t[0]+'" aria-selected="'+(AF.tab === t[0])+'" class="'+(AF.tab === t[0] ? "on" : "")+'">'+t[1]+'</button>').join("")+'</div>' : '')+
-    '<form class="form-body adm-form" id="aform" novalidate autocomplete="off">'+(AF.mode === "edit" && AF.tab === "icon" ? aGroups(iconFields(), AF.ic, "xi") : aGroups(assetFields(), AF.draft, "x"))+
+    '<form class="form-body adm-form" id="aform" novalidate autocomplete="off">'+afBody()+
       (AF.err ? '<div class="f-note bad" role="alert">'+ico("i-alert")+'<span>'+esc(AF.err)+'</span></div>' : '')+'<button type="submit" hidden></button></form>'+
     '<div class="sheet-foot"><span class="hint"></span><div class="foot-acts"><button type="button" class="btn btn-quiet btn-sm" data-aact="close">Cancel</button>'+
       '<button type="button" class="btn btn-primary btn-sm" data-aact="save">Save</button></div></div>';
 }
+function afBody(){
+  const t = AF.mode === "edit" ? AF.tab : "main";
+  if(t === "icon") return aGroups(iconFields(), AF.ic, "xi");
+  if(t === "fuel") return aGroups(fuelFields(AF.fu), AF.fu, "xu");
+  if(t === "accuracy") return aGroups(accFields(AF.ac), AF.ac, "xa");
+  if(t === "info") return infoHTML();
+  if(t === "sensors" || t === "service" || t === "custom") return obListHTML(t);
+  return aGroups(assetFields(), AF.draft, "x");
+}
 function closeAdd(){ $("#amodal").classList.remove("on"); AF.mode = null; }
 function saveAssetForm(){
-  if(AF.mode === "edit" && AF.tab === "icon") AF.ic = readFields(flat(iconFields()), AF.ic, "xi");
+  if(AF.mode === "edit"){
+    afReadTab();
+    const fe = checkFields(flat(fuelFields(AF.fu)), AF.fu, false);
+    if(Object.keys(fe).length){ if(AF.tab !== "fuel"){ AF.tab = "fuel"; renderAF(); } showErrs(fe, "xu"); return; }
+  }
   const F = flat(assetFields()), o = readFields(F, AF.draft, "x");
   AF.draft = o; AF.err = "";
   const errs = checkFields(F, o, AF.mode !== "edit");
@@ -4728,7 +4962,8 @@ function saveAssetForm(){
     const a = AF.a;
     Object.assign(a, {n:o.name.trim(), veh:o.veh.trim(), vin:o.vin.trim().toUpperCase(), reg:o.plate.trim().toUpperCase(), g:o.g, driver:o.driver, trailer:o.trailer,
       model:o.model.trim(), sim:o.sim.trim(), odoType:o.odoType, ehType:o.ehType, eh:+o.eh || 0,
-      icon:AF.ic.icon, mapIcon:AF.ic.mapIcon, arrow:{nc:AF.ic.nc, st:AF.ic.st, mv:AF.ic.mv, idle:AF.ic.idle}, tail:AF.ic.tail, tailN:clamp(+AF.ic.tailN || 7, 1, 99)});
+      icon:AF.ic.icon, mapIcon:AF.ic.mapIcon, arrow:{nc:AF.ic.nc, st:AF.ic.st, mv:AF.ic.mv, idle:AF.ic.idle}, tail:AF.ic.tail, tailN:clamp(+AF.ic.tailN || 7, 1, 99),
+      fuel:Object.assign({}, AF.fu), acc:JSON.parse(JSON.stringify(AF.ac))});
     if(o.odo !== "") a.odo = +o.odo;
     linkPeople(a);
     closeAdd(); render(); renderSettingsIfOpen(); toast(a.n + " saved"); return;
@@ -4754,7 +4989,7 @@ function saveAssetForm(){
     kind:src ? src.kind : "car", g:b.g || "", s:"pending", spd:0, ang:0, hd:"—", lat:0, lng:0, loc:"No position yet", zone:"—", zkm:0, alt:0, ago:0, dur:"—", ign:"—",
     odo:+b.odo || 0, volt:0, tbat:0, gps:0, gsm:0, td:0, tt:"0h 00m", tc:0, av:0, added:new Date(), active:true, exp:exp, immob:false, cmds:[], shares:[],
     driver:b.driver || "", trailer:b.trailer || "", odoType:b.odoType || "gps", ehType:b.ehType || "off", eh:+b.eh || 0};
-  iconDefaults(a, src);
+  iconDefaults(a, src); objDefaults(a);
   ASSETS.unshift(a); linkPeople(a);
   const fromSettings = $("#smod").classList.contains("on");
   closeAdd(); renderSettingsIfOpen();
@@ -4842,8 +5077,10 @@ function iconFields(){
 }
 const icDraft = a => ({mapIcon:a.mapIcon, icon:a.icon, nc:a.arrow.nc, st:a.arrow.st, mv:a.arrow.mv, idle:a.arrow.idle, tail:a.tail, tailN:String(a.tailN)});
 function afReadTab(){
-  if(AF.tab === "icon") AF.ic = readFields(flat(iconFields()), AF.ic, "xi");
-  else AF.draft = readFields(flat(assetFields()), AF.draft, "x");
+  if(AF.mode !== "edit" || AF.tab === "main") AF.draft = readFields(flat(assetFields()), AF.draft, "x");
+  else if(AF.tab === "icon") AF.ic = readFields(flat(iconFields()), AF.ic, "xi");
+  else if(AF.tab === "fuel") AF.fu = readFields(flat(fuelFields(AF.fu)), AF.fu, "xu");
+  else if(AF.tab === "accuracy") AF.ac = readFields(flat(accFields(AF.ac)), AF.ac, "xa");
 }
 
 /* Select icon window: default icons + the account's uploaded icons */
@@ -4887,6 +5124,226 @@ $("#icmodal").addEventListener("change", e=>{
   r.onload = () => { CUSTOM_ICONS.push({id:++customIconSeq, name:f.name, url:String(r.result)}); renderIconPicker(); toast("Icon uploaded"); };
   r.readAsDataURL(f);
 });
+
+/* ---------------- Edit asset: Fuel consumption · Accuracy · Sensors · Service · Custom fields · Info ----------------
+   Fuel consumption and Accuracy are saved with the window's Save. Sensors, services and custom fields
+   are lists with their own Add / Edit window, saved straight away. Info shows the last data received. */
+const AF_TABS = [["main","Main"],["icon","Icon"],["fuel","Fuel consumption"],["accuracy","Accuracy"],["sensors","Sensors"],["service","Service"],["custom","Custom fields"],["info","Info"]];
+const TZ_ADJ = []; for(let h = -14; h <= 14; h++) TZ_ADJ.push([h ? (h < 0 ? "- " : "+ ") + Math.abs(h) + " hour" : "", "(UTC " + (h < 0 ? "-" : h > 0 ? "+" : "") + Math.abs(h) + ":00)"]);
+const SENSOR_TYPES = [["batt","Battery"],["di","Digital input"],["do","Digital output"],["da","Driver assign"],["engh","Engine hours"],["fuel","Fuel level"],["fuelsumup","Fuel level sum up"],
+  ["fuelcons","Fuel consumption"],["gsm","GSM level"],["gps","GPS level"],["acc","Ignition (ACC)"],["odo","Odometer"],["pa","Passenger assign"],["temp","Temperature"],["ta","Trailer assign"],["cust","Custom"]];
+const RESULT_TYPES = [["logic","Logic"],["value","Value"],["string","String"],["percentage","Percentage"]];
+const CMP_OPS = [["eq","="],["gr",">"],["lw","<"]];
+/* parameters the tracker sends (Teltonika AVL IDs) */
+const DEV_PARAMS = ["gpslev","hdop","io1","io9","io16","io21","io66","io67","io69","io181","io182","io239","io240"];
+function devParams(a){
+  if(a.s === "pending") return "";
+  return ["gpslev=" + a.gps, "hdop=" + (a.gps > 6 ? "0.9" : "2.4"), "io1=" + (engineOn(a) ? 1 : 0), "io16=" + Math.round(a.odo * 1000), "io21=" + a.gsm,
+    "io66=" + Math.round(a.volt * 1000), "io67=" + Math.round(a.tbat * 1000), "io69=1", "io239=" + (engineOn(a) ? 1 : 0), "io240=" + (a.s === "moving" ? 1 : 0)].join(", ");
+}
+let obSeq = 0;
+const obId = () => ++obSeq;
+const sensor = o => Object.assign({id:obId(), name:"", type:"batt", param:"", dl:false, popup:false, rtype:"value", units:"", t1:"", t0:"", formula:"", lv:"", hv:"", accIgnore:false, calib:[], dict:[]}, o);
+const service = o => Object.assign({id:obId(), name:"", dl:false, popup:false, odoInt:{on:false, v:""}, ehInt:{on:false, v:""}, daysInt:{on:false, v:""},
+  lastOdo:"", lastEh:"", lastDate:"", odoLeft:{on:false, v:""}, ehLeft:{on:false, v:""}, daysLeft:{on:false, v:""}, update:false}, o);
+const cfield = o => Object.assign({id:obId(), name:"", value:"", dl:false, popup:false}, o);
+const engHours = a => a.eh || Math.round(a.odo / 32);
+function objDefaults(a){
+  if(a.fuel) return a;
+  const kpl = a.kind === "truck" ? 5.5 : a.kind === "bike" ? 45 : a.kind === "van" ? 11 : 14;
+  a.fuel = {src:"rates", meas:"l100km", cost:"102.5", summer:String(kpl), winter:String(+(kpl * .92).toFixed(1)), wFrom:"12-01", wTo:"03-01"};
+  a.acc = {tz:"", stops:"gps", route:"gps", minMove:"6", minIdle:"3", minDiff:"0.0005", gpslev:{on:false, v:"5"}, hdop:{on:false, v:"3"},
+    ignoreFuel:false, fuelSpeed:"10", ff:"10", ft:"10", unassign:false, accvirt:false, vacc:{param:"io66", onOp:"gr", onVal:"13200", offOp:"lw", offVal:"12800"}, fwd:{on:false, imei:""}};
+  if(a.s === "pending"){ a.sensors = []; a.services = []; a.cfields = []; return a; }
+  a.sensors = [
+    sensor({name:"Ignition", type:"acc", param:"io239", dl:true, popup:true, rtype:"logic", t1:"On", t0:"Off"}),
+    sensor({name:"External voltage", type:"batt", param:"io66", dl:true, popup:true, rtype:"value", units:"V", formula:"X/1000", lv:"0", hv:"30"}),
+    sensor({name:"Tracker battery", type:"batt", param:"io67", popup:true, rtype:"value", units:"V", formula:"X/1000", lv:"3.5", hv:"4.2"}),
+    sensor({name:"GSM level", type:"gsm", param:"io21", rtype:"percentage", units:"%", lv:"0", hv:"5"}),
+    sensor({name:"Odometer", type:"odo", param:"io16", rtype:"value", units:"km", formula:"X/1000"})];
+  const odo = Math.round(a.odo), h = (parseInt(a.imei.slice(-3), 10) || 7) % 9;
+  a.services = [
+    service({name:"Engine oil change", popup:true, odoInt:{on:true, v:"10000"}, lastOdo:String(Math.max(0, odo - 7600 - h * 300)), odoLeft:{on:true, v:"500"}, update:true}),
+    service({name:"Insurance renewal", daysInt:{on:true, v:"365"}, lastDate:isoDay(TODAY, 300 + h * 6), daysLeft:{on:true, v:"30"}})];
+  if(a.kind !== "bike") a.services.push(service({name:"Tyre rotation", odoInt:{on:true, v:"8000"}, lastOdo:String(Math.max(0, odo - 3100 - h * 520)), odoLeft:{on:true, v:"300"}}));
+  a.cfields = [cfield({name:"Owner", value:ACCOUNT.company, popup:true}), cfield({name:"Insurance policy", value:"POL-" + a.imei.slice(-6)}),
+    cfield({name:"Permit", value:a.g === "Outstation" ? "All India tourist" : "Telangana city", dl:true})];
+  return a;
+}
+ASSETS.forEach(objDefaults);
+/* "Odometer left 1,240 km" — red once the interval is passed */
+function serviceStatus(a, s){
+  const out = [], n = v => Math.round(v).toLocaleString("en-IN");
+  if(s.odoInt.on && s.odoInt.v !== ""){ const left = +s.lastOdo + +s.odoInt.v - a.odo; out.push({text:left >= 0 ? "Odometer left " + n(left) + " km" : "Odometer " + n(-left) + " km overdue", expired:left < 0}); }
+  if(s.ehInt.on && s.ehInt.v !== ""){ const left = +s.lastEh + +s.ehInt.v - engHours(a); out.push({text:left >= 0 ? "Engine hours left " + n(left) + " h" : "Engine hours " + n(-left) + " h overdue", expired:left < 0}); }
+  if(s.daysInt.on && s.daysInt.v !== "" && s.lastDate){ const left = Math.round((Date.parse(s.lastDate) + +s.daysInt.v * 864e5 - Date.parse(TODAY)) / 864e5);
+    out.push({text:left >= 0 ? "Days left " + left : left === -1 ? "1 day overdue" : -left + " days overdue", expired:left < 0}); }
+  return out;
+}
+
+/* form fields for the two settings tabs */
+const chkF = (k, label, help) => ({k:k, type:"custom", full:true, help:help, render:(d, P) => '<label class="chk"><input type="checkbox" id="'+P+'f-'+k+'"'+(d[k] ? " checked" : "")+'> '+esc(label)+'</label>', read:el => el.checked});
+/* a tick that switches a value on, with the value beside it */
+const chkNumF = (k, label, help, unit) => ({k:k, label:label, type:"custom", help:help, render:(d, P) => '<div class="cnum" id="'+P+'f-'+k+'"><input type="checkbox"'+(d[k].on ? " checked" : "")+' aria-label="Use '+esc(label.toLowerCase())+'">'+
+  '<div class="inwrap"><input type="number" step="any" value="'+esc(d[k].v)+'" aria-label="'+esc(label)+'"'+(d[k].on ? "" : " disabled")+'>'+(unit ? '<span class="unit">'+unit+'</span>' : '')+'</div></div>',
+  read:el => ({on:el.querySelector("input[type=checkbox]").checked, v:el.querySelector("input[type=number]").value.trim()})});
+function fuelFields(d){
+  const mpg = d.meas === "mpg";
+  return [
+    ["Calculation", [{k:"src", label:"Source", type:"select", opts:()=>[["rates","Rates"],["fuel","Fuel level"],["fuelcons","Fuel consumption"]]},
+      {k:"meas", label:"Measurement", type:"select", opts:()=>[["l100km","l/100km"],["mpg","MPG"]]},
+      {k:"cost", label:mpg ? "Cost per gallon" : "Cost per liter", max:5, mono:true}]],
+    ["Rates", [{k:"summer", label:mpg ? "Summer rate (miles per gallon)" : "Summer rate (kilometers per liter)", max:5, mono:true},
+      {k:"winter", label:mpg ? "Winter rate (miles per gallon)" : "Winter rate (kilometers per liter)", max:5, mono:true},
+      {k:"wFrom", label:"Winter from", ph:"MM-DD", max:5, mono:true, check:v => /^(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(v) ? "" : "Use MM-DD, e.g. 12-01."},
+      {k:"wTo", label:"Winter to", ph:"MM-DD", max:5, mono:true, check:v => /^(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(v) ? "" : "Use MM-DD, e.g. 03-01."}]]
+  ];
+}
+function accFields(d){
+  const peers = ASSETS.filter(x => x !== AF.a && x.s !== "pending");
+  return [
+    ["Accuracy", [{k:"tz", label:"Time zone offset", type:"select", opts:()=>TZ_ADJ, help:"Keep at UTC 0:00. Change it only if the tracker can't be set to UTC."},
+      {k:"stops", label:"Detect stops", type:"select", opts:()=>[["gps","GPS"],["acc","ACC"],["gpsacc","GPS + ACC"]]},
+      {k:"route", label:"Measure route length", type:"select", opts:()=>[["gps","GPS"],["odo","Odometer Sensor"]]},
+      {k:"minMove", label:"Min. moving speed", type:"number", step:"any", unit:"km/h", help:"Affects stops and track accuracy. Default 6."},
+      {k:"minIdle", label:"Min. engine idle speed", type:"number", step:"any", unit:"km/h", help:"Affects engine idle status. Default 3."},
+      {k:"minDiff", label:"Min. difference between track points", type:"number", step:"any", help:"Removes drifting. Default 0.0005."},
+      chkNumF("gpslev", "Min. gpslev value", "Removes drifting. Default 5."),
+      chkNumF("hdop", "Max. hdop value", "Removes drifting. Default 3."),
+      {k:"fuelSpeed", label:"Min. fuel difference detection when speed is not above", type:"number", step:"any", unit:"km/h", help:"Default 10."},
+      {k:"ff", label:"Min. fuel difference to detect fuel fillings", type:"number", step:"any", help:"Default 10."},
+      {k:"ft", label:"Min. fuel difference to detect fuel thefts", type:"number", step:"any", help:"Default 10."},
+      chkF("ignoreFuel", "Ignore fuel consumption during stops")]],
+    ["Other", [chkF("unassign", "Unassign the asset's driver after ignition is off"),
+      {k:"accvirt", type:"custom", full:true, help:'Parameter "accvirt".', render:(dd, P) => '<div class="acc-row"><label class="chk"><input type="checkbox" id="'+P+'f-accvirt"'+(dd.accvirt ? " checked" : "")+'> Enable virtual ACC parameter depending on voltage</label>'+
+        '<button type="button" class="btn btn-quiet btn-sm" data-ob="vacc">Edit</button></div>', read:el => el.checked},
+      {k:"fwd", type:"custom", full:true, help:"Use only for Iridium satellite trackers.", render:(dd, P) => '<div class="acc-row" id="'+P+'f-fwd"><label class="chk"><input type="checkbox"'+(dd.fwd.on ? " checked" : "")+'> Forward this asset\'s location to another asset on this account</label>'+
+        '<select aria-label="Forward location to"'+(dd.fwd.on ? "" : " disabled")+'><option value="">Select asset</option>'+peers.map(x=>'<option value="'+x.imei+'"'+(dd.fwd.imei === x.imei ? " selected" : "")+'>'+esc(x.n)+'</option>').join("")+'</select></div>',
+        read:el => ({on:el.querySelector("input").checked, imei:el.querySelector("select").value})},
+      {k:"cache", type:"custom", full:true, render:() => '<div class="acc-row"><span class="acc-l">Clear detected sensor cache</span><button type="button" class="btn btn-quiet btn-sm" data-ob="cache">Clear</button></div>', read:() => ""}]]
+  ];
+}
+
+/* Sensors / Service / Custom fields: a list with Add · Refresh · Action (Import, Export, Delete selected) */
+const OBL = {
+  sensors:{key:"sensors", one:"sensor", file:"sen", empty:"No sensors.", cols:[["Name", s => esc(s.name)], ["Type", s => esc((SENSOR_TYPES.find(t => t[0] === s.type) || ["", s.type])[1])], ["Parameter", s => '<span class="mono">'+esc(s.param || "—")+'</span>']]},
+  service:{key:"services", one:"service", file:"ser", empty:"No service records for this asset.", cols:[["Name", s => esc(s.name)],
+    ["Status", (s, a) => { const p = serviceStatus(a, s); return p.length ? p.map(x => '<span class="'+(x.expired ? "svc-x" : "")+'">'+esc(x.text)+'</span>').join(", ") : "—"; }]]},
+  custom:{key:"cfields", one:"custom field", file:"cfl", empty:"No custom fields for this asset.", cols:[["Name", c => esc(c.name)], ["Value", c => esc(c.value || "—")],
+    ["Data list", c => c.dl ? ico("i-check") : ""], ["Popup", c => c.popup ? ico("i-check") : ""]]}
+};
+const OBS = {sel:new Set(), menu:false, dir:1, kind:null, item:null, cal:null, dict:null};
+function obListHTML(kind){
+  const L = OBL[kind], a = AF.a; let rows = a[L.key].slice();
+  if(kind === "service") rows.sort((x, y)=> x.name.localeCompare(y.name) * OBS.dir);
+  const allOn = rows.length > 0 && rows.every(r => OBS.sel.has(r.id));
+  return '<div class="ob-list"><div class="set-table"><table><thead><tr><th class="cb"><input type="checkbox" data-obsall'+(allOn ? " checked" : "")+(rows.length ? "" : " disabled")+' aria-label="Select all"></th>'+
+      L.cols.map((c, i)=> i === 0 && kind === "service" ? '<th><button type="button" class="sortb on'+(OBS.dir < 0 ? " desc" : "")+'" data-ob="sort">'+c[0]+ico("i-chev")+'</button></th>' : '<th>'+c[0]+'</th>').join("")+'<th class="r"></th></tr></thead><tbody>'+
+    (rows.length ? rows.map(r => '<tr class="'+(OBS.sel.has(r.id) ? "picked" : "")+'" data-obrow="'+r.id+'"><td class="cb"><input type="checkbox" data-obsel="'+r.id+'"'+(OBS.sel.has(r.id) ? " checked" : "")+' aria-label="Select '+esc(r.name)+'"></td>'+
+        L.cols.map(c => '<td>'+c[1](r, a)+'</td>').join("")+
+        '<td class="r acts"><button type="button" class="ib" data-obedit="'+r.id+'" title="Edit" aria-label="Edit '+L.one+'">'+ico("i-edit")+'</button>'+
+        '<button type="button" class="ib" data-obdel="'+r.id+'" title="Delete" aria-label="Delete '+L.one+'">'+ico("i-trash")+'</button></td></tr>').join("")
+      : '<tr><td colspan="'+(L.cols.length + 2)+'" class="muted ob-none">'+L.empty+'</td></tr>')+'</tbody></table></div>'+
+    '<div class="ob-tools"><button type="button" class="ib" data-ob="add" title="Add" aria-label="Add '+L.one+'">'+ico("i-plus")+'</button>'+
+      '<button type="button" class="ib" data-ob="refresh" title="Refresh" aria-label="Refresh">'+ico("i-refresh")+'</button>'+
+      '<span class="xp"><button type="button" class="ib" data-ob="menu" title="Action" aria-label="Action" aria-haspopup="menu" aria-expanded="'+OBS.menu+'">'+ico("i-settings")+'</button>'+
+      (OBS.menu ? '<div class="xp-menu xp-f ob-menu" role="menu"><button type="button" role="menuitem" data-ob="import">Import</button><button type="button" role="menuitem" data-ob="export">Export</button>'+
+        '<button type="button" role="menuitem" data-ob="delsel"'+(OBS.sel.size ? "" : " disabled")+'>Delete selected</button></div>' : '')+'</span></div>'+
+    '<input type="file" hidden id="ob-file" accept=".'+L.file+',.json,application/json,text/plain"></div>';
+}
+/* Info: what the tracker last sent */
+function infoHTML(){
+  const a = AF.a, pend = a.s === "pending", d = pend ? null : new Date(NOW.getTime() - a.ago * 60000), ds = new Date(NOW.getTime() - Math.max(0, a.ago * 60 - 4) * 1000);
+  const rows = [["Altitude", pend ? "—" : a.alt + " m"], ["Angle", pend ? "—" : a.ang + "°"], ["Latitude", pend ? "—" : a.lat.toFixed(6) + "°"], ["Longitude", pend ? "—" : a.lng.toFixed(6) + "°"],
+    ["Parameters", devParams(a) || "—"], ["Protocol", a.proto || "Teltonika"], ["Speed", pend ? "—" : (a.s === "moving" ? fS(a.spd) : 0) + " " + sU()],
+    ["Time (position)", d ? dmy(d) + " " + hhmmss(d) : "—"], ["Time (server)", pend ? "—" : dmy(ds) + " " + hhmmss(ds)]];
+  return '<div class="ob-list"><div class="set-table"><table><thead><tr><th>Data</th><th>Value</th></tr></thead><tbody>'+
+    rows.map(r => '<tr><td>'+r[0]+'</td><td class="'+(r[0] === "Parameters" ? "info-params mono" : "num")+'">'+esc(r[1])+'</td></tr>').join("")+'</tbody></table></div>'+
+    '<div class="ob-tools"><button type="button" class="ib" data-ob="inforef" title="Refresh" aria-label="Refresh">'+ico("i-refresh")+'</button>'+(OBS.upd ? '<span class="muted">Updating…</span>' : '')+'</div></div>';
+}
+
+/* Sensor / Service / Custom field / Virtual ACC properties window */
+function sensorFields(){
+  const logic = d => d.rtype === "logic", num = d => d.rtype === "value" || d.rtype === "percentage";
+  return [
+    ["Sensor", [{k:"name", label:"Name", req:true, max:25}, {k:"type", label:"Type", type:"select", opts:()=>SENSOR_TYPES},
+      {k:"param", label:"Parameter", type:"select", opts:()=>[["","—"]].concat(DEV_PARAMS.map(p => [p, p]))}, chkF("dl", "Data list"), chkF("popup", "Popup")]],
+    ["Result", [{k:"rtype", label:"Type", type:"select", opts:()=>RESULT_TYPES}, {k:"units", label:"Units of measurement", max:10},
+      {k:"t1", label:'If sensor "1" (text)', max:15, when:logic}, {k:"t0", label:'If sensor "0" (text)', max:15, when:logic},
+      {k:"formula", label:"Formula", max:50, ph:"(X+1)/2*3", mono:true, when:num}, {k:"lv", label:"Lowest value", max:10, when:num}, {k:"hv", label:"Highest value", max:10, when:num},
+      chkF("accIgnore", "Ignore if ignition is off")]],
+    ["Calibration", [{k:"calib", type:"custom", full:true, render:() => pairTable("cal", "X", "Y", "No points"), read:() => OBS.cal}]],
+    ["Dictionary", [{k:"dict", type:"custom", full:true, render:() => pairTable("dict", "Value", "Text", "No entries"), read:() => OBS.dict}]]
+  ];
+}
+function pairTable(k, A, B, empty){
+  const rows = OBS[k];
+  return '<div class="pair" data-pair="'+k+'"><table><thead><tr><th>'+A+'</th><th>'+B+'</th><th></th></tr></thead><tbody>'+
+    (rows.length ? rows.map((r, i)=>'<tr><td><input value="'+esc(r[0])+'" data-pv="'+k+':'+i+':0" aria-label="'+A+'" maxlength="10"></td><td><input value="'+esc(r[1])+'" data-pv="'+k+':'+i+':1" aria-label="'+B+'" maxlength="'+(k === "dict" ? 30 : 10)+'"></td>'+
+      '<td><button type="button" class="ib" data-prm="'+k+':'+i+'" title="Remove row" aria-label="Remove row">'+ico("i-close")+'</button></td></tr>').join("")
+      : '<tr><td colspan="3" class="muted">'+empty+'</td></tr>')+'</tbody></table>'+
+    '<div class="pair-add"><input placeholder="'+A+'" data-pnew="'+k+':0" aria-label="New '+A+'" maxlength="10"><input placeholder="'+B+'" data-pnew="'+k+':1" aria-label="New '+B+'" maxlength="'+(k === "dict" ? 30 : 10)+'">'+
+      '<button type="button" class="btn btn-quiet btn-sm" data-padd="'+k+'">Add</button></div></div>';
+}
+function serviceFields(){
+  const a = AF.a;
+  return [
+    ["Service", [{k:"name", label:"Name", req:true, max:30}, chkF("dl", "Data list"), chkF("popup", "Popup"),
+      chkNumF("odoInt", "Odometer interval", "", "km"), chkNumF("ehInt", "Engine hours interval", "", "h"), chkNumF("daysInt", "Days interval", "", "days"),
+      {k:"lastOdo", label:"Last service (km)", type:"number", step:"any", unit:"km"}, {k:"lastEh", label:"Last service (h)", type:"number", step:"any", unit:"h"},
+      {k:"lastDate", label:"Last service date", type:"date"}]],
+    ["Trigger event", [chkNumF("odoLeft", "Odometer left", "Alert this many km before it's due.", "km"), chkNumF("ehLeft", "Engine hours left", "Alert this many hours before it's due.", "h"),
+      chkNumF("daysLeft", "Days left", "Alert this many days before it's due.", "days"), chkF("update", "Update last service when the event fires")]],
+    ["Current asset counters", [{k:"curOdo", label:"Current odometer", unit:"km", ro:true}, {k:"curEh", label:"Current engine hours", unit:"h", ro:true}]]
+  ];
+}
+const cfieldFields = () => [["", [{k:"name", label:"Name", req:true, max:30}, {k:"value", label:"Value", max:60}, chkF("dl", "Data list"), chkF("popup", "Popup")]]];
+const vaccFields = () => [["", [{k:"param", label:"Parameter", type:"select", opts:()=>[["","—"]].concat(DEV_PARAMS.map(p => [p, p]))},
+  {k:"onOp", label:"ACC on when the value is", type:"select", opts:()=>CMP_OPS, half:true}, {k:"onVal", label:"Value for ACC on", type:"number", step:"any", half:true},
+  {k:"offOp", label:"ACC off when the value is", type:"select", opts:()=>CMP_OPS, half:true}, {k:"offVal", label:"Value for ACC off", type:"number", step:"any", half:true}]]];
+const OB_KIND = {sensors:{t:"Sensor properties", f:sensorFields, mk:sensor}, service:{t:"Service properties", f:serviceFields, mk:service},
+  custom:{t:"Custom field properties", f:cfieldFields, mk:cfield}, vacc:{t:"Virtual ACC parameter properties", f:vaccFields}};
+function openOb(kind, item){
+  const a = AF.a;
+  OBS.kind = kind;
+  OBS.item = kind === "vacc" ? Object.assign({}, AF.ac.vacc) : JSON.parse(JSON.stringify(item || OB_KIND[kind].mk({})));
+  if(kind === "service") Object.assign(OBS.item, {curOdo:Math.round(a.odo * UN().k).toLocaleString("en-IN"), curEh:engHours(a).toLocaleString("en-IN")});
+  if(kind === "sensors"){ OBS.cal = OBS.item.calib.map(r => r.slice()); OBS.dict = OBS.item.dict.map(r => r.slice()); }
+  renderOb(); $("#obmodal").classList.add("on");
+  setTimeout(()=>{ const i = $("#obsheet .form-body input:not([type=checkbox]), #obsheet .form-body select"); if(i) i.focus(); }, 30);
+}
+function closeOb(){ $("#obmodal").classList.remove("on"); OBS.kind = null; }
+function renderOb(){
+  const K = OB_KIND[OBS.kind];
+  $("#obsheet").innerHTML = '<div class="sheet-head"><div style="flex:1"><h2 id="obhead">'+K.t+'</h2></div><button type="button" class="d-close" data-obx="close" aria-label="Close" title="Close">'+ico("i-close")+'</button></div>'+
+    '<form class="form-body adm-form" id="obform" novalidate autocomplete="off">'+aGroups(K.f(), OBS.item, "xo")+'<button type="submit" hidden></button></form>'+
+    '<div class="sheet-foot"><span></span><div class="foot-acts"><button type="button" class="btn btn-quiet btn-sm" data-obx="close">Cancel</button><button type="button" class="btn btn-primary btn-sm" data-obx="save">Save</button></div></div>';
+}
+const obRead = () => { OBS.item = readFields(flat(OB_KIND[OBS.kind].f()), OBS.item, "xo"); return OBS.item; };
+function saveOb(){
+  const kind = OBS.kind, F = flat(OB_KIND[kind].f()), o = obRead();
+  if(showErrs(checkFields(F, o, true), "xo")) return;
+  if(kind === "vacc"){ AF.ac.vacc = {param:o.param, onOp:o.onOp, onVal:o.onVal, offOp:o.offOp, offVal:o.offVal}; closeOb(); toast("Virtual ACC parameter set — saved with the asset"); return; }
+  const list = AF.a[OBL[kind].key], rec = Object.assign({}, o);
+  delete rec.curOdo; delete rec.curEh;
+  if(kind === "sensors"){ rec.calib = OBS.cal.filter(r => r[0] !== "" && r[1] !== ""); rec.dict = OBS.dict.filter(r => r[0] !== "" && r[1] !== ""); }
+  const i = list.findIndex(x => x.id === rec.id);
+  if(i === -1) list.push(rec); else list[i] = rec;
+  closeOb(); renderAF(); toast(OBL[kind].one[0].toUpperCase() + OBL[kind].one.slice(1) + " saved");
+}
+function obExport(kind){
+  const L = OBL[kind], list = AF.a[L.key];
+  if(!list.length){ toast("Nothing to export"); return; }
+  downloadFile(JSON.stringify(list.map(x => { const c = Object.assign({}, x); delete c.id; return c; }), null, 1), AF.a.n.replace(/\W+/g, "-") + "_" + L.key + "." + L.file, "application/json");
+  toast("Exported " + list.length + " " + L.one + (list.length === 1 ? "" : "s"));
+}
+function obImport(kind, txt){
+  let d; try{ d = JSON.parse(txt); }catch(e){ return -1; }
+  if(!Array.isArray(d)) return -1;
+  const L = OBL[kind], mk = OB_KIND[kind].mk; let n = 0;
+  d.forEach(x => { if(x && x.name){ AF.a[L.key].push(mk(Object.assign({}, x, {id:obId()}))); n++; } });
+  return n;
+}
 
 function parseSpan(t){
   const m = t.match(/(\d{1,2}):(\d{2})\s*–\s*(\d{1,2}):(\d{2})/);
@@ -5014,8 +5471,9 @@ const CRUD = {
             {k:"emails", label:"Email to", type:"text", req:true, emails:true, when:d=>d.ch.indexOf("email") !== -1, ph:"ops@company.in, owner@company.in", help:"Separate addresses with commas."},
             {k:"phones", label:"SMS to", type:"text", req:true, phones:true, when:d=>d.ch.indexOf("sms") !== -1, ph:"+91 98480 00000", help:"Separate numbers with commas. Needs the SMS gateway."},
             {k:"cool", label:"Repeat", type:"select", opts:()=>[["0","Every time it happens"],["5","At most every 5 min"],["15","At most every 15 min"],["60","At most once an hour"]]},
+            {k:"hl", label:"Highlight the asset in the list", type:"select", opts:()=>HL_COLS, help:"Colours the asset's row on the live map for the rest of the day."},
             {k:"active", label:"Rule is active", type:"toggle"}],
-    blank:()=>({name:"", type:"overspeed", val:80, veh:[], days:ALL_DAYS.slice(), from:"00:00", to:"23:59", ch:["app","push"], emails:"", phones:"", cool:"15", active:true}),
+    blank:()=>({name:"", type:"overspeed", val:80, veh:[], days:ALL_DAYS.slice(), from:"00:00", to:"23:59", ch:["app","push"], emails:"", phones:"", cool:"15", hl:"", active:true}),
     check:(o)=> o.from >= o.to ? {to:"Must be after the start time."} : null},
   templates:{rows:()=>TEMPLATES, one:"template", title:"Command templates", blurb:"Saved commands for Teltonika assets. Tick 'Ask to confirm' on anything that acts on the vehicle.",
     empty:"No templates yet", search:r=>r.name + " " + r.cmd,
@@ -5537,7 +5995,7 @@ function eventsAll(a){
    Places  — Markers / Routes / Zones; search, refresh, add (drawn on the map), groups, import, export, delete selected;
              select all, collapse groups, per row edit / delete; paging.
    History — asset, period, time from / to, stops; Show / Hide / Export; route log (start, drives, stops, events, end). */
-Object.assign(st, {hide:new Set(), followAll:false, sort:{k:"name", dir:1}, esort:{k:"time", dir:-1}, evDel:new Set(), eq:"",
+Object.assign(st, {evW:[132, 110], hide:new Set(), followAll:false, sort:{k:"name", dir:1}, esort:{k:"time", dir:-1}, evDel:new Set(), eq:"",
   pg:{assets:{n:50, p:1}, events:{n:25, p:1}, places:{n:25, p:1}, od:{n:50, p:1}, pgroups:{n:25, p:1}},
   hObj:null, hShown:false, hA:null, hRows:[], hRow:null, xpm:null});
 const findEvent = id => { for(const a of ASSETS){ const e = (_ev[a.imei] || eventsAll(a)).find(x => x.id === id); if(e) return e; } return null; };
@@ -5642,42 +6100,46 @@ function exportAssets(fmt){
 const OD = {f:"all", q:"", sort:{k:"n", dir:1}, hide:new Set(), menu:false};
 try{ OD.hide = new Set(JSON.parse(localStorage.getItem("fleet.odcols") || "[]")); }catch(e){}
 const odKey = a => isIdle(a) ? "idle" : a.s;
-const OD_TABS = [["all","All"],["moving","Moving"],["idle","Idle"],["parked","Parked"],["offline","Offline"],["pending","New"]];
+const OD_TABS = [["all","All"],["moving","Moving"],["parked","Parked"],["idle","Idle"],["offline","Offline"],["pending","New"]];
 const driverOf = a => { const d = DRIVERS.find(x => x.veh === a.imei); return d ? d.name : (a.driver || ""); };
 const noFix = a => a.s === "pending";
 /* c.v = value for sorting, searching and CSV; c.f = how the cell shows it (default: the value) */
+/* standard columns first, in this order; then Type, Driver, Latitude, Longitude,
+   Vehicle battery, Location and Nearest zone */
+const latLng = a => noFix(a) ? "" : a.lat.toFixed(6) + ", " + a.lng.toFixed(6);
 const OD_COLS = [
   {k:"n",     t:"Name",            v:a=>a.n, f:a=>'<b>'+esc(a.n)+'</b>'},
-  {k:"st",    t:"Status",          v:aStText, f:a=>'<span class="od-st"><i style="'+statusDot(a)+'"></i>'+esc(aStText(a))+'</span>'},
-  {k:"g",     t:"Group",           v:a=>a.g || "Ungrouped"},
   {k:"imei",  t:"IMEI",            v:a=>a.imei, num:1},
-  {k:"reg",   t:"Registration",    v:a=>a.reg},
-  {k:"veh",   t:"Vehicle",         v:a=>a.veh},
-  {k:"kind",  t:"Type",            v:a=>a.kind ? a.kind[0].toUpperCase() + a.kind.slice(1) : ""},
-  {k:"model", t:"Device model",    v:a=>a.model},
-  {k:"proto", t:"Protocol",        v:a=>a.proto || "Teltonika"},
-  {k:"vin",   t:"VIN",             v:a=>a.vin, num:1},
-  {k:"sim",   t:"SIM number",      v:a=>a.sim, num:1},
-  {k:"drv",   t:"Driver",          v:driverOf},
-  {k:"srv",   t:"Server time",     v:a=>atStamp(a), num:1},
-  {k:"pos",   t:"Position time",   v:a=>atStamp(a), num:1},
-  {k:"lat",   t:"Latitude",        v:a=>noFix(a) ? "" : a.lat.toFixed(6), num:1},
-  {k:"lng",   t:"Longitude",       v:a=>noFix(a) ? "" : a.lng.toFixed(6), num:1},
+  {k:"g",     t:"Group",           v:a=>a.g || "Ungrouped"},
+  {k:"srv",   t:"Time (server)",   v:a=>atStamp(a), num:1},
+  {k:"pos",   t:"Time (position)", v:a=>atStamp(a), num:1},
+  {k:"posn",  t:"Position",        v:latLng, num:1},
   {k:"alt",   t:"Altitude",        v:a=>noFix(a) ? "" : a.alt, f:a=>a.alt + " m", num:1},
   {k:"ang",   t:"Angle",           v:a=>noFix(a) ? "" : a.ang, f:a=>a.ang + "° " + esc(a.hd), num:1},
   {k:"spd",   t:"Speed",           v:a=>a.s === "moving" ? fS(a.spd) : 0, f:a=>(a.s === "moving" ? fS(a.spd) : 0) + " " + sU(), num:1},
-  {k:"conn",  t:"Connection",      v:a=>a.s === "offline" || a.s === "pending" ? "Offline" : "Online"},
+  {k:"st",    t:"Status",          v:aStText, f:a=>'<span class="od-st"><i style="'+statusDot(a)+'"></i>'+esc(aStText(a))+'</span>'},
+  {k:"conn",  t:"Connection",      v:a=>CONN[connState(a)][2]},
   {k:"eng",   t:"Engine",          v:a=>noFix(a) ? "" : engineOn(a) ? "On" : "Off"},
   {k:"odo",   t:"Odometer",        v:a=>Math.round(a.odo * UN().k), f:a=>Math.round(a.odo * UN().k).toLocaleString("en-IN") + " " + dU(), num:1},
   {k:"eh",    t:"Engine hours",    v:a=>a.eh || Math.round(a.odo / 32), f:a=>(a.eh || Math.round(a.odo / 32)).toLocaleString("en-IN") + " h", num:1},
-  {k:"volt",  t:"Vehicle battery", v:a=>a.volt || "", f:a=>a.volt.toFixed(1) + " V", num:1},
-  {k:"tbat",  t:"Tracker battery", v:a=>a.tbat || "", f:a=>a.tbat.toFixed(2) + " V", num:1},
-  {k:"gsm",   t:"GSM signal",      v:a=>noFix(a) ? "" : a.gsm, f:a=>a.gsm + " / 5", num:1},
-  {k:"gps",   t:"GPS satellites",  v:a=>noFix(a) ? "" : a.gps, num:1},
-  {k:"din",   t:"Digital input 1", v:a=>noFix(a) ? "" : engineOn(a) ? 1 : 0, num:1},
-  {k:"dout",  t:"Digital output 1",v:a=>noFix(a) ? "" : a.immob ? 1 : 0, num:1},
+  {k:"tbat",  t:"Battery",         v:a=>a.tbat || "", f:a=>a.tbat.toFixed(2) + " V", num:1},
+  {k:"gsm",   t:"GSM level",       v:a=>noFix(a) ? "" : a.gsm, f:a=>a.gsm + " / 5", num:1},
+  {k:"gps",   t:"GPS level",       v:a=>noFix(a) ? "" : a.gps, num:1},
+  {k:"din",   t:"Digital input",   v:a=>noFix(a) ? "" : engineOn(a) ? 1 : 0, num:1},
+  {k:"dout",  t:"Digital output",  v:a=>noFix(a) ? "" : a.immob ? 1 : 0, num:1},
   {k:"fuel",  t:"Fuel level",      v:a=>""},
   {k:"temp",  t:"Temperature",     v:a=>""},
+  {k:"proto", t:"Protocol",        v:a=>a.proto || "Teltonika"},
+  {k:"veh",   t:"Vehicle",         v:a=>a.veh},
+  {k:"vin",   t:"VIN",             v:a=>a.vin, num:1},
+  {k:"reg",   t:"Registration",    v:a=>a.reg},
+  {k:"model", t:"Device model",    v:a=>a.model},
+  {k:"sim",   t:"SIM number",      v:a=>a.sim, num:1},
+  {k:"kind",  t:"Type",            v:a=>a.kind ? a.kind[0].toUpperCase() + a.kind.slice(1) : ""},
+  {k:"drv",   t:"Driver",          v:driverOf},
+  {k:"lat",   t:"Latitude",        v:a=>noFix(a) ? "" : a.lat.toFixed(6), num:1},
+  {k:"lng",   t:"Longitude",       v:a=>noFix(a) ? "" : a.lng.toFixed(6), num:1},
+  {k:"volt",  t:"Vehicle battery", v:a=>a.volt || "", f:a=>a.volt.toFixed(1) + " V", num:1},
   {k:"loc",   t:"Location",        v:a=>a.loc},
   {k:"zone",  t:"Nearest zone",    v:a=>noFix(a) || !a.zone || a.zone === "—" ? "" : a.zone + (a.zkm ? " · " + a.zkm.toFixed(2) + " km" : "")}
 ];
@@ -5698,12 +6160,13 @@ function renderOD(){
   const n = k => k === "all" ? ASSETS.length : ASSETS.filter(a => odKey(a) === k).length;
   const shown = OD_COLS.length - OD.hide.size;
   $("#odbar").innerHTML =
-    '<div class="segs" role="group" aria-label="Filter by status">'+OD_TABS.filter(t => t[0] === "all" || n(t[0])).map(t=>
-      '<button class="seg'+(OD.f === t[0] ? " on" : "")+'" data-odf="'+t[0]+'">'+t[1]+' <b>'+n(t[0])+'</b></button>').join("")+'</div>'+
+    '<select class="tf-sel od-f" id="od-f" aria-label="Filter by status">'+OD_TABS.filter(t => t[0] === "all" || t[0] !== "pending" || n(t[0])).map(t=>
+      '<option value="'+t[0]+'"'+(OD.f === t[0] ? " selected" : "")+'>'+t[1]+' ('+n(t[0])+')</option>').join("")+'</select>'+
     '<div class="search od-q">'+ico("i-search")+'<input id="od-q" type="search" placeholder="Search any column" autocomplete="off" aria-label="Search any column"></div>'+
     '<span class="xp"><button class="btn btn-quiet btn-sm ib-x" data-od="cols" aria-haspopup="menu" aria-expanded="'+OD.menu+'" title="Columns ('+shown+' of '+OD_COLS.length+')" aria-label="Columns">'+ico("i-sliders")+'</button>'+
       (OD.menu ? '<div class="xp-menu cols-menu" role="menu">'+OD_COLS.map(c=>'<label class="chk"><input type="checkbox" data-odcol="'+c.k+'"'+(OD.hide.has(c.k) ? "" : " checked")+(c.k === "n" ? " disabled" : "")+'> '+c.t+'</label>').join("")+
         '<div class="cols-f"><button class="lnk" data-od="colsall">Show all</button></div></div>' : '')+'</span>'+
+    '<button class="btn btn-quiet btn-sm ib-x" data-od="refresh" title="Refresh data" aria-label="Refresh data">'+ico("i-refresh")+'</button>'+
     '<button class="btn btn-quiet btn-sm ib-x" data-od="export" title="Export CSV" aria-label="Export CSV">'+ico("i-down")+'</button>';
   $("#od-q").value = OD.q;
   renderODTable();
@@ -5712,10 +6175,18 @@ function renderODTable(){
   const cols = OD_COLS.filter(c => !OD.hide.has(c.k)), rows = odRows(), P = pageOf(rows, "od");
   const th = c => { const on = OD.sort.k === c.k;
     return '<th><button class="sortb'+(on ? " on" + (OD.sort.dir < 0 ? " desc" : "") : "")+'" data-odsort="'+c.k+'"'+(on ? ' aria-sort="'+(OD.sort.dir > 0 ? "ascending" : "descending")+'"' : '')+'>'+c.t+ico("i-chev")+'</button></th>'; };
-  $("#odtable").innerHTML = '<table><thead><tr><th class="rn">#</th>'+cols.map(th).join("")+'</tr></thead><tbody>'+
-    (P.rows.length ? P.rows.map((a, i)=>'<tr><td class="rn num">'+(P.from + i + 1)+'</td>'+cols.map(c=>'<td'+(c.num ? ' class="num"' : '')+'>'+odCell(c, a)+'</td>').join("")+'</tr>').join("")
-      : '<tr><td colspan="'+(cols.length + 1)+'" class="muted nomatch">No assets match.</td></tr>')+'</tbody></table>';
-  $("#odpager").innerHTML = pagerHTML("od", P);
+  /* Actions: asset settings · driver · copy IMEI */
+  const acts = a => '<td class="r acts"><button class="ib" data-odact="edit" data-imei="'+a.imei+'" title="Asset settings" aria-label="Asset settings for '+esc(a.n)+'">'+ico("i-settings")+'</button>'+
+    '<button class="ib" data-odact="driver" data-imei="'+a.imei+'" title="Driver" aria-label="Driver for '+esc(a.n)+'">'+ico("i-user")+'</button>'+
+    '<button class="ib" data-odact="copy" data-imei="'+a.imei+'" title="Copy IMEI" aria-label="Copy IMEI of '+esc(a.n)+'">'+ico("i-copy")+'</button></td>';
+  $("#odtable").innerHTML = '<table><thead><tr><th class="rn">#</th>'+cols.map(th).join("")+'<th class="r">Actions</th></tr></thead><tbody>'+
+    (P.rows.length ? P.rows.map((a, i)=>'<tr><td class="rn num">'+(P.from + i + 1)+'</td>'+cols.map(c=>'<td'+(c.num ? ' class="num"' : '')+'>'+odCell(c, a)+'</td>').join("")+acts(a)+'</tr>').join("")
+      : '<tr><td colspan="'+(cols.length + 2)+'" class="muted nomatch">No assets match the current filters.</td></tr>')+'</tbody></table>';
+  /* « First ‹ Prev · Page x of y · Next › Last » · Rows per page · View a – b of total */
+  const pg = st.pg.od, b = (m, t, off) => '<button class="btn btn-quiet btn-sm" data-pgm="od:'+m+'"'+(off ? " disabled" : "")+'>'+t+'</button>';
+  $("#odpager").innerHTML = '<div class="od-pg">'+b("first", "« First", pg.p <= 1)+b("prev", "‹ Prev", pg.p <= 1)+'<span>Page '+pg.p+' of '+P.pages+'</span>'+b("next", "Next ›", pg.p >= P.pages)+b("last", "Last »", pg.p >= P.pages)+
+    '<label>Rows per page <select data-pgn="od" aria-label="Rows per page">'+PER.od.map(n=>'<option value="'+n+'"'+(n === pg.n ? " selected" : "")+'>'+(n || "All")+'</option>').join("")+'</select></label>'+
+    '<span class="od-view">View '+(P.total ? P.from + 1 : 0)+' – '+(P.from + P.rows.length)+' of '+P.total+'</span></div>';
 }
 function exportOD(){
   const cols = OD_COLS.filter(c => !OD.hide.has(c.k)), rows = odRows();
@@ -5747,17 +6218,29 @@ function eventsPane(){
 function renderEvTable(){
   const el = $("#evtable"); if(!el) return;
   const list = evShown(), P = pageOf(list, "events"), es = st.esort;
-  const th = (k, t) => { const on = es.k === k;
-    return '<th><button class="sortb'+(on ? " on" + (es.dir < 0 ? " desc" : "") : "")+'" data-esort="'+k+'"'+(on ? ' aria-sort="'+(es.dir > 0 ? "ascending" : "descending")+'"' : '')+'>'+t+ico("i-chev")+'</button></th>'; };
+  /* each header has a handle on its right edge to drag the column wider or narrower */
+  const th = (k, t, i) => { const on = es.k === k;
+    return '<th><button class="sortb'+(on ? " on" + (es.dir < 0 ? " desc" : "") : "")+'" data-esort="'+k+'"'+(on ? ' aria-sort="'+(es.dir > 0 ? "ascending" : "descending")+'"' : '')+'>'+t+ico("i-chev")+'</button>'+
+      (i < 2 ? '<span class="col-rs" data-evrs="'+i+'" title="Drag to resize" aria-hidden="true"></span>' : '')+'</th>'; };
   const del = $('#lp-fleet [data-ev="delall"]'); if(del) del.disabled = !evAll().length;
-  el.innerHTML = '<div class="ev-scroll"><table class="evt"><thead><tr>'+th("time", "Time")+th("asset", "Asset")+th("event", "Event")+'</tr></thead><tbody>'+
+  el.innerHTML = '<div class="ev-scroll"><table class="evt"><colgroup><col style="width:'+st.evW[0]+'px"><col style="width:'+st.evW[1]+'px"><col></colgroup><thead><tr>'+th("time", "Time", 0)+th("asset", "Asset", 1)+th("event", "Event", 2)+'</tr></thead><tbody>'+
     (P.rows.length ? P.rows.map(e => '<tr class="'+(st.evPin && st.evPin.id === e.id ? "on" : "")+'" data-evrow="'+esc(e.id)+'" tabindex="0" role="button" aria-label="'+esc(e.title + " for " + e.a.n + "; show on map")+'">'+
         '<td class="num">'+esc(evTime(e))+'</td><td title="'+esc(e.a.n)+'">'+esc(e.a.n)+'</td><td title="'+esc(e.title)+'">'+esc(e.title)+'</td></tr>').join("")
       : '<tr><td colspan="3" class="muted ev-none">'+(st.eq.trim() ? "No events match the search." : "No recent events.")+'</td></tr>')+
     '</tbody></table></div>'+ pagerHTML("events", P);
 }
+/* event position back to lat/lng (events are kept in map space in this demo) */
+const evLatLng = e => [BOX.lat0 + (1 - e.y / VH) * (BOX.lat1 - BOX.lat0), BOX.lng0 + e.x / VW * (BOX.lng1 - BOX.lng0)];
+const evSpeed = e => { const m = /([\d.]+)\s*(km\/h|mph|kph)/.exec(e.title); return m ? m[1] : e.kind === "towing" ? "" : "0"; };
 function exportEvents(fmt){
-  exportRows(fmt, [["Time","Asset","IMEI","Event","Place"]].concat(evShown().map(e => [evTime(e), e.a.n, e.a.imei, e.title, e.place])), "events_" + TODAY, "events");
+  exportRows(fmt, [["Time (server)","Time (position)","Asset","Event","Speed","Location","Place"]].concat(evShown().map(e => { const p = evLatLng(e);
+    return [evTime(e) + ":04", evTime(e) + ":00", e.a.n, e.title, evSpeed(e), "https://www.google.com/maps?q=" + p[0].toFixed(6) + "," + p[1].toFixed(6), e.place]; })), "events_" + TODAY, "events");
+}
+/* one click: pin the event on the map. Double-click: also open the asset (pinEvent + openEvent) */
+function pinEvent(e){
+  st.evPin = {id:e.id, x:e.x, y:e.y, sev:e.sev}; st.followAll = false; st.follows.clear();
+  st.zoom = Math.max(st.zoom || 1, 2.5); st.zc = [e.x, e.y];
+  renderMap(); renderEvTable();
 }
 /* open an event: asset in the bottom panel, pin on the map */
 function openEvent(e){
@@ -5778,7 +6261,9 @@ function historyPane(){
     '<input type="date" class="hf-d" id="h-'+p+'" value="'+d[p]+'" max="'+TODAY+'" aria-label="Date '+lab.toLowerCase()+'">'+
     '<input type="time" class="hf-d" id="h-'+p+'T" value="'+d[p + "T"]+'" aria-label="Time '+lab.toLowerCase()+'"></div>';
   return '<div class="hf">'+
-      '<select class="tf-sel" id="h-obj" aria-label="Asset">'+scopeAssets().filter(x => x.s !== "pending").map(x=>'<option value="'+x.imei+'"'+(a === x ? " selected" : "")+'>'+esc(x.n)+'</option>').join("")+'</select>'+
+      /* type to find the asset */
+      '<div class="ac" id="h-ac"><input class="ac-in" id="h-objq" value="'+esc(a ? a.n : "")+'" placeholder="Select asset…" aria-label="Asset" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="h-acl">'+
+        '<span class="ac-chev" aria-hidden="true">'+ico("i-chev")+'</span><div class="ac-list" id="h-acl" role="listbox" hidden></div></div>'+
       '<div class="hf-2"><select class="tf-sel" id="h-preset" aria-label="Period">'+TF_PRESETS.map(o=>'<option value="'+o[0]+'"'+(d.preset === o[0] ? " selected" : "")+'>'+o[1]+'</option>').join("")+'</select>'+
         '<select class="tf-sel" id="h-stop" aria-label="Minimum stop">'+STOP_OPTS.map(o=>'<option value="'+o[0]+'"'+(+d.stop === o[0] ? " selected" : "")+'>Stops '+o[1]+'</option>').join("")+'</select></div>'+
       (d.preset === "custom" ? '<div class="hf-range">'+tm("from", "From")+tm("to", "To")+'</div>' : '')+
@@ -5840,7 +6325,7 @@ const H_ICON = {start:'<span class="hl-i start">'+'▶'+'</span>', end:'<span cl
 function renderHLog(){
   const el = $("#hlog"); if(!el) return;
   if(!st.hShown){ el.innerHTML = ""; return; }
-  el.innerHTML = '<div class="hl-sum"><span>'+st.hRows.length+' rows</span><span>'+esc(rangeLabel(st.hf))+'</span></div>'+
+  el.innerHTML = '<div class="hl-sum"><span>'+st.hRows.length+' rows · Filtered route</span><span>'+esc(rangeLabel(st.hf))+'</span></div>'+
     '<div class="hl-scroll"><table class="hlt"><thead><tr><th aria-hidden="true"></th><th>Time</th><th>Information</th></tr></thead><tbody>'+
     st.hRows.map((r, i)=>'<tr class="'+(st.hRow === i ? "on" : "")+'" data-hrow="'+i+'" tabindex="0" role="button" title="'+esc(r.tip)+'" aria-label="Show on map: '+esc(r.text)+'">'+
       '<td>'+H_ICON[r.kind]+'</td><td class="num">'+esc(r.time)+'</td><td>'+esc(r.text)+'</td></tr>').join("")+'</tbody></table></div>';
@@ -5982,9 +6467,10 @@ function placeShapes(){
   };
   let g = '';
   const editing = F && F.id;
-  PLC.zones.forEach(z => { if(z.on && z.id !== editing) g += zone(z, false); });
-  PLC.routes.forEach(r => { if(r.on && r.id !== editing) g += route(r, false); });
-  PLC.markers.forEach(m => { if(m.on && m.id !== editing) g += marker(m); });
+  /* only ticked places are drawn (the row tick in Places), and only if they're set to visible */
+  PLC.zones.forEach(z => { if(z.on && PL.sel.has(z.id) && z.id !== editing) g += zone(z, false); });
+  PLC.routes.forEach(r => { if(r.on && PL.sel.has(r.id) && r.id !== editing) g += route(r, false); });
+  PLC.markers.forEach(m => { if(m.on && PL.sel.has(m.id) && m.id !== editing) g += marker(m); });
   if(F){
     g += F.type === "zones" ? zone(F, true) : F.type === "routes" ? route(F, true) : marker(F);
     if(F.type !== "markers") F.pts.forEach(p => { g += '<circle cx="'+mX(p).toFixed(1)+'" cy="'+mY(p).toFixed(1)+'" r="'+f2(3.2)+'" fill="#FFFFFF" stroke="'+F.col+'" stroke-width="'+f2(1.6)+'"/>'; });
@@ -6011,18 +6497,22 @@ function placesPane(){
 function renderPlList(){
   const el = $("#pllist"); if(!el) return;
   const t = PL.type, Tn = PL_T[t], list = plFiltered(), ord = plOrder(list), P = pageOf(ord, "places");
-  const ids = P.rows.map(p => p.id), allOn = ids.length > 0 && ids.every(id => PL.sel.has(id));
+  const allOn = list.length > 0 && list.every(p => PL.sel.has(p.id));
   const keys = plGroupKeys(list), allShut = keys.length > 0 && keys.every(g => PL.gshut.has(t + "|" + g));
   const sc = el.querySelector(".pl-scroll"), y = sc ? sc.scrollTop : 0;
   const row = p => {
-    const sw = t === "zones" ? '<span class="pl-sw z" style="--c:'+p.col+'"></span>' : '<span class="pl-sw" style="color:'+p.col+'">'+ico(Tn[2])+'</span>';
-    return '<div class="plr'+(PL.sel.has(p.id) ? " picked" : "")+'"><input type="checkbox" data-plsel="'+p.id+'"'+(PL.sel.has(p.id) ? " checked" : "")+' aria-label="Select '+esc(p.n)+'">'+sw+
+    const on = PL.sel.has(p.id);
+    /* a route's colour swatch shows / hides it on the map */
+    const sw = t === "zones" ? '<span class="pl-sw z" style="--c:'+p.col+'"></span>'
+      : t === "routes" ? '<button class="pl-sw pl-swb" data-plsw="'+p.id+'" style="color:'+p.col+'" title="'+(on ? "Hide route on map" : "Show route on map")+'" aria-label="'+(on ? "Hide " : "Show ")+esc(p.n)+' on map">'+ico(Tn[2])+'</button>'
+      : '<span class="pl-sw" style="color:'+p.col+'">'+ico(Tn[2])+'</span>';
+    return '<div class="plr'+(on ? " picked" : "")+'"><input type="checkbox" data-plsel="'+p.id+'"'+(on ? " checked" : "")+' aria-label="Show '+esc(p.n)+' on map and select it">'+sw+
       '<span class="pl-nm" title="'+esc(p.n)+'">'+esc(p.n)+'</span>'+
       '<button class="ib" data-pledit="'+p.id+'" title="Edit" aria-label="Edit '+Tn[0].toLowerCase()+'">'+ico("i-edit")+'</button>'+
       '<button class="ib" data-pldel="'+p.id+'" title="Delete" aria-label="Delete '+Tn[0].toLowerCase()+'">'+ico("i-trash")+'</button></div>';
   };
   el.innerHTML =
-    '<div class="pl-head"><label class="lc-cb" title="Select all '+Tn[1].toLowerCase()+'"><input type="checkbox" data-plall'+(allOn ? " checked" : "")+(ids.length ? "" : " disabled")+' aria-label="Select all '+Tn[1].toLowerCase()+'"></label>'+
+    '<div class="pl-head"><button class="lc-b pl-eye'+(allOn ? " on" : "")+'" data-plall title="'+(allOn ? "Hide all " : "Show all ")+Tn[1].toLowerCase()+' on map" aria-label="Select all '+Tn[1].toLowerCase()+'" aria-pressed="'+allOn+'"'+(list.length ? "" : " disabled")+'>'+ico("i-eye")+'</button>'+
       '<span class="pl-hn">Name</span><button class="lc-b lc-g'+(allShut ? " shut" : "")+'" data-pl="gall" title="Expand/collapse all groups" aria-label="Expand or collapse all groups"'+(keys.length ? "" : " disabled")+'>'+ico("i-chev")+'</button></div>'+
     '<div class="pl-scroll">'+(!list.length
       ? '<p class="pl-none">'+(PL.q.trim() ? "No " + Tn[1].toLowerCase() + " match the search." : "No " + Tn[1].toLowerCase() + ". Add " + Tn[1].toLowerCase() + " on the map.")+'</p>'
@@ -6104,7 +6594,7 @@ function renderPlForm(){
       '<div class="pp-icons"><div class="pp-tabs" role="tablist"><button role="tab" data-pf="icons:default" aria-selected="'+(f.icons === "default")+'" class="'+(f.icons === "default" ? "on" : "")+'">Default</button>'+
         '<button role="tab" data-pf="icons:custom" aria-selected="'+(f.icons === "custom")+'" class="'+(f.icons === "custom" ? "on" : "")+'">Custom</button></div>'+
         (f.icons === "default" ? '<div class="pp-grid">'+PIN_COL.map(c=>'<button class="pp-ic'+(c === f.col ? " on" : "")+'" data-pfic="'+c+'" title="Marker icon" aria-label="Marker icon '+c+'" aria-pressed="'+(c === f.col)+'" style="color:'+c+'">'+ico("i-pin")+'</button>').join("")+'</div>'
-          : '<p class="pp-none">No custom icons.</p>')+'</div>';
+          : '<p class="pp-none">Custom marker icons are managed in server settings.</p>')+'</div>';
   } else {
     body += fld("Group", groups, "pf-g")+
       fld("Color", '<input type="color" id="pf-col" value="'+f.col+'">', "pf-col")+
@@ -6132,7 +6622,7 @@ function plSave(){
   if(t === "markers") Object.assign(rec, {desc:f.desc.trim(), r:+f.r || 0.1});
   if(t === "routes") Object.assign(rec, {nv:f.nv, dev:+f.dev || 0.5});
   if(t === "zones") Object.assign(rec, {nv:f.nv, area:f.area});
-  if(f.id) Object.assign(plFind(f.id), rec); else PLC[t].push(Object.assign({id:plId()}, rec));
+  if(f.id) Object.assign(plFind(f.id), rec); else { const id = plId(); PLC[t].push(Object.assign({id:id}, rec)); PL.sel.add(id); }
   PL.form = null; $("#plpanel").hidden = true; $("#maparea").classList.remove("drawing");
   toast(PL_T[t][0] + " saved.");
   $("#lp-places").dataset.type = ""; renderPlaces(); renderMap();
@@ -6258,6 +6748,14 @@ $("#odmodal").addEventListener("click", e=>{
   if(t === e.currentTarget || t.closest('[data-od="close"]')){ closeOD(); return; }
   if(pagerEvent(e, renderODTable)) return;
   if(OD.menu && !t.closest(".xp")){ OD.menu = false; renderOD(); }
+  const act = t.closest("[data-odact]");
+  if(act){ const a = ASSETS.find(x => x.imei === act.dataset.imei), k = act.dataset.odact;
+    if(k === "edit"){ closeOD(); openAssetForm("edit", a); }
+    /* DEV NOTE: in the current production app this Driver button does nothing. Here it opens Settings → Drivers
+       as a placeholder — the intended behaviour (e.g. assign / change this asset's driver) needs deciding. */
+    else if(k === "driver"){ closeOD(); openSettings("objects", "drivers"); }
+    else { try{ navigator.clipboard.writeText(a.imei); }catch(err){} toast("IMEI " + a.imei + " copied"); }
+    return; }
   const f = t.closest("[data-odf]");
   if(f){ OD.f = f.dataset.odf; st.pg.od.p = 1; renderOD(); return; }
   const s = t.closest("[data-odsort]");
@@ -6267,9 +6765,11 @@ $("#odmodal").addEventListener("click", e=>{
   if(k === "cols"){ OD.menu = !OD.menu; renderOD(); return; }
   if(k === "colsall"){ OD.hide.clear(); saveODCols(); renderOD(); return; }
   if(k === "export") exportOD();
+  if(k === "refresh"){ renderODTable(); toast("Data refreshed · " + hhmm(NOW)); }
 });
 $("#odmodal").addEventListener("change", e=>{
   if(pagerEvent(e, renderODTable)) return;
+  if(e.target.id === "od-f"){ OD.f = e.target.value; st.pg.od.p = 1; renderODTable(); return; }
   const c = e.target.closest("[data-odcol]"); if(!c) return;
   c.checked ? OD.hide.delete(c.dataset.odcol) : OD.hide.add(c.dataset.odcol);
   saveODCols(); renderOD();
@@ -6282,8 +6782,9 @@ $("#lp-fleet").addEventListener("click", e=>{
   if(pagerEvent(e, ()=>{ renderEvTable(); const l = $("#lp-fleet .ev-scroll"); if(l) l.scrollTop = 0; })) return;
   const es = t.closest("[data-esort]");
   if(es){ const k = es.dataset.esort; st.esort = st.esort.k === k ? {k:k, dir:-st.esort.dir} : {k:k, dir:k === "time" ? -1 : 1}; st.pg.events.p = 1; renderEvTable(); return; }
+  if(t.closest("[data-evrs]")) return;
   const er = t.closest("[data-evrow]");
-  if(er){ const ev = findEvent(er.dataset.evrow); if(ev) openEvent(ev); return; }
+  if(er){ const ev = findEvent(er.dataset.evrow); if(ev) pinEvent(ev); return; }
   const ev = t.closest("[data-ev]");
   if(ev){
     if(ev.dataset.ev === "refresh"){ renderEvTable(); toast("Events refreshed · " + hhmm(NOW)); return; }
@@ -6299,10 +6800,45 @@ $("#lp-fleet").addEventListener("click", e=>{
   if(h){ if(h.dataset.h === "show") histShow(); else if(h.dataset.h === "hide") histHide(); }
 });
 $("#lp-fleet").addEventListener("keydown", e=>{
-  if((e.key === "Enter" || e.key === " ") && e.target.matches("[data-evrow]")){ e.preventDefault(); const ev = findEvent(e.target.dataset.evrow); if(ev) openEvent(ev); }
+  if((e.key === "Enter" || e.key === " ") && e.target.matches("[data-evrow]")){ e.preventDefault(); const ev = findEvent(e.target.dataset.evrow); if(ev) pinEvent(ev); }
   if((e.key === "Enter" || e.key === " ") && e.target.matches("[data-hrow]")){ e.preventDefault(); histPick(+e.target.dataset.hrow); }
 });
-$("#lp-fleet").addEventListener("input", e=>{ if(e.target.id === "ev-q"){ st.eq = e.target.value; st.pg.events.p = 1; renderEvTable(); } });
+$("#lp-fleet").addEventListener("dblclick", e=>{ const er = e.target.closest("[data-evrow]"); if(!er) return; const ev = findEvent(er.dataset.evrow); if(ev) openEvent(ev); });
+/* drag a header's edge to resize the Time / Asset column */
+$("#lp-fleet").addEventListener("pointerdown", e=>{
+  const h = e.target.closest("[data-evrs]"); if(!h) return;
+  e.preventDefault(); const i = +h.dataset.evrs, x0 = e.clientX, w0 = st.evW[i], col = h.closest("table").querySelectorAll("col")[i];
+  h.setPointerCapture(e.pointerId); h.classList.add("on");
+  const mv = ev => { st.evW[i] = clamp(Math.round(w0 + ev.clientX - x0), 60, 360); col.style.width = st.evW[i] + "px"; };
+  const up = () => { h.classList.remove("on"); h.removeEventListener("pointermove", mv); h.removeEventListener("pointerup", up); };
+  h.addEventListener("pointermove", mv); h.addEventListener("pointerup", up);
+});
+function acList(q){
+  const L = $("#h-acl"), inp = $("#h-objq"); if(!L) return;
+  const s = (q || "").toLowerCase().trim(), cur = histObj();
+  const items = scopeAssets().filter(x => x.s !== "pending" && (!s || x.n.toLowerCase().indexOf(s) !== -1 || x.imei.indexOf(s) !== -1 || x.reg.toLowerCase().indexOf(s) !== -1)).slice(0, 50);
+  L.innerHTML = items.length ? items.map((x, i)=>'<div class="ac-o'+(x === cur ? " cur" : "")+(i === 0 ? " hi" : "")+'" role="option" data-acimei="'+x.imei+'">'+esc(x.n)+'<small>'+x.imei+'</small></div>').join("") : '<div class="ac-none">No assets match.</div>';
+  L.hidden = false; inp.setAttribute("aria-expanded", "true");
+}
+function acClose(restore){
+  const L = $("#h-acl"), inp = $("#h-objq"); if(!L) return;
+  L.hidden = true; inp.setAttribute("aria-expanded", "false");
+  if(restore){ const a = histObj(); inp.value = a ? a.n : ""; }
+}
+function acPick(imei){ st.hObj = imei; const a = histObj(); $("#h-objq").value = a ? a.n : ""; acClose(false); }
+$("#lp-fleet").addEventListener("focusin", e=>{ if(e.target.id === "h-objq"){ e.target.select(); acList(""); } });
+$("#lp-fleet").addEventListener("focusout", e=>{ if(e.target.id === "h-objq") setTimeout(()=> acClose(true), 150); });
+$("#lp-fleet").addEventListener("mousedown", e=>{ const o = e.target.closest("[data-acimei]"); if(o){ e.preventDefault(); acPick(o.dataset.acimei); } });
+$("#lp-fleet").addEventListener("click", e=>{ if(e.target.id === "h-objq" && $("#h-acl").hidden) acList(""); });
+$("#lp-fleet").addEventListener("keydown", e=>{
+  if(e.target.id !== "h-objq") return;
+  const L = $("#h-acl"), os = L ? [...L.querySelectorAll(".ac-o")] : [], at = os.findIndex(o => o.classList.contains("hi"));
+  if(e.key === "ArrowDown" || e.key === "ArrowUp"){ e.preventDefault(); if(L.hidden) acList(e.target.value); const n = clamp(at + (e.key === "ArrowDown" ? 1 : -1), 0, os.length - 1);
+    os.forEach((o, i) => o.classList.toggle("hi", i === n)); if(os[n]) os[n].scrollIntoView({block:"nearest"}); }
+  else if(e.key === "Enter"){ e.preventDefault(); if(os[at]) acPick(os[at].dataset.acimei); }
+  else if(e.key === "Escape"){ e.stopPropagation(); acClose(true); }
+});
+$("#lp-fleet").addEventListener("input", e=>{ if(e.target.id === "h-objq"){ acList(e.target.value); return; } if(e.target.id === "ev-q"){ st.eq = e.target.value; st.pg.events.p = 1; renderEvTable(); } });
 $("#lp-fleet").addEventListener("change", e=>{
   if(pagerEvent(e, renderEvTable)) return;
   const id = e.target.id, v = e.target.value, d = st.hfd;
@@ -6320,9 +6856,11 @@ $("#lp-places").addEventListener("click", e=>{
   const t = e.target;
   if(pagerEvent(e, renderPlList)) return;
   const cb = t.closest("[data-plsel]");
-  if(cb){ cb.checked ? PL.sel.add(cb.dataset.plsel) : PL.sel.delete(cb.dataset.plsel); renderPlList(); return; }
+  if(cb){ cb.checked ? PL.sel.add(cb.dataset.plsel) : PL.sel.delete(cb.dataset.plsel); renderPlList(); renderMap(); return; }
+  const sw = t.closest("[data-plsw]");
+  if(sw){ const id = sw.dataset.plsw; PL.sel.has(id) ? PL.sel.delete(id) : PL.sel.add(id); renderPlList(); renderMap(); return; }
   const ca = t.closest("[data-plall]");
-  if(ca){ pageOf(plOrder(plFiltered()), "places").rows.forEach(p => ca.checked ? PL.sel.add(p.id) : PL.sel.delete(p.id)); renderPlList(); return; }
+  if(ca){ const list = plFiltered(), all = list.every(p => PL.sel.has(p.id)); list.forEach(p => all ? PL.sel.delete(p.id) : PL.sel.add(p.id)); renderPlList(); renderMap(); return; }
   const ed = t.closest("[data-pledit]");
   if(ed){ plOpen(PL.type, plFind(ed.dataset.pledit)); return; }
   const del = t.closest("[data-pldel]");
@@ -6349,11 +6887,11 @@ $("#lp-places").addEventListener("click", e=>{
 $("#lp-places").addEventListener("input", e=>{ if(e.target.id === "pl-q"){ PL.q = e.target.value; st.pg.places.p = 1; renderPlList(); } });
 $("#lp-places").addEventListener("change", e=>{
   if(pagerEvent(e, renderPlList)) return;
-  if(e.target.name === "pltype"){ PL.type = e.target.value; PL.sel.clear(); st.pg.places.p = 1; renderPlaces(); }
+  if(e.target.name === "pltype"){ PL.type = e.target.value; st.pg.places.p = 1; renderPlaces(); }
 });
 $("#pl-file").addEventListener("change", e=>{
   const f = e.target.files[0]; e.target.value = ""; if(!f) return;
-  if(!/\.plc$/i.test(f.name)){ toast("Invalid file format. Expected .plc file."); return; }
+  if(!/\.(plc|json)$/i.test(f.name)){ toast("Invalid file format. Expected .plc file."); return; }
   const r = new FileReader();
   r.onload = () => { const n = plImport(String(r.result));
     toast(n < 0 ? "Failed to import markers. Please check file format." : "Successfully imported " + n + " items.");
@@ -6427,7 +6965,7 @@ $("#cfmodal").addEventListener("click", e=>{
   const pick = t => { const el = t && t.closest && t.closest("button, a, label, [role=button]"); if(!el || el.dataset.tv != null) return null;
     if(el.title){ el.dataset.tip = el.title; el.removeAttribute("title"); }
     const txt = el.dataset.tip || el.getAttribute("aria-label") || "";
-    return txt && !el.textContent.trim().replace(/[«‹›»|▶■]/g, "") ? el : null; };
+    return txt && (el.hasAttribute("data-tipx") || !el.textContent.trim().replace(/[«‹›»|▶■]/g, "")) ? el : null; };
   function show(el){
     if(!el.isConnected) return;
     tip.textContent = el.dataset.tip || el.getAttribute("aria-label"); tip.classList.add("on");
@@ -6444,14 +6982,27 @@ $("#cfmodal").addEventListener("click", e=>{
   addEventListener("scroll", hide, true);
 })();
 
+$("#fl-layer").addEventListener("change", e=> toast("Map layer: " + e.target.value + " — basemaps arrive with the map SDK"));
 /* "Follow (new window)": the link opens this page with #follow=<IMEI> — a map that tracks just that asset */
+/* "Follow (new window)": #follow=<IMEI> opens a page with just the map following that asset and an info box */
 function followFromHash(){
   const m = /^#follow=(\d{6,})$/.exec(location.hash); if(!m) return;
-  const a = ASSETS.find(x => x.imei === m[1]); if(!a || a.s === "pending") return;
+  const a = ASSETS.find(x => x.imei === m[1]); if(!a) return;
   $("#do-login").click();
   st.follow = a; st.followAll = false; st.sel = null; st.listOpen = false;
-  document.title = "Following " + a.n;
-  render();
+  document.title = "Follow (" + a.n + ")";
+  document.body.classList.add("follow-only");
+  render(); renderFollowInfo(a);
+}
+function renderFollowInfo(a){
+  const el = $("#followinfo"), pend = a.s === "pending";
+  const d = new Date(NOW.getTime() - a.ago * 60000);
+  el.hidden = false;
+  el.innerHTML = '<div class="fi-h"><b>Follow ('+esc(a.n)+')</b>'+(pend ? '' : '<span>'+esc(a.n)+' ('+(a.s === "moving" ? fS(a.spd) : 0)+' '+sU()+')</span>')+'</div>'+
+    (pend ? '<p class="fi-wait">Waiting for a valid position…</p>' :
+    '<table class="fi-t"><tbody>'+[["Address", a.loc], ["Angle", a.ang + "° " + a.hd], ["Altitude", a.alt + " m"], ["Odometer", Math.round(a.odo * UN().k).toLocaleString("en-IN") + " " + dU()],
+      ["Position", a.lat.toFixed(6) + ", " + a.lng.toFixed(6)], ["Time", dmy(d) + " " + hhmmss(d)], ["Speed", (a.s === "moving" ? fS(a.spd) : 0) + " " + sU()]].map(r =>
+      '<tr><th>'+r[0]+'</th><td>'+esc(r[1])+'</td></tr>').join("")+'</tbody></table>');
 }
 setTimeout(followFromHash, 0);
 
@@ -7944,7 +8495,7 @@ $("#rows").addEventListener("click", e=>{
   if(vis){ const a = ASSETS[+vis.dataset.vis]; vis.checked ? st.hide.delete(a.imei) : st.hide.add(a.imei); render(); return; }
   const fol = e.target.closest("[data-fol]");
   if(fol){ const a = ASSETS[+fol.dataset.fol];
-    if(fol.checked){ st.follow = a; st.followAll = false; st.trip = null; } else if(st.follow === a) st.follow = null;
+    if(fol.checked){ st.follows.add(a); st.followAll = false; st.trip = null; } else st.follows.delete(a);
     render(); return; }
   const lg = e.target.closest("[data-lgrp]");
   if(lg){ const k = lg.dataset.lgrp; st.gshut.has(k) ? st.gshut.delete(k) : st.gshut.add(k); renderList(); return; }
@@ -7958,7 +8509,26 @@ $("#rows").addEventListener("click", e=>{
   const b = e.target.closest("[data-idx]"); if(!b) return;
   const a = ASSETS[+b.dataset.idx];
   selectAsset(st.sel === a ? null : a);
+  if(st.sel === a) zoomToAsset(a);
 });
+/* double-click: asset selected, bottom panel open on Live */
+$("#rows").addEventListener("dblclick", e=>{
+  const b = e.target.closest("[data-idx]"); if(!b) return;
+  const a = ASSETS[+b.dataset.idx];
+  if(st.sel !== a) selectAsset(a);
+  st.detailOpen = true; st.tab = "live"; zoomToAsset(a); render();
+});
+/* right-click: the same actions as ⋯, at the pointer */
+$("#rows").addEventListener("contextmenu", e=>{
+  const w = e.target.closest(".rowwrap"); if(!w) return;
+  const b = w.querySelector("[data-more]"); if(!b) return;
+  e.preventDefault(); closeVMenu(); openVMenu(+b.dataset.more, b, {x:e.clientX, y:e.clientY});
+});
+function zoomToAsset(a){
+  if(!a || a.s === "pending") return;
+  st.followAll = false; st.zoom = Math.max(st.zoom || 1, 3); st.zc = [px(a), py(a)];
+  saveMapView(); renderMap();
+}
 $("#hidelist").addEventListener("click", ()=>{ st.listOpen = false; render(); });
 $("#lrail").addEventListener("click", e=>{
   const rt = e.target.closest("[data-rltab]");
@@ -8104,7 +8674,7 @@ $("#tripbanner").addEventListener("click", e=>{
 $("#followpill").addEventListener("click", e=>{
   if(!e.target.closest('[data-act="unfollow"]')) return;
   if(st.followAll){ st.followAll = false; render(); toast("Stopped following all assets"); return; }
-  const n = st.follow ? st.follow.n : ""; st.follow = null; render(); toast("Stopped following " + n);
+  const n = st.follows.size === 1 ? [...st.follows][0].n : st.follows.size + " assets"; st.follows.clear(); render(); toast("Stopped following " + n);
 });
 $("#recentre").addEventListener("click", ()=>{ st.follow = null; st.followAll = false; PL.focus = null; st.zoom = 1; st.zc = null; saveMapView(); render(); toast("Map fitted to all assets"); });
 $("#zin").addEventListener("click", ()=>{
@@ -8225,15 +8795,33 @@ document.addEventListener("pointerdown", e=>{
 });
 
 /* share / command windows */
-$("#shmodal").addEventListener("change", e=>{ if(e.target.id === "sh-asset"){ st._sh = ASSETS[+e.target.value]; st._shNew = null; renderShare(); } });
+$("#shmodal").addEventListener("input", e=>{ if(e.target.id === "sh-q"){ SH.q = e.target.value; $("#shlist").innerHTML = shListHTML(); } });
+$("#shmodal").addEventListener("change", e=>{ if(e.target.id === "shf-expOn"){ SH.f = readFields(flat(shFields()), SH.f, "sh"); renderShare(); } });
+$("#shmodal").addEventListener("submit", e=>{ e.preventDefault(); shSave(); });
 $("#shmodal").addEventListener("click", e=>{
-  if(e.target === $("#shmodal")){ closeShare(); return; }
-  const b = e.target.closest("[data-sh]"); if(!b) return;
+  const t = e.target;
+  if(t === e.currentTarget){ closeShare(); return; }
+  const all = t.closest("[data-shall]");
+  if(all){ const q = SH.q.toLowerCase().trim(); allShares().filter(r => !q || [r.s.note, r.s.email, r.s.phone, r.a.n].join(" ").toLowerCase().indexOf(q) !== -1)
+    .forEach(r => all.checked ? SH.sel.add(r.s.id) : SH.sel.delete(r.s.id)); renderShare(); return; }
+  const sel = t.closest("[data-shsel]");
+  if(sel){ sel.checked ? SH.sel.add(sel.dataset.shsel) : SH.sel.delete(sel.dataset.shsel); renderShare(); return; }
+  const ed = t.closest("[data-shedit]");
+  if(ed){ const r = allShares().find(x => x.s.id === ed.dataset.shedit); SH.view = "form"; SH.f = shDraft(r.s, r.a); renderShare(); return; }
+  const dl = t.closest("[data-shdel]");
+  if(dl){ const id = dl.dataset.shdel; confirmBox("Delete share link", "Delete 1 share link? The recipient will lose access.", "Delete", ()=>{
+      ASSETS.forEach(a => { a.shares = (a.shares || []).filter(s => s.id !== id); }); SH.sel.delete(id); renderShare(); ntfBadge(); toast("Share link deleted"); }); return; }
+  const b = t.closest("[data-sh]"); if(!b) return;
   const k = b.dataset.sh;
   if(k === "close") closeShare();
-  if(k === "create") createShare();
-  if(k === "copy") toast("Link copied");
-  if(k === "revoke"){ const a = st._sh; a.shares = a.shares.filter(s => s.id !== b.dataset.id); if(st._shNew && st._shNew.id === b.dataset.id) st._shNew = null; renderShare(); toast("Link revoked"); }
+  else if(k === "new"){ SH.view = "form"; SH.f = shDraft(null, st.sel && st.sel.s !== "pending" ? st.sel : null); renderShare(); }
+  else if(k === "back"){ SH.view = "list"; renderShare(); }
+  else if(k === "save") shSave();
+  else if(k === "reload"){ renderShare(); toast("Share links reloaded"); }
+  else if(k === "copy" || k === "copyrow"){ const url = k === "copy" ? SH.f.url : allShares().find(x => x.s.id === b.dataset.id).s.url; try{ navigator.clipboard.writeText(url); }catch(err){} toast("Share URL copied"); }
+  else if(k === "delsel"){ const ids = [...SH.sel]; if(!ids.length) return;
+    confirmBox("Delete share links", "Delete " + ids.length + " share link(s)? Recipients will lose access.", "Delete", ()=>{
+      ASSETS.forEach(a => { a.shares = (a.shares || []).filter(s => ids.indexOf(s.id) === -1); }); SH.sel.clear(); renderShare(); ntfBadge(); toast(ids.length + " share link(s) deleted"); }); }
 });
 $("#cmmodal").addEventListener("click", e=>{
   if(e.target === $("#cmmodal")){ closeCommand(); return; }
@@ -8309,12 +8897,76 @@ $("#bell").addEventListener("click", e=>{ e.stopPropagation(); NTF.open ? ntfClo
 $("#addq").addEventListener("click", ()=> openAssetForm("quick"));
 $("#amodal").addEventListener("click", e=>{
   if(e.target === $("#amodal") || e.target.closest('[data-aact="close"]')){ closeAdd(); return; }
-  const tb = e.target.closest("[data-aftab]");
-  if(tb){ afReadTab(); AF.tab = tb.dataset.aftab; renderAF(); return; }
+  const t = e.target, kindOf = () => AF.tab;
+  if(OBS.menu && !t.closest(".ob-tools .xp")){ OBS.menu = false; if(!t.closest("[data-ob]")) renderAF(); }
+  const tb = t.closest("[data-aftab]");
+  if(tb){ afReadTab(); AF.tab = tb.dataset.aftab; OBS.sel.clear(); OBS.menu = false; renderAF(); return; }
+  const ob = t.closest("[data-ob]");
+  if(ob){
+    const k = ob.dataset.ob;
+    if(k === "vacc"){ afReadTab(); openOb("vacc"); return; }
+    if(k === "cache"){ toast("Detected sensor cache cleared"); return; }
+    if(k === "inforef"){ OBS.upd = true; renderAF(); setTimeout(()=>{ OBS.upd = false; if(AF.mode && AF.tab === "info") renderAF(); }, 700); return; }
+    if(k === "sort"){ OBS.dir *= -1; renderAF(); return; }
+    if(k === "menu"){ OBS.menu = !OBS.menu; renderAF(); return; }
+    OBS.menu = false;
+    if(k === "add"){ renderAF(); openOb(kindOf()); return; }
+    if(k === "refresh"){ renderAF(); toast("List refreshed"); return; }
+    if(k === "import"){ renderAF(); $("#ob-file").click(); return; }
+    if(k === "export"){ renderAF(); obExport(kindOf()); return; }
+    if(k === "delsel"){ renderAF(); const kind = kindOf(), L = OBL[kind], n = OBS.sel.size; if(!n) return;
+      confirmBox("Delete selected", "Delete " + n + " " + L.one + (n === 1 ? "" : "s") + "?", "Delete", ()=>{
+        AF.a[L.key] = AF.a[L.key].filter(x => !OBS.sel.has(x.id)); OBS.sel.clear(); renderAF(); toast(n + " deleted"); }); return; }
+  }
+  const sa = t.closest("[data-obsall]");
+  if(sa){ const L = OBL[kindOf()]; AF.a[L.key].forEach(x => sa.checked ? OBS.sel.add(x.id) : OBS.sel.delete(x.id)); renderAF(); return; }
+  const sl = t.closest("[data-obsel]");
+  if(sl){ const id = +sl.dataset.obsel; sl.checked ? OBS.sel.add(id) : OBS.sel.delete(id); renderAF(); return; }
+  const ed = t.closest("[data-obedit]");
+  if(ed){ const L = OBL[kindOf()]; openOb(kindOf(), AF.a[L.key].find(x => x.id === +ed.dataset.obedit)); return; }
+  const dl = t.closest("[data-obdel]");
+  if(dl){ const L = OBL[kindOf()], it = AF.a[L.key].find(x => x.id === +dl.dataset.obdel);
+    confirmBox("Delete " + L.one, "Delete " + it.name + "?", "Delete", ()=>{ AF.a[L.key] = AF.a[L.key].filter(x => x !== it); OBS.sel.delete(it.id); renderAF(); toast(L.one[0].toUpperCase() + L.one.slice(1) + " deleted"); }); return; }
   if(e.target.closest('[data-aact="icpick"]')){ afReadTab(); openIconPicker(); return; }
   if(e.target.closest('[data-aact="save"]')) saveAssetForm();
 });
 $("#amodal").addEventListener("submit", e=>{ e.preventDefault(); saveAssetForm(); });
+$("#amodal").addEventListener("dblclick", e=>{ const r = e.target.closest("[data-obrow]"); if(!r || e.target.closest("input,button")) return;
+  const L = OBL[AF.tab]; openOb(AF.tab, AF.a[L.key].find(x => x.id === +r.dataset.obrow)); });
+$("#amodal").addEventListener("change", e=>{
+  const t = e.target;
+  if(t.id === "xuf-meas"){ afReadTab(); renderAF(); return; }
+  /* a tick switches its value box on or off */
+  const row = t.closest(".cnum, .acc-row");
+  if(row && t.type === "checkbox"){ const x = row.querySelector("input[type=number], select"); if(x) x.disabled = !t.checked; }
+  if(t.id === "ob-file"){
+    const f = t.files[0], kind = AF.tab; t.value = ""; if(!f) return;
+    const r = new FileReader();
+    r.onload = () => { const n = obImport(kind, String(r.result)); toast(n < 0 ? "Invalid file format." : "Imported " + n + " " + OBL[kind].one + (n === 1 ? "" : "s")); renderAF(); };
+    r.readAsText(f);
+  }
+});
+$("#obmodal").addEventListener("click", e=>{
+  const t = e.target;
+  if(t === e.currentTarget || t.closest('[data-obx="close"]')){ closeOb(); return; }
+  if(t.closest('[data-obx="save"]')){ saveOb(); return; }
+  const ad = t.closest("[data-padd]");
+  if(ad){ const k = ad.dataset.padd, a = $('[data-pnew="'+k+':0"]').value.trim(), b = $('[data-pnew="'+k+':1"]').value.trim();
+    if(a === "" || b === ""){ toast("Fill in both values"); return; } obRead(); OBS[k].push([a, b]); renderOb(); return; }
+  const rm = t.closest("[data-prm]");
+  if(rm){ const p = rm.dataset.prm.split(":"); obRead(); OBS[p[0]].splice(+p[1], 1); renderOb(); }
+});
+$("#obmodal").addEventListener("input", e=>{
+  const pv = e.target.closest("[data-pv]");
+  if(pv){ const p = pv.dataset.pv.split(":"); OBS[p[0]][+p[1]][+p[2]] = pv.value; }
+  const f = e.target.closest(".f.err"); if(f) f.classList.remove("err");
+});
+$("#obmodal").addEventListener("change", e=>{
+  if(e.target.id === "xof-rtype"){ obRead(); renderOb(); return; }
+  const row = e.target.closest(".cnum");
+  if(row && e.target.type === "checkbox"){ const x = row.querySelector("input[type=number]"); if(x) x.disabled = !e.target.checked; }
+});
+$("#obmodal").addEventListener("submit", e=>{ e.preventDefault(); saveOb(); });
 $("#amodal").addEventListener("input", e=>{
   const f = e.target.closest(".f.err"); if(f) f.classList.remove("err");
   /* tail colour: the picker and the hex box stay in step */
@@ -8336,7 +8988,7 @@ const ntfDays = (a, b) => Math.round((Date.parse(b + "T00:00:00Z") - Date.parse(
 (function seedNtf(){
   const by = n => ASSETS.find(a => a.n === n);
   const ravi = by("Ravi — Creta"), kiran = by("Kiran — Tiago"), off = ASSETS.find(a => a.s === "offline");
-  if(ravi) ravi.shares.push({id:"k3t9qa7m", url:"https://track.example.in/s/k3t9qa7m", note:"Airport pick-up — guest", until:NOW.getTime() + 35 * 60000, speed:true});
+  if(ravi) ravi.shares.push({id:"k3t9qa7m", url:"https://track.example.in/s/k3t9qa7m", note:"Airport pick-up — guest", email:"guest.desk@hotelgrand.in", phone:"+91 98480 77310", active:true, autoDel:true, until:NOW.getTime() + 35 * 60000, speed:true});
   if(kiran) kiran.cmds.push({name:"Request position", cmd:"getgps", ch:"gprs", fmt:"ascii", at:"16:31", st:"Sent", _t:ntfDay(TODAY, "16:31")});
   if(off) off.cmds.push({name:"Request position", cmd:"getgps", ch:"gprs", fmt:"ascii", at:"15:12", st:"Queued", _t:ntfDay(TODAY, "15:12")});
 })();
@@ -8375,6 +9027,7 @@ function ntfItems(){
       add({id:"cmd|" + a.imei + "|" + c.name + "|" + c.at, cat:"cmd", sev:v[0], icon:v[2], title:c.name + v[1], sub:a.n + " · " + c.at, at:t, act:"command", a:a});
     });
     (a.shares || []).forEach(sh => {
+      if(!sh.until || sh.active === false) return;
       const left = Math.round((sh.until - demoNow().getTime()) / 60000);
       if(left <= 0) add({id:"shx|" + sh.id, cat:"cmd", sev:"info", icon:"i-share", title:"Live location link expired", sub:a.n + (sh.note ? " · " + sh.note : ""), at:new Date(sh.until), act:"share", a:a});
       else if(left <= 60) add({id:"shs|" + sh.id, cat:"cmd", sev:"warn", icon:"i-share", title:"Live location link expires in " + left + " min", sub:a.n + (sh.note ? " · " + sh.note : ""), at:new Date(sh.until - 60 * 60000), act:"share", a:a});
@@ -8506,6 +9159,8 @@ document.addEventListener("keydown", e=>{
   else if($("#odmodal").classList.contains("on")) closeOD();
   else if($("#cfmodal").classList.contains("on")) closeConfirm();
   else if($("#icmodal").classList.contains("on")) closeIconPicker();
+  else if($("#obmodal").classList.contains("on")) closeOb();
+  else if(OBS.menu && AF.mode){ OBS.menu = false; renderAF(); }
   else if(st.xpm){ const id = st.xpm; st.xpm = null; id === "assets" ? renderAssetExport() : redrawFleet(); }
   else if(PL.form) plClose();
   else if($("#admodal").classList.contains("on")) closeAMd();
