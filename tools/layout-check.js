@@ -54,7 +54,7 @@ for(const t of ["live", "graph", "messages"]){ $('#detail [data-tab="'+t+'"]').c
 $('#detail [data-tab="graph"]').click(); await W(150); const tr = $("#detail [data-trip]"); if(tr){ tr.click(); await W(400); C("dock/trip", $("#detail")); if($("#gpanel").hidden) R.push("dock/trip GRAPH-NOT-SHOWN"); }
 $('#tripbanner [data-act="live"]')?.click(); await W(200);
 $('#detail [data-tab="live"]').click(); await W(150); $('#detail [data-goto="trips"]').click(); await W(400); C("left/history-shown", $("#list"));
-if(!$("#hlog tbody tr")) R.push("left/history NO-ROUTE-LOG");
+if(!$("#hlog [data-hrow]")) R.push("left/history NO-ROUTE-LOG");
 const hx = $("#lp-fleet .hl-scroll"); if(hx && hx.scrollWidth > hx.clientWidth + 2) R.push("left/history H-OVERFLOW");
 $('#ltabs [data-ltab="events"]').click(); await W(300); C("left/events", $("#list")); $("#lp-fleet [data-evrow]")?.click(); await W(300);
 const ex = $("#lp-fleet .ev-scroll"); if(ex && ex.scrollWidth > ex.clientWidth + 2) R.push("left/events H-OVERFLOW");

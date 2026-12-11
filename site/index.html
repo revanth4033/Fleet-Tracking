@@ -2140,6 +2140,7 @@ td.ev-none{white-space:normal;text-align:center;padding:var(--s6) var(--s4) !imp
 .hl-sum{flex:none;display:flex;justify-content:space-between;gap:var(--s3);padding:6px var(--s4);font-size:11px;color:var(--n60)}
 .hl-sum span:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hl-scroll{flex:1;min-height:0;overflow:auto}
+.hl-none{padding:var(--s4);text-align:center;font-size:12px}
 .hlt th:first-child{width:44px}
 .hlt th:nth-child(2){width:128px}
 .hl-i{display:grid;place-items:center;width:20px;height:20px;border-radius:4px;color:var(--n0);font-size:9px;font-weight:700;line-height:1}
@@ -2147,7 +2148,30 @@ td.ev-none{white-space:normal;text-align:center;padding:var(--s6) var(--s4) !imp
 .hl-i.start,.hl-i.end{background:var(--g50)}
 .hl-i.park{background:#2F6FEB;font-size:11px}
 .hl-i.drive{background:var(--n60)}
-.hl-i.ev{background:#D9822B}
+.hl-i.hev{background:#D9822B}
+.hl-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;margin:0 var(--s4) var(--s4);border:1px solid var(--n20);border-radius:var(--rx-row);background:var(--n20);overflow:hidden}
+.hl-stats div{background:var(--n0);padding:5px 8px;min-width:0}
+.hl-stats dt{font-size:10.5px;color:var(--n60)}
+.hl-stats dd{margin:0;font-size:12.5px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--n90)}
+.htl{list-style:none;margin:0;padding:0 0 var(--s3)}
+.htl-day{position:sticky;top:0;z-index:2;background:var(--n5);padding:5px var(--s4);font-size:11px;font-weight:600;color:var(--n70);border-top:1px solid var(--n20);border-bottom:1px solid var(--n20)}
+.htl-r{--tl:calc(var(--s4) + 36px + var(--s3) + 9px);position:relative;display:grid;grid-template-columns:36px 20px minmax(0,1fr);gap:0 var(--s3);align-items:start;padding:7px var(--s4);cursor:pointer;outline:none}
+.htl-r::before{content:"";position:absolute;left:var(--tl);top:0;bottom:0;width:2px;background:var(--n20)}
+.htl-r.drive::after{content:"";position:absolute;left:var(--tl);top:17px;bottom:0;width:2px;background:var(--n60)}
+.htl-r.drive + .htl-r::before{background:linear-gradient(var(--n60) 17px,var(--n20) 17px)}
+.htl-day + .htl-r::before{top:17px}
+.htl-r:last-child::before,.htl-r:last-child::after{bottom:calc(100% - 17px)}
+.htl-r:hover{background:var(--n5)}
+.htl-r.on{background:var(--a10)}
+.htl-r:focus-visible{box-shadow:inset 0 0 0 2px var(--n90)}
+.htl-t{font-size:12px;line-height:20px;font-variant-numeric:tabular-nums;color:var(--n70)}
+.htl-n{position:relative;z-index:1}
+.htl-c{min-width:0;display:flex;flex-direction:column;gap:1px}
+.htl-h{display:flex;align-items:baseline;gap:var(--s2);font-size:12.5px;line-height:20px}
+.htl-h b{flex:1;min-width:0;font-weight:500;color:var(--n90);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.htl-d{flex:none;font-weight:600;font-variant-numeric:tabular-nums;color:var(--n90)}
+.htl-m{font-size:11.5px;color:var(--n60);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.htl-r.start .htl-h b,.htl-r.end .htl-h b{font-weight:400;color:var(--n60)}
 /* Places */
 .pl-type{width:100%}
 .pl-type label{flex:1;display:flex;align-items:center;justify-content:center;padding:5px 6px;font-size:11.5px}
@@ -2566,7 +2590,7 @@ td.sh-none{text-align:center;padding:var(--s6) var(--s4) !important;white-space:
         <p class="lg-regmsg" id="lg-regmsg" role="status"></p>
         <div class="lg-regacts"><button type="button" class="btn btn-quiet" data-lg="back">Back to sign in</button><button type="button" class="btn btn-primary" data-lg="create">Create account</button></div>
       </div>
-      <p class="login-foot">Demo build r42 — any credentials will work.</p>
+      <p class="login-foot">Demo build r43 — any credentials will work.</p>
     </div>
   </div>
 </section>
@@ -3620,8 +3644,8 @@ function compass(ang){
 
 /* speed, last 2 hours: line + wash, limit as a dashed threshold, crosshair on hover */
 const SC = {W:360, H:120, L:26, R:10, T:12, B:22};
-function speedChart(a){
-  const pts = messagesFor(a, 25).reverse();
+function speedChart(a, list){
+  const pts = list || messagesFor(a, 25).reverse();
   st._spd = pts;
   const top = Math.max.apply(null, pts.map(p=>p.spd)) > 95 ? SPEED_MAX : 100;
   SC.top = top;
@@ -3637,8 +3661,9 @@ function speedChart(a){
   grid += '<line x1="'+SC.L+'" x2="'+(SC.W-SC.R)+'" y1="'+Y(SPEED_LIMIT)+'" y2="'+Y(SPEED_LIMIT)+'" stroke="var(--r50)" stroke-width="1" stroke-dasharray="3 3" opacity=".7"/>'+
           '<text x="'+(SC.L-6)+'" y="'+(Y(SPEED_LIMIT)+3)+'" text-anchor="end" class="ax lim">'+fS(SPEED_LIMIT)+'</text>';
   let xl = '';
-  [0, 6, 12, 18, 24].forEach(i=>{ if(!pts[i]) return;
-    xl += '<text x="'+X(i).toFixed(1)+'" y="'+(SC.H-5)+'" text-anchor="'+(i===0?"start":i===n-1?"end":"middle")+'" class="ax">'+hhmm(pts[i].fix)+'</text>'; });
+  const multiDay = dmy(pts[0].fix) !== dmy(pts[n-1].fix);
+  [0, .25, .5, .75, 1].map(f => Math.round(f * (n - 1))).forEach(i=>{ if(!pts[i]) return;
+    xl += '<text x="'+X(i).toFixed(1)+'" y="'+(SC.H-5)+'" text-anchor="'+(i===0?"start":i===n-1?"end":"middle")+'" class="ax">'+(multiDay ? dayShort(dmy(pts[i].fix)) + " " : "")+hhmm(pts[i].fix)+'</text>'; });
   const pk = pts[peak];
   const pkLab = '<text x="'+X(peak).toFixed(1)+'" y="'+(Y(pk.spd)-8).toFixed(1)+'" text-anchor="'+(peak<3?"start":peak>n-4?"end":"middle")+'" class="pk">max '+fS(pk.spd)+'</text>';
   const overDots = overs.map(x=>'<circle cx="'+X(x[1]).toFixed(1)+'" cy="'+Y(x[0].spd).toFixed(1)+'" r="3.5" fill="var(--r50)" stroke="var(--n0)" stroke-width="2"/>').join("");
@@ -3955,7 +3980,54 @@ function dkArrows(){
   box.classList.toggle("fl", !l.hidden); box.classList.toggle("fr", !r.hidden);
 }
 /* Graph with no trip open: today's speed and the trips to play back */
+/* History → Show: the bottom panel's Graph and Messages show the loaded period, not live data, until Hide */
+const histOn = a => st.hShown && st.hA === a;
+function histPackets(a, tf){
+  let seed = parseInt(a.imei.slice(-6), 10) || 7;
+  const rnd = () => (seed = (seed * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff, jit = m => (rnd() - .5) * 2 * m;
+  const ms = (dt, m) => Date.parse(dt + "T00:00:00+05:30") + m * 60000;
+  const toLL = p => [BOX.lat0 + (1 - p.y / VH) * (BOX.lat1 - BOX.lat0), BOX.lng0 + p.x / VW * (BOX.lng1 - BOX.lng0)];
+  const legs = [];
+  tripsInRange(a, tf).slice().reverse().forEach(g => g.trips.forEach(t => legs.push({a0:ms(t.dt, t.s0), a1:ms(t.dt, t.s1), av:t.av, mx:t.mx, key:t.key})));
+  const f = a.s === "moving" ? dayFigures(a) : null;
+  if(f && f.live && liveInRange(tf)) legs.push({a0:ms(TODAY, f.live.s0), a1:NOW.getTime() - a.ago * 60000, av:a.spd, mx:a.spd + 10, key:null});
+  const lo = Date.parse(tf.from + "T" + tf.fromT + ":00+05:30"), hi = Math.min(Date.parse(tf.to + "T" + tf.toT + ":59+05:30"), NOW.getTime());
+  const out = []; let pos = [a.lat, a.lng], ang = a.ang, odo = a.odo - legs.reduce((s, l)=>s + (l.a1 - l.a0) / 3600000 * l.av, 0);
+  const pk = (t, spd, on) => out.push({fix:new Date(t), srv:new Date(t + 3000 + Math.round(rnd() * 4000)), lat:pos[0], lng:pos[1], spd:spd, ang:ang,
+    alt:a.alt + Math.round(jit(6)), ign:on ? "On" : "Off", gps:Math.max(4, a.gps + Math.round(jit(2))), gsm:Math.max(1, Math.min(GSM_SCALE_MAX, a.gsm + Math.round(jit(1)))),
+    volt:+((on ? 13.9 : 12.6) + jit(.15)).toFixed(2), tbat:+(a.tbat + jit(.05)).toFixed(2), odo:+odo.toFixed(1)});
+  let cur = lo;
+  legs.forEach(l => {
+    for(let t = cur; t < l.a0; t += 30 * 60000) pk(t, 0, false);           /* parked: a packet every 30 min */
+    const pts = l.key != null ? tripPts(a, l.key) : null;
+    for(let t = l.a0; t <= l.a1; t += PACKET_MIN * 60000){                 /* driving: every PACKET_MIN */
+      const fr = (t - l.a0) / Math.max(1, l.a1 - l.a0);
+      if(pts){ const p = alongPath(pts, fr); pos = toLL(p); ang = Math.round((p.ang + 360) % 360); }
+      const spd = fr === 0 || fr >= 1 ? 0 : clamp(Math.round(l.av + jit(14)), 4, l.mx);
+      pk(t, spd, true); odo += spd * PACKET_MIN / 60;
+    }
+    cur = l.a1 + 30 * 60000;
+  });
+  for(let t = cur; t <= hi; t += 30 * 60000) pk(t, 0, false);
+  return out.filter(p => p.fix.getTime() >= lo && p.fix.getTime() <= hi);
+}
 function paneGraph(a){
+  if(histOn(a)){
+    const pk = histPackets(a, st.hf), trips = tripsInRange(a, st.hf).reduce((o, g)=> o.concat(g.trips.slice().reverse()), []);
+    /* the trip in progress, as in the History log ("moving now") */
+    const f = a.s === "moving" ? dayFigures(a) : null, live = !!(f && f.live && liveInRange(st.hf)), n = trips.length + (live ? 1 : 0);
+    return '<div class="dk-g0">'+
+      '<div class="dk-g0c"><div class="sec-h"><span>Speed, '+esc(rangeLabel(st.hf))+'</span><span class="muted">History</span></div>'+
+        (pk.length > 1 ? speedChart(a, pk) : '<p class="muted dk-none">No data in this period.</p>')+'</div>'+
+      '<div class="dk-g0t"><div class="sec-h"><span>Trips in this period · '+n+'</span><button class="lnk" data-goto="trips">History'+ico("i-chev")+'</button></div>'+
+        (n ? '<div class="dk-trips">'+ (live ? liveRow(a, f) : '') + trips.map(t=>'<button class="lt-card" data-trip="'+t.key+'">'+
+            '<span class="tr-no">'+pad2(t.no)+'</span>'+
+            '<span class="tr-m"><span class="tr-r">'+esc(t.a)+' <span class="arr">→</span> '+esc(t.b)+'</span>'+
+            '<span class="tr-t">'+esc(DAY_LABEL(t.dt))+' · '+esc(tzR(t.t))+' · '+t.min+' min</span></span>'+
+            '<span class="tr-km">'+fD(t.km)+'<small>'+dU()+'</small></span></button>').join("") +'</div>'
+          : '<p class="muted dk-none">No trips in this period.</p>')+
+      '</div></div>';
+  }
   const done = st._f ? st._f.done.slice().reverse().slice(0, 6) : [], lt = lastTrip(a);
   const list = done.length ? done : (lt ? [lt] : []);
   return '<div class="dk-g0">'+
@@ -4388,12 +4460,13 @@ function paneEvents(a){
 /* ---- Messages: the raw packets everything else is computed from ---- */
 function paneMessages(a){
   if(a.s === "offline" && a.ago > 180){ /* still show what we have; it is the evidence */ }
-  const rows = messagesFor(a, 24);
-  return '<div class="pk-top"><span>Raw packets, newest first</span><span>every '+PACKET_MIN+' min</span></div>'+
+  const hist = histOn(a), all = hist ? histPackets(a, st.hf).reverse() : null, rows = hist ? all.slice(0, 300) : messagesFor(a, 24);
+  return (hist ? '<div class="pk-top"><span>Packets, '+esc(rangeLabel(st.hf))+', newest first</span><span>'+(all.length > 300 ? "newest 300 of " + all.length.toLocaleString("en-IN") : all.length + " packets")+'</span></div>'
+    : '<div class="pk-top"><span>Raw packets, newest first</span><span>every '+PACKET_MIN+' min</span></div>')+
     /* r34: the panel is wide, so each packet shows its main fields */
     '<div class="pk-wrap"><div class="pk-head pkw"><span>Fix time</span><span>Server time</span><span>Speed</span><span>Heading</span><span>Altitude</span><span>Ign.</span><span>GPS</span><span>GSM</span><span>Battery</span><span>Position</span></div>'+
     '<div class="pk-list">'+ rows.map(r=>
-      '<div class="pk pkw"><span class="tm">'+hhmmss(r.fix)+'</span><span class="mut">'+hhmmss(r.srv)+'</span>'+
+      '<div class="pk pkw"><span class="tm">'+(hist && dmy(r.fix) !== TODAY ? dayShort(dmy(r.fix)) + " " : "")+hhmmss(r.fix)+'</span><span class="mut">'+hhmmss(r.srv)+'</span>'+
         '<span class="sp">'+(r.spd > SPEED_LIMIT ? '<i></i>' : '')+fS(r.spd)+'<small> '+sU()+'</small></span>'+
         '<span>'+r.ang+'°</span><span>'+r.alt+'<small> m</small></span>'+
         '<span>'+'<svg class="'+(r.ign==="On"?"st-on":"st-off")+'" aria-label="Ignition '+r.ign+'"><use href="#'+(r.ign==="On"?"i-power":"i-power-off")+'"/></svg></span>'+
@@ -6280,68 +6353,91 @@ function histBuild(a, tf){
   const f = a.s === "moving" ? dayFigures(a) : null, live = f && f.live && liveInRange(tf) ? f.live : null;
   const rows = [], end = pts => pts ? {x:pts[pts.length - 1][0], y:pts[pts.length - 1][1]} : {x:px(a), y:py(a)};
   const beg = pts => pts ? {x:pts[0][0], y:pts[0][1]} : {x:px(a), y:py(a)};
-  const m2 = x => +x.slice(0, 2) * 60 + +x.slice(3, 5);
-  const lo = {dt:tf.from, m:m2(tf.fromT)};
-  const hiKey = tfHi(tf) < nowKey() ? tfHi(tf) : nowKey();
-  const hi = {dt:hiKey.slice(0, 10), m:m2(hiKey.slice(11))};
-  const legs = trips.map(t => ({dt:t.dt, s0:t.s0, s1:t.s1, km:t.km, min:t.min, mx:t.mx, av:t.av, idle:t.idle, key:t.key, pts:tripPts(a, t.key)}));
-  if(live) legs.push({dt:TODAY, s0:live.s0, s1:NOW_MIN, km:live.km, min:live.mins, mx:a.spd, av:a.spd, idle:0, key:null, live:true, pts:null});
+  const legs = trips.map(t => ({dt:t.dt, s0:t.s0, s1:t.s1, km:t.km, min:t.min, mx:t.mx, av:t.av, idle:t.idle, key:t.key, from:t.a, to:t.b, pts:tripPts(a, t.key)}));
+  if(live) legs.push({dt:TODAY, s0:live.s0, s1:NOW_MIN, km:live.km, min:live.mins, mx:a.spd, av:a.spd, idle:0, key:null, live:true, pts:null,
+    from:trips.length ? trips[trips.length - 1].b : null, to:null});
+  /* as the live app: Start / End are the first and last recorded points in the period
+     (first departure, last arrival or the latest point while moving), not the period's edges.
+     No points in the period → no rows */
+  if(!legs.length) return {rows:[], stats:[], keys:[]};
+  const lo = {dt:legs[0].dt, m:legs[0].s0}, lastL = legs[legs.length - 1], hi = {dt:lastL.dt, m:lastL.s1};
   const gap = (x0, x1) => (Date.parse(x1.dt) - Date.parse(x0.dt)) / 60000 + x1.m - x0.m;
   const fmtGap = m => m >= 60 ? Math.floor(m / 60) + " h " + (m % 60) + " min" : m + " min";
   const km = legs.reduce((s, l)=>s + l.km, 0), mv = legs.reduce((s, l)=>s + l.min, 0);
   const totalMin = Math.max(0, gap(lo, hi)), stop = Math.max(0, totalMin - mv);
   const top = legs.reduce((s, l)=>Math.max(s, l.mx), 0), avg = mv ? Math.round(km / (mv / 60)) : 0;
+  const stats = [["Distance", fD(km, 1) + " " + dU()], ["Driving", fmtGap(mv)], ["Parked", fmtGap(stop)],
+    ["Top speed", fS(top) + " " + sU()], ["Avg speed", fS(avg) + " " + sU()], ["Engine idle", legs.reduce((s, l)=>s + l.idle, 0) + " min"]];
   const sum = "Route length: " + fD(km, 2) + " " + dU() + "\nMove duration: " + fmtGap(mv) + "\nStop duration: " + fmtGap(stop) +
     "\nTop speed: " + fS(top) + " " + sU() + "\nAverage speed: " + fS(avg) + " " + sU() + "\nEngine idle: " + legs.reduce((s, l)=>s + l.idle, 0) + " min";
-  rows.push(Object.assign({kind:"start", time:dtm(lo.dt, lo.m), text:"Start", tip:"Route start — Start · " + dtm(lo.dt, lo.m) + "\n" + sum}, legs.length ? beg(legs[0].pts) : {x:px(a), y:py(a)}));
+  rows.push(Object.assign({kind:"start", time:dtm(lo.dt, lo.m), text:"Start", tip:"Route start — Start · " + dtm(lo.dt, lo.m) + "\n" + sum}, beg(legs[0].pts)));
   let prev = lo;
   legs.forEach((l, i)=>{
     const at = {dt:l.dt, m:l.s0}, idle = gap(prev, at);
     if(idle >= tf.stop)
-      rows.push(Object.assign({kind:"parking", time:dtm(prev.dt, prev.m), text:fmtGap(idle),
+      rows.push(Object.assign({kind:"parking", time:dtm(prev.dt, prev.m), text:fmtGap(idle), dur:fmtGap(idle), until:dtm(l.dt, l.s0), at:i ? legs[i - 1].to : l.from,
         tip:"Arrived: " + dtm(prev.dt, prev.m) + "\nDeparted: " + dtm(l.dt, l.s0) + "\nEngine idle: 0 min"}, i ? end(legs[i - 1].pts) : beg(l.pts)));
     rows.push(Object.assign({kind:"drive", time:dtm(l.dt, l.s0), text:l.live ? fmtGap(l.min) + " · moving now" : fmtGap(l.min), key:l.key, live:!!l.live,
+      dur:fmtGap(l.min), until:l.live ? null : dtm(l.dt, l.s1), from:l.from, to:l.to, km:l.km, mx:l.mx,
       tip:"Route length: " + fD(l.km, 2) + " " + dU() + "\nTop speed: " + fS(l.mx) + " " + sU() + "\nAverage speed: " + fS(l.av) + " " + sU()}, beg(l.pts)));
     prev = {dt:l.dt, m:l.s1};
   });
-  const tail = gap(prev, hi);
-  if(legs.length && !legs[legs.length - 1].live && tail >= tf.stop)
-    rows.push(Object.assign({kind:"parking", time:dtm(prev.dt, prev.m), text:fmtGap(tail),
-      tip:"Arrived: " + dtm(prev.dt, prev.m) + "\nDeparted: —\nEngine idle: 0 min"}, end(legs[legs.length - 1].pts)));
-  if(!legs.length && totalMin > 0)
-    rows.push({kind:"parking", time:dtm(lo.dt, lo.m), text:fmtGap(totalMin), tip:"Arrived: " + dtm(lo.dt, lo.m) + "\nDeparted: —\nEngine idle: 0 min", x:px(a), y:py(a)});
   eventsAll(a).filter(e => e.key >= tfLo(tf) && e.key <= tfHi(tf) && !st.evDel.has(e.id)).forEach(e=>
     rows.push({kind:"event", time:evTime(e), text:e.title, tip:"Event — " + e.title + " · " + evTime(e), x:e.x, y:e.y, sev:e.sev, id:e.id}));
+  rows.push(Object.assign({kind:"end", time:dtm(hi.dt, hi.m), text:"End", tip:"Route end — End · " + dtm(hi.dt, hi.m) + "\n" + sum},
+    lastL.live ? {x:px(a), y:py(a)} : end(lastL.pts)));
   const ord = {start:0, drive:1, parking:2, event:3, end:4};
   rows.sort((x, y)=> x.time < y.time ? -1 : x.time > y.time ? 1 : ord[x.kind] - ord[y.kind]);
-  const last = legs.length ? legs[legs.length - 1] : null;
-  rows.push(Object.assign({kind:"end", time:dtm(hi.dt, hi.m), text:"End", tip:"Route end — End · " + dtm(hi.dt, hi.m) + "\n" + sum},
-    last && !last.live ? end(last.pts) : {x:px(a), y:py(a)}));
   rows.forEach(r => { r.tip += "\nClick row to show on map."; });
-  return {rows:rows, keys:legs.filter(l => l.key != null).map(l => l.key)};
+  return {rows:rows, stats:stats, keys:legs.filter(l => l.key != null).map(l => l.key)};
 }
 const H_ICON = {start:'<span class="hl-i start">'+'▶'+'</span>', end:'<span class="hl-i end">'+'■'+'</span>', parking:'<span class="hl-i park">P</span>',
-  drive:'<span class="hl-i drive">'+ico("i-route")+'</span>', event:'<span class="hl-i ev">'+ico("i-alert")+'</span>'};
+  drive:'<span class="hl-i drive">'+ico("i-route")+'</span>', event:'<span class="hl-i hev">'+ico("i-alert")+'</span>'};
+/* History log as a timeline: one block per day, then the period totals; each row
+   says what the asset did (parked / drove / event), from when, until when */
+function hlRow(r, i){
+  const day = r.time.slice(0, 10), t = r.time.slice(11);
+  const till = x => x ? "until " + (x.slice(0, 10) === day ? "" : dayShort(x.slice(0, 10)) + ", ") + x.slice(11) : "";
+  let head, meta = "";
+  if(r.kind === "start" || r.kind === "end") head = r.kind === "start" ? "Route start" : "Route end";
+  else if(r.kind === "parking"){ head = "Parked" + (r.at ? " at " + r.at : ""); meta = till(r.until); }
+  else if(r.kind === "drive"){
+    head = r.live ? "Driving now" + (r.from ? " from " + r.from : "") : "Drove";
+    meta = [r.live ? "" : till(r.until), fD(r.km) + " " + dU(), "top " + fS(r.mx) + " " + sU()].filter(Boolean).join(" · ");
+  } else { head = r.text; meta = "Event"; }
+  const h = r.kind === "drive" && !r.live && r.from ? esc(r.from) + ' <span class="arr">→</span> ' + esc(r.to) : esc(head);
+  return '<li class="htl-r '+r.kind+(st.hRow === i ? " on" : "")+'" data-hrow="'+i+'" tabindex="0" role="button" title="'+esc(r.tip)+'" aria-label="Show on map: '+esc(r.kind + " " + r.text)+'">'+
+    '<span class="htl-t">'+esc(t)+'</span><span class="htl-n">'+H_ICON[r.kind]+'</span>'+
+    '<span class="htl-c"><span class="htl-h"><b>'+h+'</b>'+(r.dur ? '<span class="htl-d">'+esc(r.dur)+'</span>' : '')+'</span>'+
+      (meta ? '<span class="htl-m">'+esc(meta)+'</span>' : '')+'</span></li>';
+}
 function renderHLog(){
   const el = $("#hlog"); if(!el) return;
   if(!st.hShown){ el.innerHTML = ""; return; }
+  if(!st.hRows.length){ el.innerHTML = '<p class="muted hl-none">No route data in this period.</p>'; return; }
+  let day = "", list = "";
+  st.hRows.forEach((r, i)=>{
+    const d = r.time.slice(0, 10);
+    if(d !== day){ day = d; list += '<li class="htl-day">'+esc(longDay(d))+'</li>'; }
+    list += hlRow(r, i);
+  });
   el.innerHTML = '<div class="hl-sum"><span>'+st.hRows.length+' rows · Filtered route</span><span>'+esc(rangeLabel(st.hf))+'</span></div>'+
-    '<div class="hl-scroll"><table class="hlt"><thead><tr><th aria-hidden="true"></th><th>Time</th><th>Information</th></tr></thead><tbody>'+
-    st.hRows.map((r, i)=>'<tr class="'+(st.hRow === i ? "on" : "")+'" data-hrow="'+i+'" tabindex="0" role="button" title="'+esc(r.tip)+'" aria-label="Show on map: '+esc(r.text)+'">'+
-      '<td>'+H_ICON[r.kind]+'</td><td class="num">'+esc(r.time)+'</td><td>'+esc(r.text)+'</td></tr>').join("")+'</tbody></table></div>';
+    '<div class="hl-scroll"><ol class="htl">'+list+'</ol>'+
+      '<dl class="hl-stats">'+(st.hStats || []).map(x=>'<div><dt>'+x[0]+'</dt><dd>'+esc(x[1])+'</dd></div>').join("")+'</dl></div>';
 }
 function histShow(){
   const a = histObj(); if(!a) return;
   if(tfLo(st.hfd) > tfHi(st.hfd)){ toast("The start is after the end"); return; }
   st.hf = Object.assign({}, st.hfd); st.hObj = a.imei;
   const b = histBuild(a, st.hf);
-  st.hShown = true; st.hA = a; st.hRows = b.rows; st.hKeys = b.keys; st.hRow = null; st._fleetAll = true;
+  st.hShown = true; st.hA = a; st.hRows = b.rows; st.hStats = b.stats; st.hKeys = b.keys; st.hRow = null; st._fleetAll = true;
+  st.tf = Object.assign({}, st.hf); st.tfd = Object.assign({}, st.hf);
   st.sel = a; st.detailOpen = true; st.trip = null; st.evPin = null; st.follow = null; st.followAll = false;
   stopPlay(); st.graph.open = false;
   render();
 }
 function histHide(){
-  st.hShown = false; st.hRows = []; st.hKeys = []; st.hRow = null; st.hA = null; st._fleetAll = true;
+  st.hShown = false; st.hRows = []; st.hKeys = []; st.hRow = null; st.hA = null; st._fleetAll = true; setTripFilter("today");
   st.trip = null; st.evPin = null; stopPlay(); st.graph.open = false;
   render();
 }
@@ -8556,7 +8652,7 @@ $("#detail").addEventListener("click", e=>{
   const rt = e.target.closest("[data-rtab]");
   if(rt){ st.detailOpen = true; st.tab = rt.dataset.rtab; renderDetail(); return; }
   const go = e.target.closest("[data-goto]");
-  if(go){ if(go.dataset.goto === "trips" && st.sel) goHistory(st.sel, "today"); return; }
+  if(go){ if(go.dataset.goto === "trips" && st.sel){ if(histOn(st.sel)){ st.ltab = "history"; st.listOpen = true; render(); } else goHistory(st.sel, "today"); } return; }
   const tfp = e.target.closest("[data-tfp]");
   if(tfp){ setTripFilter(tfp.dataset.tfp); st.trip = null; refreshPane(); tripChanged(); return; }
   const day = e.target.closest("[data-day]");
