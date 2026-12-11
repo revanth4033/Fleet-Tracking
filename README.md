@@ -50,6 +50,7 @@ Open points to settle before building these parts:
 
 - **Map layer dropdown:** the top-right corner of the map, on the live map and on the "Follow in new window" page, has a **Map layer** dropdown (OpenStreetMap, Google, Bing, Mapbox, Yandex). The dropdown is a **placeholder**. It changes nothing until a map SDK replaces the schematic map. Wire it to the real basemaps.
 - **Driver button (Assets → Asset details → Actions):** in the current production app this button does nothing. In the prototype it opens Settings → Drivers as a placeholder. **Decide what it should do**, for example open a window to assign or change the driver of that asset.
+- **History tab, new in the design (the current production app doesn't have these):** after Show, the list has two views, **Route** (the timeline) and **Trips** (every trip in the period; clicking one draws it and plays it in the Graph tab). The Route view has an **Idle** row type (stopped with the engine on, at least as long as the Stops setting; it splits the drive around it) and a **type filter** (All, Drive, Idle, Parking, Event) that filters the list only: the map, totals and Export stay for the whole period. The bottom panel's Graph tab is now the speed chart only, at full width; the trip list moved to History → Trips. Idle needs ignition and speed per packet from the backend.
 - **Schematic map:** the map is a drawing, not a real map. Positions, routes, zones and tails are drawn from fake data.
 
 ## Tools

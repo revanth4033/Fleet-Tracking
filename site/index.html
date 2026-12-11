@@ -1902,7 +1902,7 @@ input.pk-open{border-color:var(--n90) !important;box-shadow:0 0 0 3px var(--n20)
 .dock .pk-foot{padding:var(--s2) var(--s4)}
 /* Graph with no trip open */
 .dk-g0{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:var(--s5);padding:var(--s3) var(--s4) var(--s4);align-items:start;overflow:auto}
-.dk-g0c .chart svg{width:100%;height:118px}
+.dk-g0c .chart svg{width:100%;height:auto}
 .dk-trips{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:var(--s2)}
 .dk-trips .lt-card{margin:0}
 .dk-none{margin:0;font-size:12px}
@@ -1965,8 +1965,6 @@ input.pk-open{border-color:var(--n90) !important;box-shadow:0 0 0 3px var(--n20)
 .dk-scroll.fl::before{left:0;background:linear-gradient(270deg,transparent,var(--n0))}
 /* Graph: one clear control bar, the chart below with its own margin */
 .dock .gp-bar{padding:0 var(--s4) var(--s3);gap:var(--s3);border-bottom:1px solid var(--n10);margin-bottom:var(--s2)}
-.gp-back{gap:4px;padding-left:6px}
-.gp-back svg{width:13px;height:13px}
 .dock .gp-title{margin-right:auto;max-width:300px}
 .dock .gp-read{flex:0 1 auto}
 .dock .gp-chart{padding:var(--s2) var(--s4) var(--s3)}
@@ -2149,6 +2147,20 @@ td.ev-none{white-space:normal;text-align:center;padding:var(--s6) var(--s4) !imp
 .hl-i.park{background:#2F6FEB;font-size:11px}
 .hl-i.drive{background:var(--n60)}
 .hl-i.hev{background:#D9822B}
+.hl-i.idle{background:var(--c-idle)}
+.hl-i.idle svg{width:10px;height:10px}
+.h-sub{flex:none;width:auto;margin:var(--s2) var(--s4) 0}
+.h-sub label{flex:1;text-align:center;padding:5px 6px;font-size:11.5px}
+.htf{flex:none;display:flex;gap:4px;padding:var(--s2) var(--s4) 0}
+.htf-b{flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;gap:5px;height:28px;padding:0 4px;border:1px solid var(--n30);border-radius:var(--rx-ctl);background:var(--n0);font-size:11.5px;color:var(--n80)}
+.htf-b:hover{border-color:var(--n50)}
+.htf-b .hl-i{width:16px;height:16px;font-size:8px}
+.htf-b .hl-i svg{width:10px;height:10px}
+.htf-b b{font-weight:600;font-variant-numeric:tabular-nums}
+.htf-b.on{border-color:var(--n90);box-shadow:inset 0 0 0 1px var(--n90);background:var(--n5)}
+.htf-all{font-weight:500}
+.htrips{padding:0 var(--s4) var(--s4)}
+.htrips .tr-list{margin-top:6px}
 .hl-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;margin:0 var(--s4) var(--s4);border:1px solid var(--n20);border-radius:var(--rx-row);background:var(--n20);overflow:hidden}
 .hl-stats div{background:var(--n0);padding:5px 8px;min-width:0}
 .hl-stats dt{font-size:10.5px;color:var(--n60)}
@@ -2590,7 +2602,7 @@ td.sh-none{text-align:center;padding:var(--s6) var(--s4) !important;white-space:
         <p class="lg-regmsg" id="lg-regmsg" role="status"></p>
         <div class="lg-regacts"><button type="button" class="btn btn-quiet" data-lg="back">Back to sign in</button><button type="button" class="btn btn-primary" data-lg="create">Create account</button></div>
       </div>
-      <p class="login-foot">Demo build r43 — any credentials will work.</p>
+      <p class="login-foot">Demo build r44 — any credentials will work.</p>
     </div>
   </div>
 </section>
@@ -3643,8 +3655,9 @@ function compass(ang){
 }
 
 /* speed, last 2 hours: line + wash, limit as a dashed threshold, crosshair on hover */
-const SC = {W:360, H:120, L:26, R:10, T:12, B:22};
-function speedChart(a, list){
+const SC = {W:360, H:120, L:26, R:10, T:12, B:22};   /* W is set per chart */
+function speedChart(a, list, w){
+  SC.W = w || 360;
   const pts = list || messagesFor(a, 25).reverse();
   st._spd = pts;
   const top = Math.max.apply(null, pts.map(p=>p.spd)) > 95 ? SPEED_MAX : 100;
@@ -3988,7 +4001,11 @@ function histPackets(a, tf){
   const ms = (dt, m) => Date.parse(dt + "T00:00:00+05:30") + m * 60000;
   const toLL = p => [BOX.lat0 + (1 - p.y / VH) * (BOX.lat1 - BOX.lat0), BOX.lng0 + p.x / VW * (BOX.lng1 - BOX.lng0)];
   const legs = [];
-  tripsInRange(a, tf).slice().reverse().forEach(g => g.trips.forEach(t => legs.push({a0:ms(t.dt, t.s0), a1:ms(t.dt, t.s1), av:t.av, mx:t.mx, key:t.key})));
+  tripsInRange(a, tf).slice().reverse().forEach(g => g.trips.forEach(t => {
+    /* the same idle stop as the History log (speed 0, engine on) */
+    const split = t.idle >= tf.stop && t.min - t.idle >= 6, m1 = t.s0 + Math.round((t.min - t.idle) * (.35 + (t.key * 37 % 30) / 100));
+    legs.push({a0:ms(t.dt, t.s0), a1:ms(t.dt, t.s1), av:t.av, mx:t.mx, key:t.key, i0:split ? ms(t.dt, m1) : 0, i1:split ? ms(t.dt, m1 + t.idle) : 0});
+  }));
   const f = a.s === "moving" ? dayFigures(a) : null;
   if(f && f.live && liveInRange(tf)) legs.push({a0:ms(TODAY, f.live.s0), a1:NOW.getTime() - a.ago * 60000, av:a.spd, mx:a.spd + 10, key:null});
   const lo = Date.parse(tf.from + "T" + tf.fromT + ":00+05:30"), hi = Math.min(Date.parse(tf.to + "T" + tf.toT + ":59+05:30"), NOW.getTime());
@@ -4003,7 +4020,7 @@ function histPackets(a, tf){
     for(let t = l.a0; t <= l.a1; t += PACKET_MIN * 60000){                 /* driving: every PACKET_MIN */
       const fr = (t - l.a0) / Math.max(1, l.a1 - l.a0);
       if(pts){ const p = alongPath(pts, fr); pos = toLL(p); ang = Math.round((p.ang + 360) % 360); }
-      const spd = fr === 0 || fr >= 1 ? 0 : clamp(Math.round(l.av + jit(14)), 4, l.mx);
+      const spd = fr === 0 || fr >= 1 || (l.i0 && t >= l.i0 && t <= l.i1) ? 0 : clamp(Math.round(l.av + jit(14)), 4, l.mx);
       pk(t, spd, true); odo += spd * PACKET_MIN / 60;
     }
     cur = l.a1 + 30 * 60000;
@@ -4011,36 +4028,20 @@ function histPackets(a, tf){
   for(let t = cur; t <= hi; t += 30 * 60000) pk(t, 0, false);
   return out.filter(p => p.fix.getTime() >= lo && p.fix.getTime() <= hi);
 }
+/* Graph tab: the speed chart only, as wide as the panel. Trips are in History → Trips */
 function paneGraph(a){
+  const link = '<button class="lnk" data-goto="trips">Trips'+ico("i-chev")+'</button>';
   if(histOn(a)){
-    const pk = histPackets(a, st.hf), trips = tripsInRange(a, st.hf).reduce((o, g)=> o.concat(g.trips.slice().reverse()), []);
-    /* the trip in progress, as in the History log ("moving now") */
-    const f = a.s === "moving" ? dayFigures(a) : null, live = !!(f && f.live && liveInRange(st.hf)), n = trips.length + (live ? 1 : 0);
-    return '<div class="dk-g0">'+
-      '<div class="dk-g0c"><div class="sec-h"><span>Speed, '+esc(rangeLabel(st.hf))+'</span><span class="muted">History</span></div>'+
-        (pk.length > 1 ? speedChart(a, pk) : '<p class="muted dk-none">No data in this period.</p>')+'</div>'+
-      '<div class="dk-g0t"><div class="sec-h"><span>Trips in this period · '+n+'</span><button class="lnk" data-goto="trips">History'+ico("i-chev")+'</button></div>'+
-        (n ? '<div class="dk-trips">'+ (live ? liveRow(a, f) : '') + trips.map(t=>'<button class="lt-card" data-trip="'+t.key+'">'+
-            '<span class="tr-no">'+pad2(t.no)+'</span>'+
-            '<span class="tr-m"><span class="tr-r">'+esc(t.a)+' <span class="arr">→</span> '+esc(t.b)+'</span>'+
-            '<span class="tr-t">'+esc(DAY_LABEL(t.dt))+' · '+esc(tzR(t.t))+' · '+t.min+' min</span></span>'+
-            '<span class="tr-km">'+fD(t.km)+'<small>'+dU()+'</small></span></button>').join("") +'</div>'
-          : '<p class="muted dk-none">No trips in this period.</p>')+
-      '</div></div>';
+    const pk = histPackets(a, st.hf);
+    return '<div class="dk-g0"><div class="dk-g0c"><div class="sec-h"><span>Speed, '+esc(rangeLabel(st.hf))+'</span>'+link+'</div>'+
+      (pk.length > 1 ? speedChart(a, pk, graphW()) : '<p class="muted dk-none">No data in this period.</p>')+'</div></div>';
   }
-  const done = st._f ? st._f.done.slice().reverse().slice(0, 6) : [], lt = lastTrip(a);
-  const list = done.length ? done : (lt ? [lt] : []);
-  return '<div class="dk-g0">'+
-    (a.s === "moving" ? '<div class="dk-g0c"><div class="sec-h"><span>Speed, last 2 hours</span></div>'+ speedChart(a) +'</div>' : '')+
-    '<div class="dk-g0t"><div class="sec-h"><span>Play back a trip</span><button class="lnk" data-goto="trips">All trips'+ico("i-chev")+'</button></div>'+
-      (list.length ? '<div class="dk-trips">'+ list.map(t=>'<button class="lt-card" data-trip="'+t.key+'">'+
-          '<span class="tr-no">'+pad2(t.no)+'</span>'+
-          '<span class="tr-m"><span class="tr-r">'+esc(t.a)+' <span class="arr">→</span> '+esc(t.b)+'</span>'+
-          '<span class="tr-t">'+esc(DAY_LABEL(t.dt))+' · '+esc(tzR(t.t))+' · '+t.min+' min</span></span>'+
-          '<span class="tr-km">'+fD(t.km)+'<small>'+dU()+'</small></span></button>').join("") +'</div>'
-        : '<p class="muted dk-none">No trips in the last 7 days.</p>')+
-    '</div></div>';
+  const moved = messagesFor(a, 25).some(p => p.spd > 0);
+  return '<div class="dk-g0"><div class="dk-g0c"><div class="sec-h"><span>Speed, last 2 hours</span>'+link+'</div>'+
+    (moved ? speedChart(a, null, graphW()) : '<p class="muted dk-none">No movement in the last 2 hours.</p>') +'</div></div>';
 }
+/* chart width in px = the bottom panel's width, so the chart fills it without stretching the text */
+function graphW(){ const d = $("#detail"), w = d ? d.clientWidth - 32 : 0; return w > 360 ? Math.round(w) : 360; }
 /* the asset's trips / events: the left panel's History / Events, filtered to it */
 
 function renderDetailOld(){
@@ -4091,6 +4092,9 @@ function switchTabOld(t, focus){
   }
   if(focus){ const b = d.querySelector('[role="tab"].on'); if(b) b.focus(); }
 }
+/* the chart is drawn at the panel's width: redraw it when that changes */
+if(window.ResizeObserver) setTimeout(()=>{ const d = $("#detail"); if(!d) return; let w0 = 0;
+  new ResizeObserver(()=>{ const w = d.clientWidth; if(Math.abs(w - w0) > 24 && st.tab === "graph" && st.sel){ w0 = w; refreshPane(); } }).observe(d); }, 0);
 function refreshPane(){
   const p = $("#dp-pane"); if(!p || !st.sel || p.hidden) return;
   const y = p.scrollTop, sc = p.querySelector(".scroll"), y2 = sc ? sc.scrollTop : 0;
@@ -4278,11 +4282,11 @@ function tripRow(t){
     '</span>'+
     '<span class="tr-km">'+fD(t.km)+'<small>'+dU()+'</small></span></button>';
 }
-function liveRow(a, f){
-  return '<div class="tr-row live"><span class="tr-no">'+ico("i-live")+'</span>'+
+function liveRow(a, f, btn){
+  return (btn ? '<button class="tr-row live" data-hlive="1" title="Show on map">' : '<div class="tr-row live">')+'<span class="tr-no">'+ico("i-live")+'</span>'+
     '<span class="tr-m"><span class="tr-r">Current trip</span>'+
       '<span class="tr-t"><span class="tr-d">'+esc(dayShort(TODAY))+'</span> · since '+fmtT(f.live.s0)+' · '+hm(f.live.mins)+'</span></span>'+
-    '<span class="tr-km">'+fD(f.live.km)+'<small>'+dU()+'</small></span></div>';
+    '<span class="tr-km">'+fD(f.live.km)+'<small>'+dU()+'</small></span>'+(btn ? '</button>' : '</div>');
 }
 function rangeLabel(tf){
   const full = tf.fromT === "00:00" && tf.toT === "23:59";
@@ -4605,7 +4609,6 @@ function renderGraph(){
   el.innerHTML =
     '<div class="gp-grip" data-gp="grip" role="separator" aria-orientation="horizontal" aria-label="Resize graph" tabindex="0"><span></span></div>'+
     '<div class="gp-bar">'+
-      '<button class="btn btn-quiet btn-sm gp-back" data-gp="back" title="Back to the trip list">'+ico("i-back")+'Trips</button>'+
       '<div class="gp-title"><b>Trip '+pad2(t.no)+'</b><span>'+esc(dayShort(t.dt))+' · '+esc(t.a)+' → '+esc(t.b)+'</span></div>'+
       '<select class="tf-sel" id="gp-sensor" aria-label="Sensor">'+SENSORS.map(s=>
         '<option value="'+s[0]+'"'+(G.sensor === s[0] ? " selected" : "")+'>'+s[1]+'</option>').join("")+'</select>'+
@@ -6363,13 +6366,14 @@ function histBuild(a, tf){
   const lo = {dt:legs[0].dt, m:legs[0].s0}, lastL = legs[legs.length - 1], hi = {dt:lastL.dt, m:lastL.s1};
   const gap = (x0, x1) => (Date.parse(x1.dt) - Date.parse(x0.dt)) / 60000 + x1.m - x0.m;
   const fmtGap = m => m >= 60 ? Math.floor(m / 60) + " h " + (m % 60) + " min" : m + " min";
-  const km = legs.reduce((s, l)=>s + l.km, 0), mv = legs.reduce((s, l)=>s + l.min, 0);
+  const km = legs.reduce((s, l)=>s + l.km, 0), mv = legs.reduce((s, l)=>s + l.min, 0), idleT = legs.reduce((s, l)=>s + l.idle, 0), drv = mv - idleT;
   const totalMin = Math.max(0, gap(lo, hi)), stop = Math.max(0, totalMin - mv);
-  const top = legs.reduce((s, l)=>Math.max(s, l.mx), 0), avg = mv ? Math.round(km / (mv / 60)) : 0;
-  const stats = [["Distance", fD(km, 1) + " " + dU()], ["Driving", fmtGap(mv)], ["Parked", fmtGap(stop)],
-    ["Top speed", fS(top) + " " + sU()], ["Avg speed", fS(avg) + " " + sU()], ["Engine idle", legs.reduce((s, l)=>s + l.idle, 0) + " min"]];
-  const sum = "Route length: " + fD(km, 2) + " " + dU() + "\nMove duration: " + fmtGap(mv) + "\nStop duration: " + fmtGap(stop) +
-    "\nTop speed: " + fS(top) + " " + sU() + "\nAverage speed: " + fS(avg) + " " + sU() + "\nEngine idle: " + legs.reduce((s, l)=>s + l.idle, 0) + " min";
+  const top = legs.reduce((s, l)=>Math.max(s, l.mx), 0), avg = drv > 0 ? Math.round(km / (drv / 60)) : 0;
+  /* Driving = moving time; engine idle (stopped, engine on) is shown on its own */
+  const stats = [["Distance", fD(km, 1) + " " + dU()], ["Driving", fmtGap(drv)], ["Engine idle", fmtGap(idleT)],
+    ["Parked", fmtGap(stop)], ["Top speed", fS(top) + " " + sU()], ["Avg speed", fS(avg) + " " + sU()]];
+  const sum = "Route length: " + fD(km, 2) + " " + dU() + "\nMove duration: " + fmtGap(drv) + "\nStop duration: " + fmtGap(stop) +
+    "\nTop speed: " + fS(top) + " " + sU() + "\nAverage speed: " + fS(avg) + " " + sU() + "\nEngine idle: " + fmtGap(idleT);
   rows.push(Object.assign({kind:"start", time:dtm(lo.dt, lo.m), text:"Start", tip:"Route start — Start · " + dtm(lo.dt, lo.m) + "\n" + sum}, beg(legs[0].pts)));
   let prev = lo;
   legs.forEach((l, i)=>{
@@ -6377,21 +6381,34 @@ function histBuild(a, tf){
     if(idle >= tf.stop)
       rows.push(Object.assign({kind:"parking", time:dtm(prev.dt, prev.m), text:fmtGap(idle), dur:fmtGap(idle), until:dtm(l.dt, l.s0), at:i ? legs[i - 1].to : l.from,
         tip:"Arrived: " + dtm(prev.dt, prev.m) + "\nDeparted: " + dtm(l.dt, l.s0) + "\nEngine idle: 0 min"}, i ? end(legs[i - 1].pts) : beg(l.pts)));
+    const dtip = km => "Route length: " + fD(km, 2) + " " + dU() + "\nTop speed: " + fS(l.mx) + " " + sU() + "\nAverage speed: " + fS(l.av) + " " + sU();
+    /* idle = stopped with the engine on. A trip's idle stop at least as long as the Stops
+       setting splits the drive: drive · idle · drive (design addition) */
+    if(!l.live && l.idle >= tf.stop && l.min - l.idle >= 6){
+      const fr = .35 + (l.key * 37 % 30) / 100, m1 = l.s0 + Math.round((l.min - l.idle) * fr), m2 = m1 + l.idle;
+      const p = l.pts ? alongPath(l.pts, fr) : {x:px(a), y:py(a)}, k1 = l.km * fr;
+      rows.push(Object.assign({kind:"drive", time:dtm(l.dt, l.s0), text:fmtGap(m1 - l.s0), key:l.key, dur:fmtGap(m1 - l.s0), until:dtm(l.dt, m1),
+        from:l.from, to:l.to, km:k1, mx:l.mx, tip:dtip(k1)}, beg(l.pts)));
+      rows.push({kind:"idle", time:dtm(l.dt, m1), text:fmtGap(l.idle), dur:fmtGap(l.idle), until:dtm(l.dt, m2), x:p.x, y:p.y,
+        tip:"Idle (engine on)\nStopped: " + dtm(l.dt, m1) + "\nMoved on: " + dtm(l.dt, m2) + "\nDuration: " + fmtGap(l.idle)});
+      rows.push({kind:"drive", time:dtm(l.dt, m2), text:fmtGap(l.s1 - m2), key:l.key, part:2, dur:fmtGap(l.s1 - m2), until:dtm(l.dt, l.s1),
+        from:l.from, to:l.to, km:l.km - k1, mx:l.mx, tip:dtip(l.km - k1), x:p.x, y:p.y});
+    } else
     rows.push(Object.assign({kind:"drive", time:dtm(l.dt, l.s0), text:l.live ? fmtGap(l.min) + " · moving now" : fmtGap(l.min), key:l.key, live:!!l.live,
-      dur:fmtGap(l.min), until:l.live ? null : dtm(l.dt, l.s1), from:l.from, to:l.to, km:l.km, mx:l.mx,
-      tip:"Route length: " + fD(l.km, 2) + " " + dU() + "\nTop speed: " + fS(l.mx) + " " + sU() + "\nAverage speed: " + fS(l.av) + " " + sU()}, beg(l.pts)));
+      dur:fmtGap(l.min), until:l.live ? null : dtm(l.dt, l.s1), from:l.from, to:l.to, km:l.km, mx:l.mx, tip:dtip(l.km)}, beg(l.pts)));
     prev = {dt:l.dt, m:l.s1};
   });
   eventsAll(a).filter(e => e.key >= tfLo(tf) && e.key <= tfHi(tf) && !st.evDel.has(e.id)).forEach(e=>
     rows.push({kind:"event", time:evTime(e), text:e.title, tip:"Event — " + e.title + " · " + evTime(e), x:e.x, y:e.y, sev:e.sev, id:e.id}));
   rows.push(Object.assign({kind:"end", time:dtm(hi.dt, hi.m), text:"End", tip:"Route end — End · " + dtm(hi.dt, hi.m) + "\n" + sum},
     lastL.live ? {x:px(a), y:py(a)} : end(lastL.pts)));
-  const ord = {start:0, drive:1, parking:2, event:3, end:4};
+  const ord = {start:0, drive:1, idle:2, parking:3, event:4, end:5};
   rows.sort((x, y)=> x.time < y.time ? -1 : x.time > y.time ? 1 : ord[x.kind] - ord[y.kind]);
   rows.forEach(r => { r.tip += "\nClick row to show on map."; });
   return {rows:rows, stats:stats, keys:legs.filter(l => l.key != null).map(l => l.key)};
 }
 const H_ICON = {start:'<span class="hl-i start">'+'▶'+'</span>', end:'<span class="hl-i end">'+'■'+'</span>', parking:'<span class="hl-i park">P</span>',
+  idle:'<span class="hl-i idle">'+ico("i-st-idle")+'</span>',
   drive:'<span class="hl-i drive">'+ico("i-route")+'</span>', event:'<span class="hl-i hev">'+ico("i-alert")+'</span>'};
 /* History log as a timeline: one block per day, then the period totals; each row
    says what the asset did (parked / drove / event), from when, until when */
@@ -6400,30 +6417,77 @@ function hlRow(r, i){
   const till = x => x ? "until " + (x.slice(0, 10) === day ? "" : dayShort(x.slice(0, 10)) + ", ") + x.slice(11) : "";
   let head, meta = "";
   if(r.kind === "start" || r.kind === "end") head = r.kind === "start" ? "Route start" : "Route end";
-  else if(r.kind === "parking"){ head = "Parked" + (r.at ? " at " + r.at : ""); meta = till(r.until); }
+  else if(r.kind === "parking"){ head = "Parked" + (r.at ? " at " + r.at : ""); meta = till(r.until) + " · engine off"; }
+  else if(r.kind === "idle"){ head = "Idle"; meta = till(r.until) + " · engine on"; }
   else if(r.kind === "drive"){
     head = r.live ? "Driving now" + (r.from ? " from " + r.from : "") : "Drove";
     meta = [r.live ? "" : till(r.until), fD(r.km) + " " + dU(), "top " + fS(r.mx) + " " + sU()].filter(Boolean).join(" · ");
   } else { head = r.text; meta = "Event"; }
-  const h = r.kind === "drive" && !r.live && r.from ? esc(r.from) + ' <span class="arr">→</span> ' + esc(r.to) : esc(head);
+  const h = r.kind === "drive" && r.part === 2 ? "Continued to " + esc(r.to) :
+    r.kind === "drive" && !r.live && r.from ? esc(r.from) + ' <span class="arr">→</span> ' + esc(r.to) : esc(head);
   return '<li class="htl-r '+r.kind+(st.hRow === i ? " on" : "")+'" data-hrow="'+i+'" tabindex="0" role="button" title="'+esc(r.tip)+'" aria-label="Show on map: '+esc(r.kind + " " + r.text)+'">'+
     '<span class="htl-t">'+esc(t)+'</span><span class="htl-n">'+H_ICON[r.kind]+'</span>'+
     '<span class="htl-c"><span class="htl-h"><b>'+h+'</b>'+(r.dur ? '<span class="htl-d">'+esc(r.dur)+'</span>' : '')+'</span>'+
       (meta ? '<span class="htl-m">'+esc(meta)+'</span>' : '')+'</span></li>';
 }
+/* type filter on the Route list (design addition): one type at a time, list only */
+const H_TYPES = [["all","All"],["drive","Drive"],["idle","Idle"],["parking","Parking"],["event","Event"]];
+function histTripsHTML(){
+  const a = st.hA, groups = tripsInRange(a, st.hf).slice().reverse();
+  const f = a.s === "moving" ? dayFigures(a) : null, live = f && f.live && liveInRange(st.hf) ? f : null;
+  let html = "", n = 0, km = 0;
+  if(live && !groups.some(g => g.dt === TODAY)) groups.unshift({dt:TODAY, trips:[]});
+  groups.forEach(g=>{
+    const lv = live && g.dt === TODAY, gn = g.trips.length + (lv ? 1 : 0), gkm = g.trips.reduce((s, t)=>s + t.km, 0) + (lv ? live.live.km : 0);
+    n += gn; km += gkm;
+    html += '<div class="tr-day"><span>'+esc(longDay(g.dt))+'</span><span>'+gn+(gn === 1 ? " trip" : " trips")+' · '+fD(gkm)+' '+dU()+'</span></div>'+
+      '<div class="tr-list">'+(lv ? liveRow(a, live, true) : '')+g.trips.slice().reverse().map(tripRow).join("")+'</div>';
+  });
+  return {n:n, km:km, html:html};
+}
 function renderHLog(){
   const el = $("#hlog"); if(!el) return;
   if(!st.hShown){ el.innerHTML = ""; return; }
   if(!st.hRows.length){ el.innerHTML = '<p class="muted hl-none">No route data in this period.</p>'; return; }
-  let day = "", list = "";
+  const sub = st.hSub === "trips" ? "trips" : "route", T = histTripsHTML();
+  const tabs = '<div class="seg2 h-sub" role="radiogroup" aria-label="History view">'+[["route","Route"],["trips","Trips ("+T.n+")"]].map(o=>
+    '<label><input type="radio" name="hsub" value="'+o[0]+'"'+(sub === o[0] ? " checked" : "")+'>'+o[1]+'</label>').join("")+'</div>';
+  if(sub === "trips"){
+    el.innerHTML = tabs + '<div class="hl-sum"><span>'+T.n+(T.n === 1 ? " trip" : " trips")+' · '+fD(T.km)+' '+dU()+'</span><span>'+esc(rangeLabel(st.hf))+'</span></div>'+
+      '<div class="hl-scroll htrips">'+(T.n ? T.html : '<p class="muted hl-none">No trips in this period.</p>')+'</div>';
+    return;
+  }
+  const ty = st.hType || "all", cnt = k => k === "all" ? st.hRows.length : st.hRows.filter(r => r.kind === k).length;
+  const chips = '<div class="htf" role="group" aria-label="Show row type">'+H_TYPES.map(o=>{ const on = ty === o[0], c = cnt(o[0]);
+    return '<button class="htf-b'+(on ? " on" : "")+'" data-htype="'+o[0]+'" data-tipx title="'+o[1]+' ('+c+')" aria-label="'+o[1]+', '+c+'" aria-pressed="'+on+'">'+
+      (o[0] === "all" ? '<span class="htf-all">All</span>' : H_ICON[o[0]])+'<b>'+c+'</b></button>'; }).join("")+'</div>';
+  let day = "", list = "", shown = 0;
   st.hRows.forEach((r, i)=>{
+    if(ty !== "all" && r.kind !== ty) return;
+    shown++;
     const d = r.time.slice(0, 10);
     if(d !== day){ day = d; list += '<li class="htl-day">'+esc(longDay(d))+'</li>'; }
     list += hlRow(r, i);
   });
-  el.innerHTML = '<div class="hl-sum"><span>'+st.hRows.length+' rows · Filtered route</span><span>'+esc(rangeLabel(st.hf))+'</span></div>'+
-    '<div class="hl-scroll"><ol class="htl">'+list+'</ol>'+
+  const lab = (H_TYPES.find(o => o[0] === ty) || H_TYPES[0])[1].toLowerCase();
+  el.innerHTML = tabs + chips +
+    '<div class="hl-sum"><span>'+(ty === "all" ? st.hRows.length + ' rows' : shown + ' of ' + st.hRows.length + ' rows')+' · Filtered route</span><span>'+esc(rangeLabel(st.hf))+'</span></div>'+
+    '<div class="hl-scroll">'+(shown ? '<ol class="htl">'+list+'</ol>' : '<p class="muted hl-none">No '+lab+' rows in this period.</p>')+
       '<dl class="hl-stats">'+(st.hStats || []).map(x=>'<div><dt>'+x[0]+'</dt><dd>'+esc(x[1])+'</dd></div>').join("")+'</dl></div>';
+}
+/* History → Trips: a trip draws on the map and plays in the Graph tab; the trip in progress shows the asset live */
+function histTrip(key){
+  const a = st.hA; if(!a) return;
+  st.sel = a; st.detailOpen = true; st.evPin = null; st.follow = null;
+  st.tab = "graph"; st.tf = Object.assign({}, st.hf); st.tfd = Object.assign({}, st.hf);
+  st.trip = key; stopPlay(); st.graph.i = 0; st.graph.zoom = 1; st.graph.open = true;
+  st.hRow = st.hRows.findIndex(r => r.kind === "drive" && r.key === key);
+  render();
+}
+function histLive(){
+  const a = st.hA; if(!a) return;
+  st.sel = a; st.detailOpen = true; st.evPin = null; st.trip = null; stopPlay(); st.graph.open = false; st.tab = "live";
+  zoomToAsset(a);
 }
 function histShow(){
   const a = histObj(); if(!a) return;
@@ -6457,7 +6521,7 @@ function goHistory(a, preset){
   histShow();
 }
 function exportHistory(fmt){
-  exportRows(fmt, [["Time","Type","Information"]].concat(st.hRows.map(r => [r.time, {start:"Route start", end:"Route end", parking:"Parking / stop", drive:"Trip / movement", event:"Event"}[r.kind], r.text])),
+  exportRows(fmt, [["Time","Type","Information"]].concat(st.hRows.map(r => [r.time, {start:"Route start", end:"Route end", parking:"Parking / stop", idle:"Idle (engine on)", drive:"Trip / movement", event:"Event"}[r.kind], r.text])),
     "history_" + (st.hA ? st.hA.n.replace(/\W+/g, "-") : "asset") + "_" + st.hf.from + "_" + st.hf.to, "rows");
 }
 
@@ -6890,11 +6954,17 @@ $("#lp-fleet").addEventListener("click", e=>{
     });
     return;
   }
+  const htp = t.closest("[data-htype]");
+  if(htp){ st.hType = htp.dataset.htype; renderHLog(); return; }
+  const htr = t.closest("#hlog [data-trip]");
+  if(htr){ histTrip(+htr.dataset.trip); return; }
+  if(t.closest("[data-hlive]")){ histLive(); return; }
   const hr = t.closest("[data-hrow]");
   if(hr){ histPick(+hr.dataset.hrow); return; }
   const h = t.closest("[data-h]");
   if(h){ if(h.dataset.h === "show") histShow(); else if(h.dataset.h === "hide") histHide(); }
 });
+$("#lp-fleet").addEventListener("change", e=>{ if(e.target.name === "hsub"){ st.hSub = e.target.value; renderHLog(); } });
 $("#lp-fleet").addEventListener("keydown", e=>{
   if((e.key === "Enter" || e.key === " ") && e.target.matches("[data-evrow]")){ e.preventDefault(); const ev = findEvent(e.target.dataset.evrow); if(ev) pinEvent(ev); }
   if((e.key === "Enter" || e.key === " ") && e.target.matches("[data-hrow]")){ e.preventDefault(); histPick(+e.target.dataset.hrow); }
@@ -8652,7 +8722,7 @@ $("#detail").addEventListener("click", e=>{
   const rt = e.target.closest("[data-rtab]");
   if(rt){ st.detailOpen = true; st.tab = rt.dataset.rtab; renderDetail(); return; }
   const go = e.target.closest("[data-goto]");
-  if(go){ if(go.dataset.goto === "trips" && st.sel){ if(histOn(st.sel)){ st.ltab = "history"; st.listOpen = true; render(); } else goHistory(st.sel, "today"); } return; }
+  if(go){ if(go.dataset.goto === "trips" && st.sel){ st.hSub = "trips"; if(histOn(st.sel)){ st.ltab = "history"; st.listOpen = true; st._fleetAll = true; render(); } else goHistory(st.sel, "today"); } return; }
   const tfp = e.target.closest("[data-tfp]");
   if(tfp){ setTripFilter(tfp.dataset.tfp); st.trip = null; refreshPane(); tripChanged(); return; }
   const day = e.target.closest("[data-day]");
@@ -8824,7 +8894,6 @@ $("#gpanel").addEventListener("click", e=>{
   if(k === "zin"){ G.zoom = Math.min(16, G.zoom * 2); drawGraph(); return; }
   if(k === "zout"){ G.zoom = Math.max(1, G.zoom / 2); drawGraph(); return; }
   if(k === "close"){ st.trip = null; tripChanged(); }
-  if(k === "back"){ st.trip = null; tripChanged(); switchTab("graph"); }
 });
 $("#gpanel").addEventListener("change", e=>{
   if(e.target.id === "gp-sensor"){ st.graph.sensor = e.target.value; drawGraph(); }

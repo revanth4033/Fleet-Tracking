@@ -51,11 +51,21 @@ for(const t of ["live", "graph", "messages"]){ $('#detail [data-tab="'+t+'"]').c
   /* the header's divider keeps 12px+ clear of the asset name and tile */
   const hb = $(".dk-head").getBoundingClientRect().bottom, low = Math.max(...[...$$(".dk-row > *")].map(e => e.getBoundingClientRect().bottom));
   if(hb - low < 12) R.push("dock/" + t + " HEADER-LINE-TOUCH " + Math.round(hb - low)); }
-$('#detail [data-tab="graph"]').click(); await W(150); const tr = $("#detail [data-trip]"); if(tr){ tr.click(); await W(400); C("dock/trip", $("#detail")); if($("#gpanel").hidden) R.push("dock/trip GRAPH-NOT-SHOWN"); }
+/* Graph tab = speed chart only, as wide as the panel; trips live in History → Trips */
+$('#detail [data-tab="graph"]').click(); await W(150);
+if($("#detail .dk-trips")) R.push("dock/graph TRIP-LIST-STILL-THERE");
+const sv = $("#detail .dk-g0 .chart svg"); if(sv && sv.getBoundingClientRect().width < $("#detail .dk-g0c").clientWidth - 4) R.push("dock/graph CHART-NOT-FULL-WIDTH");
+$('#detail [data-tab="live"]').click(); await W(150); $('#detail [data-goto="trips"]').click(); await W(400); C("left/history-trips", $("#list"));
+const tr = $("#hlog .htrips [data-trip]"); if(!tr) R.push("left/history NO-TRIPS-LIST");
+else { tr.click(); await W(400); C("dock/trip", $("#detail")); if($("#gpanel").hidden) R.push("dock/trip GRAPH-NOT-SHOWN"); }
 $('#tripbanner [data-act="live"]')?.click(); await W(200);
-$('#detail [data-tab="live"]').click(); await W(150); $('#detail [data-goto="trips"]').click(); await W(400); C("left/history-shown", $("#list"));
+$('#hlog input[name="hsub"][value="route"]')?.click(); await W(250); C("left/history-shown", $("#list"));
 if(!$("#hlog [data-hrow]")) R.push("left/history NO-ROUTE-LOG");
 const hx = $("#lp-fleet .hl-scroll"); if(hx && hx.scrollWidth > hx.clientWidth + 2) R.push("left/history H-OVERFLOW");
+for(const k of ["drive", "idle", "parking", "event"]){ $('#hlog [data-htype="' + k + '"]')?.click(); await W(120);
+  if([...$$("#hlog .htl-r")].some(r => !r.classList.contains(k))) R.push("left/history FILTER-LEAK " + k); }
+const fb = $("#hlog .htf"); if(fb && fb.scrollWidth > fb.clientWidth + 2) R.push("left/history FILTER-OVERFLOW");
+$('#hlog [data-htype="all"]')?.click(); await W(120);
 $('#ltabs [data-ltab="events"]').click(); await W(300); C("left/events", $("#list")); $("#lp-fleet [data-evrow]")?.click(); await W(300);
 const ex = $("#lp-fleet .ev-scroll"); if(ex && ex.scrollWidth > ex.clientWidth + 2) R.push("left/events H-OVERFLOW");
 $('#ltabs [data-ltab="vehicles"]').click(); await W(200); $('#detail [data-act="close"]')?.click(); await W(200);
