@@ -256,8 +256,8 @@ button{background:none;border:0;cursor:pointer;padding:0}
 
 .rows{overflow:auto;flex:1}
 .row{
-  width:100%;display:grid;grid-template-columns:30px 1fr auto;gap:var(--s3);align-items:center;
-  padding:9px var(--s4);text-align:left;border-bottom:1px solid var(--n20);
+  width:100%;display:grid;grid-template-columns:28px 1fr auto;gap:var(--s3);align-items:center;
+  padding:6px var(--s4);text-align:left;border-bottom:1px solid var(--n20);
   border-left:2px solid transparent;position:relative;
 }
 .row:hover{background:var(--n5)}
@@ -267,7 +267,7 @@ button{background:none;border:0;cursor:pointer;padding:0}
 
 /* type tile carries two facts: what the vehicle is, and how it's doing */
 .tile{
-  position:relative;width:30px;height:30px;border-radius:var(--rx-row);
+  position:relative;width:28px;height:28px;border-radius:var(--rx-row);
   background:var(--n10);display:grid;place-items:center;color:var(--n70);
 }
 .tile svg{width:16px;height:16px}
@@ -278,10 +278,11 @@ button{background:none;border:0;cursor:pointer;padding:0}
 .row.on .tile{background:var(--n0);box-shadow:0 0 0 1px var(--n30)}
 .row .nm{display:block;font-size:12.5px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .row .sub{display:block;font-size:11px;color:var(--n60);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.row .rt{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:1px}
+.row .rt{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+.row .rl{white-space:nowrap;line-height:17px}
 .row .rv{font-size:12.5px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
 .row .rk{font-size:10.5px;color:var(--n60);white-space:nowrap}
-.states{display:flex;gap:3px;align-items:center;margin-top:2px}
+.states{display:flex;gap:3px;align-items:center;height:14px}
 .states svg{width:12px;height:12px}
 .st-on{color:var(--g60)}
 .st-off{color:var(--n50)}
@@ -330,6 +331,7 @@ button{background:none;border:0;cursor:pointer;padding:0}
 .list-head .lg-all{margin-left:var(--s3);font-size:11px}
 .lg-all[hidden]{display:none}
 .xtag{display:inline-block;margin-right:5px;padding:0 5px;border-radius:var(--rx-tag);background:var(--r10);color:var(--r60);font-size:10px;font-weight:600;line-height:15px;vertical-align:1px}
+.xtag.fol{background:var(--g10);color:var(--g60)}
 [dir="rtl"] .lg-h{text-align:right}
 [dir="rtl"] .lg-h svg{transform:rotate(90deg)}
 [dir="rtl"] .lgrp.shut .lg-h svg{transform:rotate(180deg)}
@@ -1124,7 +1126,6 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
 .rowmore{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:var(--rx-ctl);display:grid;place-items:center;color:var(--n50)}
 .rowmore:hover,.rowmore[aria-expanded="true"]{background:var(--n20);color:var(--n100)}
 .rowmore svg{width:16px;height:16px}
-.rowwrap.following .row::after{content:"Following";position:absolute;left:46px;bottom:3px;font-size:9.5px;font-weight:600;color:var(--g60);letter-spacing:.02em}
 
 .vmenu{position:fixed;z-index:80;min-width:250px;padding:6px;background:var(--n0);border:1px solid var(--n30);border-radius:var(--rx-card);box-shadow:var(--e-overlay);display:none}
 .vmenu.on{display:block}
@@ -1946,6 +1947,40 @@ input.pk-open{border-color:var(--n90) !important;box-shadow:0 0 0 3px var(--n20)
 .dp-loc-cta{padding:0 var(--s4) var(--s3)}
 .dp-loc-cta .mapcta{margin:0;height:34px;gap:8px}
 .dk-casset{flex-basis:262px}
+/* the grid: equal rows, filled column by column */
+.dk-cgrid{flex:0 0 auto;flex-direction:row;padding:var(--s3) 0}
+.dkg-col{width:250px;flex:none;padding:0 var(--s4);display:grid;grid-template-rows:repeat(var(--dlr),26px);align-content:start}
+.dkg-col + .dkg-col{border-left:1px solid var(--n10)}
+.dkg-r{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);min-width:0;font-size:12px}
+.dkg-k{color:var(--n60);white-space:nowrap;flex:none}
+.dkg-v{font-weight:500;color:var(--n100);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+.dkg-v small{font-size:11px;font-weight:400;color:var(--n60);margin-left:2px}
+.dkg-v .mono{font-size:11.5px}
+.dkg-big{font-size:14px;font-weight:600}
+.dkg-big.over{color:var(--r60)}
+.dkg-h{display:flex;align-items:flex-end;gap:6px;padding-bottom:4px;font-size:10.5px;font-weight:600;letter-spacing:.03em;text-transform:uppercase;color:var(--n60)}
+.dkg-h svg{width:12px;height:12px;color:var(--n50)}
+/* a section that starts mid-column gets a line above it, so it reads as separate from the one before */
+.dkg-col > .dkg-h:not(:first-child){border-top:1px solid var(--n20);margin-top:2px}
+.dk-imm{display:flex;align-items:center;justify-content:space-between;gap:var(--s2);font-size:12px;color:var(--n60);margin-bottom:var(--s2)}
+.dk-imm b{font-weight:500;color:var(--n100);margin-left:4px}
+.dk-imm .btn{gap:5px}
+.dk-imm .btn svg{width:12px;height:12px}
+.dk-cctl{flex-basis:250px}
+.dk-kv dd .num{white-space:nowrap}
+.dk-cctl .dk-sel{max-width:none;width:100%;margin-bottom:var(--s2)}
+.dk-cmdrow{display:flex;gap:6px}
+.dk-cmdrow input{flex:1;min-width:0;height:28px;padding:0 8px;font-size:12px;border:1px solid var(--n30);border-radius:var(--rx-ctl);background:var(--n0);color:var(--n100)}
+.dk-cmdrow input:focus{outline:none;border-color:var(--n90)}
+.dk-cmdrow input.err{border-color:var(--r50)}
+.dk-send{width:28px;height:28px;padding:0;justify-content:center}
+.dk-send svg{width:13px;height:13px}
+.dk-cmsg{font-size:11px;margin:6px 0 0;color:var(--g60);line-height:1.4}
+.dk-cmsg.err{color:var(--r60)}
+.dk-cmsg.muted{color:var(--n60)}
+.dk-exp{color:var(--r60)}
+.dp-loc-t .lzm{display:flex;align-items:center;gap:4px}
+.dp-loc-t .lzm svg{width:11px;height:11px;flex:none;color:var(--n50)}
 .dk-big{display:flex;align-items:baseline;gap:4px;font-size:24px;font-weight:600;line-height:1.1;color:var(--n100);font-variant-numeric:tabular-nums}
 .dk-big small{font-size:12px;font-weight:500;color:var(--n60)}
 .dk-big.over{color:var(--r60)}
@@ -2089,7 +2124,6 @@ input.pk-open{border-color:var(--n90) !important;box-shadow:0 0 0 3px var(--n20)
 .rowwrap > .rchk:nth-child(1){left:24px}
 .rowwrap > .rchk:nth-child(2){left:44px}
 .rowwrap .row{padding-left:66px}
-.rowwrap.following .row::after{left:108px}
 .rowwrap.hid .tile{opacity:.45}
 .rowwrap.hid .nm{color:var(--n60)}
 .lgrp .lg-h{padding-left:6px}
@@ -2602,7 +2636,7 @@ td.sh-none{text-align:center;padding:var(--s6) var(--s4) !important;white-space:
         <p class="lg-regmsg" id="lg-regmsg" role="status"></p>
         <div class="lg-regacts"><button type="button" class="btn btn-quiet" data-lg="back">Back to sign in</button><button type="button" class="btn btn-primary" data-lg="create">Create account</button></div>
       </div>
-      <p class="login-foot">Demo build r44 — any credentials will work.</p>
+      <p class="login-foot">Demo build r45 — any credentials will work.</p>
     </div>
   </div>
 </section>
@@ -2996,7 +3030,7 @@ const SUBS = [
 const SMSGW = {on:false, type:"app", url:"https://sms.example.in/send?to={phone}&text={message}", pair:"7F3K-92QD"};
 const PREFS = {push:true, sound:"beep1", startView:"live", mapStart:"fit", iconSize:"100",
   routeCol:"#E35D68", routeHi:"#10161B", colMoving:"#0E9F6E", colParked:"#A4AEB8", colIdle:"#E8A23A", colOff:"#C8D0D8",
-  groupsOpen:"open", rowDetail:"reg", lang:"en", dist:"km", cap:"l", temp:"c", cur:"INR", tz:"5.5", dst:false};
+  groupsOpen:"open", rowDetail:"pos", dlPos:"bottom", dlItems:null, lang:"en", dist:"km", cap:"l", temp:"c", cur:"INR", tz:"5.5", dst:false};
 const ACCOUNT = {name:"Operations desk", company:"Rentals Co.", addr:"Plot 14, Cyber Towers Road", post:"500081", city:"Hyderabad",
   state:"Telangana", phone1:"+91 98490 10000", phone2:"", email:"ops@rentals.co.in",
   apiKey:"tk_live_8c41f0e2b7a94d16a3c95e0f2d7b1a64"};
@@ -3497,8 +3531,10 @@ function rowHTML(a){
       '<button class="row'+(st.sel===a?" on":"")+(a.alarm && !tint.hl?" alarm":"")+(tint.c?" tint":"")+'" data-idx="'+i+'"'+(tint.c ? ' style="--rt:'+tint.c+'"' : '')+(tint.hl ? ' title="Highlighted by the alert rule: '+esc(tint.hl)+'"' : '')+'>'+
       '<span class="tile">'+assetIco(a)+'<span class="st" style="'+dot+'"></span></span>'+
       '<span style="min-width:0"><span class="nm">'+esc(a.n)+'</span>'+
-      '<span class="sub">'+(isExpired(a) ? '<span class="xtag">Expired</span>' : '')+esc(rowLine(a))+'</span></span>'+
-      '<span class="rt"><span class="rv">'+esc(String(rv))+'</span><span class="rk">'+rk+'</span>'+(pend?'':stateIcons(a))+'</span>'+
+      '<span class="sub">'+(isExpired(a) ? '<span class="xtag">Expired</span>' : '')+(fol ? '<span class="xtag fol">Following</span>' : '')+esc(rowLine(a))+'</span></span>'+
+      /* right side on two lines, like the name side: "62 km/h", then the state icons */
+      '<span class="rt"><span class="rl"><span class="rv">'+esc(String(rv))+'</span>'+(pend ? '' : ' <span class="rk">'+rk+'</span>')+'</span>'+
+        (pend ? '<span class="rk">'+rk+'</span>' : stateIcons(a))+'</span>'+
     '</button><button class="rowmore" data-more="'+i+'" aria-label="Actions for '+esc(a.n)+'" aria-haspopup="menu">'+ico("i-more")+'</button></div>';
 }
 /* list row colour: an alert rule's highlight colour first, otherwise the state colour (Settings → User interface) */
@@ -3840,23 +3876,25 @@ const headBtns = () => '<span class="dh-btns">'+
 
 /* location card — lives at the top of the Live tab (moved out of the header in r17) */
 /* cta (r35): the full "Open in Google Maps" button under the address (the bottom panel's location card); the small link then leaves the coordinates line */
-function locBlock(a, cta){
+function locBlock(a, cta, o){
+  o = o || {addr:true, pos:true, zone:true, mk:null};
   const off = a.s === "offline";
   const noZone = /^Outside/.test(a.zone);
   const maps = "https://www.google.com/maps/search/?api=1&query=" + a.lat.toFixed(6) + "," + a.lng.toFixed(6);
   return '<div class="dp-loc">'+
       '<div class="dp-loc-m"><span class="dp-pin">'+ico("i-pin")+'</span>'+
-        '<div class="dp-loc-t"><div class="lp">'+esc(a.loc)+'</div>'+
-          '<div class="lz"><span class="lzago">'+ago(a.ago)+' · </span>'+(noZone ? "Outside all zones" : fD(a.zkm, 2)+' '+dU()+' from '+esc(a.zone))+'</div></div>'+
+        '<div class="dp-loc-t">'+(o.addr ? '<div class="lp">'+esc(a.loc)+'</div>' : '')+
+          (o.zone ? '<div class="lz"><span class="lzago">'+ago(a.ago)+' · </span>'+(noZone ? "Outside all zones" : fD(a.zkm, 2)+' '+dU()+' from '+esc(a.zone))+'</div>' : '')+
+          (o.mk ? '<div class="lz lzm" title="Nearest marker">'+ico("i-pin")+fD(o.mk.km, 2)+' '+dU()+' from '+esc(o.mk.n)+'</div>' : '')+'</div>'+
         '<div class="dp-loc-a">'+
           '<button class="lbtn cp" data-act="copy" data-tv="'+a.lat.toFixed(6)+', '+a.lng.toFixed(6)+'" data-tk="Copy coordinates" aria-label="Copy coordinates">'+ico("i-copy")+'</button>'+
           '<button class="lbtn" data-act="centre" data-tv="Centre on map" aria-label="Centre on map">'+ico("i-locate")+'</button>'+
         '</div></div>'+
-      (cta ? '<div class="dp-loc-cta"><a class="btn btn-quiet mapcta" href="'+maps+'" target="_blank" rel="noopener">'+ico("i-pin")+
+      (cta && o.pos ? '<div class="dp-loc-cta"><a class="btn btn-quiet mapcta" href="'+maps+'" target="_blank" rel="noopener">'+ico("i-pin")+
         (off ? "Open last position in Google Maps" : "Open in Google Maps")+ico("i-ext")+'</a></div>' : '')+
       '<div class="dp-loc-f">'+
-        '<button class="coord" data-act="copy" data-tv="Copy coordinates" aria-label="Copy coordinates">'+
-          '<span>'+a.lat.toFixed(6)+', '+a.lng.toFixed(6)+'</span>'+ico("i-copy")+'</button>'+
+        (o.pos ? '<button class="coord" data-act="copy" data-tv="Copy coordinates" aria-label="Copy coordinates">'+
+          '<span>'+a.lat.toFixed(6)+', '+a.lng.toFixed(6)+'</span>'+ico("i-copy")+'</button>' : '')+
         '<span class="fresh-t">'+ico("i-clock")+(off ? "last fix " : "updated ")+ago(a.ago)+'</span>'+
         (cta ? '' : '<a class="lnk gmap-l" href="'+maps+'" target="_blank" rel="noopener">'+ico("i-pin")+'Google Maps'+ico("i-ext")+'</a>')+
       '</div>'+
@@ -3932,6 +3970,7 @@ function renderDetail(){
   live.classList.toggle("detail-min", !st.detailOpen);
   hideTip();
   const fresh = st._lastSel !== a; st._lastSel = a;
+  if(fresh){ st.dkCmd = ""; st.dkTpl = ""; st.dkErr = false; }
   if(a.s !== "pending") st._f = dayFigures(a);
   $("#dkhead").innerHTML = dockHead(a);
   /* Graph with a trip open shows the trip graph (renderGraph); otherwise the pane */
@@ -3949,41 +3988,101 @@ function switchTab(t, focus){
 }
 /* Live (r34): the readings grouped into cards in one row that scrolls sideways (arrows at the ends),
    so each group has room instead of one packed grid */
+/* Live tab (r45): Location card · one grid of equal rows · Control card, all the same height.
+   The grid is filled column by column, DL_ROWS rows per column; section names are heading rows
+   (a heading never ends a column). Items follow Settings → User interface → Data list */
+const DL_ROWS = 6;
 function paneLive(a, off){
-  const f = st._f, since = stateSince(a), mv = a.s === "moving";
-  const kv = (k, v) => '<div class="dk-kv"><dt>'+k+'</dt><dd>'+v+'</dd></div>';
+  const since = stateSince(a), mv = a.s === "moving";
   const u = (v, unit) => v + '<small>'+unit+'</small>';
   const dash = '<span class="muted">—</span>';
-  const card = (cls, title, icon, body) => '<section class="dk-card '+cls+'"><h3>'+ico(icon)+title+'</h3>'+body+'</section>';
   const stTxt = off ? "Offline" : isIdle(a) ? "Idling" : mv ? "Moving" : "Parked";
-  const sinceTxt = off ? "last packet " + ago(a.ago) : esc(a.dur) + " · " + (since < 0 ? "since yesterday" : "since " + fmtT(since));
-  const groupSel = '<select class="sel dk-sel" id="dgroup" aria-label="Group">'+
-    ["Ungrouped"].concat(GROUPS).map(g=>'<option'+(((a.g || "Ungrouped") === g) ? " selected" : "")+'>'+esc(g)+'</option>').join("")+'</select>';
+  const sinceTxt = off ? "last packet " + ago(a.ago) : a.dur + " · " + (since < 0 ? "since yesterday" : "since " + fmtT(since));
   const over = mv && a.spd > SPEED_LIMIT;
-  const cards = [
-    '<section class="dk-card dk-cloc">'+ locBlock(a, true) +'</section>',
-    card("dk-cnow", "Now", "i-gauge",
-      '<div class="dk-big'+(over ? " over" : "")+'">'+(off ? "—" : fS(mv ? a.spd : 0))+'<small>'+sU()+'</small>'+(over ? '<span class="dk-over">over '+fS(SPEED_LIMIT)+'</span>' : '')+'</div>'+
-      '<div class="dk-bigs">'+stTxt+' · '+sinceTxt+'</div>'+
-      '<dl>'+ kv("Heading", off ? dash : esc(a.hd) + " " + a.ang + "°") + kv("Altitude", off ? dash : u(a.alt, "m")) +'</dl>'),
-    card("", "Device", "i-chip", '<dl>'+
-      kv("Engine", engineOn(a) ? "On" : "Off") + kv("GPS", off || !gpsOk(a) ? "No fix" : "Fix · level " + a.gps) +
-      kv("GSM signal", off ? dash : a.gsm + " of 5") + kv("Updated", ago(a.ago)) +'</dl>'),
-    card("", "Power and control", "i-batt", '<dl>'+
-      kv("Vehicle battery", off ? dash : u(a.volt.toFixed(2), "V")) + kv("Backup battery", off ? dash : u(a.tbat.toFixed(2), "V")) +
-      kv("Immobiliser", off ? "Unknown" : a.immob ? "Engaged" : "Released") +'</dl>'+
-      '<button class="btn btn-quiet btn-sm dk-cbtn" data-act="immob">'+ico("i-lock")+(a.immob ? "Release immobiliser" : "Engage immobiliser")+'</button>'),
-    card("", "Today", "i-route", '<dl>'+
-      kv("Distance", u(fD(f.km), dU())) + kv("Driving", hm(f.drive)) + kv("Idle", u(f.idle, "min")) +
-      kv("Trips", f.done.length + (f.live ? " + 1 live" : "")) + kv("Odometer", u(Math.round(a.odo * UN().k).toLocaleString("en-IN"), dU())) +'</dl>'+
-      '<button class="lnk dk-clink" data-goto="trips">See trips'+ico("i-chev")+'</button>'),
-    card("dk-casset", "Asset", "i-car", '<dl>'+
-      kv("Group", groupSel) + kv("Device", "Teltonika " + esc(a.model)) + kv("IMEI", '<span class="mono">'+esc(a.imei)+'</span>') +
-      kv("SIM", a.sim ? esc(a.sim) : dash) + kv("VIN", a.vin ? '<span class="mono">'+esc(a.vin)+'</span>' : dash) +'</dl>')
-  ];
-  return '<div class="dk-scroll"><div class="dk-cards" id="dk-cards">'+ cards.join("") +'</div>'+
+  const tPos = new Date(NOW.getTime() - a.ago * 60000), tSrv = new Date(tPos.getTime() + 4000);
+  const dt = d => dmy(d) + " " + hhmmss(d);
+  const mk = nearestMarker(a), drv = driverOf(a), trl = a.trailer || (TRAILERS.find(t => t.veh === a.imei) || {}).name || "";
+  /* rows: [label, value html, plain text for the tooltip] or a heading [title, icon] */
+  const R = [], H = (t, i) => R.push({h:t, i:i}), V = (k, v, tip) => R.push({k:k, v:v, tip:tip});
+  const sec = (t, i, rows) => { rows = rows.filter(Boolean); if(rows.length){ H(t, i); rows.forEach(r => V(r[0], r[1], r[2])); } };
+  sec("Now", "i-gauge", [
+    dlOn("speed") && ["Speed", (off ? dash : '<b class="dkg-big'+(over ? " over" : "")+'">'+fS(mv ? a.spd : 0)+'</b><small>'+sU()+'</small>')],
+    dlOn("status") && ["Status", esc(stTxt + " · " + sinceTxt), stTxt + " · " + sinceTxt],
+    dlOn("angle") && ["Heading", off ? dash : esc(a.hd) + " " + a.ang + "°"],
+    dlOn("altitude") && ["Altitude", off ? dash : u(a.alt, "m")]]);
+  sec("Device", "i-chip", [
+    ["Engine", engineOn(a) ? "On" : "Off"], ["GPS", off || !gpsOk(a) ? "No fix" : "Fix · level " + a.gps], ["GSM signal", off ? dash : a.gsm + " of 5"],
+    dlOn("time_position") && ["Time (position)", '<span class="num">'+dt(tPos)+'</span>'],
+    dlOn("time_server") && ["Time (server)", '<span class="num">'+dt(tSrv)+'</span>']]);
+  sec("Power", "i-batt", [["Vehicle battery", off ? dash : u(a.volt.toFixed(2), "V")], ["Backup battery", off ? dash : u(a.tbat.toFixed(2), "V")]]);
+  sec("Vehicle", "i-car", [
+    dlOn("model") && ["Model", a.veh ? esc(a.veh) : dash, a.veh], dlOn("plate_number") && ["Plate number", a.reg ? esc(a.reg) : dash],
+    dlOn("vin") && ["VIN", a.vin ? '<span class="mono">'+esc(a.vin)+'</span>' : dash, a.vin], dlOn("sim_number") && ["SIM card number", a.sim ? esc(a.sim) : dash],
+    dlOn("odometer") && ["Odometer", u(Math.round(a.odo * UN().k).toLocaleString("en-IN"), dU())],
+    dlOn("engine_hours") && ["Engine hours", u(engHours(a).toLocaleString("en-IN"), "h")],
+    dlOn("driver") && drv && ["Driver", esc(drv), drv], dlOn("trailer") && trl && ["Trailer", esc(trl), trl]]);
+  /* sensors, custom fields and services ticked "Data list" in Edit asset */
+  sec("Sensors", "i-gauge", (a.sensors || []).filter(x => x.dl).sort((x, y)=> x.name.localeCompare(y.name)).map(x=>{ const v = sensorVal(a, x, off);
+    return [esc(x.name), v === null ? '<span class="muted" title="This device does not report this parameter">No data</span>' : v, x.name]; }));
+  sec("Info and service", "i-info",
+    (a.cfields || []).filter(x => x.dl).sort((x, y)=> x.name.localeCompare(y.name)).map(x => [esc(x.name), x.value ? esc(x.value) : dash, x.name + ": " + x.value]).concat(
+    (a.services || []).filter(x => x.dl).map(x => [x, serviceStatus(a, x)]).filter(x => x[1].length).sort((x, y)=> x[0].name.localeCompare(y[0].name))
+      .map(x => [esc(x[0].name), x[1].map(r => '<span'+(r.expired ? ' class="dk-exp"' : '')+'>'+esc(r.text)+'</span>').join(" · "), x[0].name + ": " + x[1].map(r => r.text).join(" · ")])));
+  /* fill columns of DL_ROWS; a heading in a column's last row moves to the next column */
+  const cols = []; let col = [];
+  R.forEach(r=>{
+    if(r.h && col.length === DL_ROWS - 1) col.push(null);
+    if(col.length === DL_ROWS){ cols.push(col); col = []; }
+    col.push(r);
+  });
+  if(col.length) cols.push(col);
+  const cell = r => !r ? '<div class="dkg-r"></div>' : r.h ? '<div class="dkg-h">'+ico(r.i)+esc(r.h)+'</div>' :
+    '<div class="dkg-r"'+(r.tip ? ' title="'+esc(r.tip)+'"' : '')+'><span class="dkg-k">'+r.k+'</span><span class="dkg-v">'+r.v+'</span></div>';
+  const grid = cols.length ? '<section class="dk-card dk-cgrid" style="--dlr:'+DL_ROWS+'">'+ cols.map(c => '<div class="dkg-col">'+c.map(cell).join("")+'</div>').join("") +'</section>' : '';
+  /* control: immobiliser and a command typed or taken from a template */
+  const can = !(st.imp && st.imp.cmds === false);
+  const ctl = '<section class="dk-card dk-cctl"><h3>'+ico("i-send")+'Control</h3>'+
+    '<div class="dk-imm"><span>Immobiliser <b>'+(off ? "Unknown" : a.immob ? "Engaged" : "Released")+'</b></span>'+
+      '<button class="btn btn-quiet btn-sm" data-act="immob">'+ico("i-lock")+(a.immob ? "Release" : "Engage")+'</button></div>'+
+    (can ? '<select class="sel dk-sel" id="dk-tpl" aria-label="Command template"><option value="">Template: Custom</option>'+
+      TEMPLATES.map((t, i)=>'<option value="'+i+'"'+(st.dkTpl === String(i) ? " selected" : "")+'>'+esc(t.name)+'</option>').join("")+'</select>'+
+    '<div class="dk-cmdrow"><input id="dk-cmd" class="mono'+(st.dkErr ? " err" : "")+'" type="text" value="'+esc(st.dkCmd || "")+'" placeholder="Command" aria-label="GPRS command" autocomplete="off">'+
+      '<button class="btn btn-primary btn-sm dk-send" data-act="dksend" title="Send command" aria-label="Send command">'+ico("i-send")+'</button></div>'
+    : '<p class="muted dk-cmsg">Asset control is not enabled for your account. Please contact your administrator.</p>')+'</section>';
+  const loc = dlOn("address") || dlOn("position") || dlOn("nearest_zone") || dlOn("nearest_marker")
+    ? '<section class="dk-card dk-cloc">'+ locBlock(a, true, {addr:dlOn("address"), pos:dlOn("position"), zone:dlOn("nearest_zone"), mk:dlOn("nearest_marker") ? mk : null}) +'</section>' : '';
+  return '<div class="dk-scroll"><div class="dk-cards" id="dk-cards">'+ loc + grid + ctl +'</div>'+
     '<button class="dk-arr l" data-dkscroll="-1" aria-label="Scroll left" hidden>'+ico("i-back")+'</button>'+
     '<button class="dk-arr r" data-dkscroll="1" aria-label="Scroll right" hidden>'+ico("i-chev")+'</button></div>';
+}
+/* Asset control in the Live tab: send the typed command (GPRS, ASCII) and log it with the others */
+function dkSend(a){
+  const cmd = ($("#dk-cmd") || {}).value || "", t = TEMPLATES[+st.dkTpl];
+  st.dkCmd = cmd;
+  if(!cmd.trim()){ st.dkErr = true; refreshPane(); toast("Enter a command."); const i = $("#dk-cmd"); if(i) i.focus(); return; }
+  const off = a.s === "offline" || a.s === "pending";
+  a.cmds.unshift({name:t && st.dkTpl !== "" ? t.name : "Custom", cmd:cmd.trim(), ch:"gprs", fmt:"ascii", at:hhmm(demoNow()), st:off ? "Queued" : "Sent"});
+  st.dkCmd = ""; st.dkErr = false; refreshPane();
+  toast("Command queued — it will be delivered the next time the device connects.");
+}
+/* a sensor's reading from the last packet; null when the device doesn't send that parameter */
+function sensorVal(a, x, off){
+  if(off) return '<span class="muted">—</span>';
+  const p = {io239:engineOn(a) ? 1 : 0, io66:Math.round(a.volt * 1000), io67:Math.round(a.tbat * 1000), io21:a.gsm, io16:Math.round(a.odo * 1000)}[x.param];
+  if(p === undefined) return null;
+  if(x.rtype === "logic") return esc(p ? (x.t1 || "On") : (x.t0 || "Off"));
+  let v = p;
+  if(x.formula){ try{ v = Function("X", "return " + x.formula.replace(/[^0-9X+\-*/(). ]/g, ""))(p); }catch(e){ v = p; } }
+  if(x.rtype === "percentage" && x.hv !== ""){ const lo = +x.lv || 0, hi = +x.hv || 1; return Math.round(clamp((v - lo) / (hi - lo), 0, 1) * 100) + '<small>%</small>'; }
+  return (Math.round(v * 100) / 100).toLocaleString("en-IN") + (x.units ? '<small>'+esc(x.units)+'</small>' : '');
+}
+/* nearest marker to the asset, straight-line km */
+function nearestMarker(a){
+  let best = null;
+  PLC.markers.forEach(m=>{ const p = m.pts[0], k = Math.PI / 180;
+    const d = 6371 * 2 * Math.asin(Math.sqrt(Math.sin((p[0] - a.lat) * k / 2) ** 2 + Math.cos(a.lat * k) * Math.cos(p[0] * k) * Math.sin((p[1] - a.lng) * k / 2) ** 2));
+    if(!best || d < best.km) best = {n:m.n, km:d}; });
+  return best;
 }
 /* show the arrows only when there is more to that side */
 function dkArrows(){
@@ -5768,6 +5867,10 @@ const UI_GROUPS = [
      {k:"colIdle", label:"Idling", type:"color", half:true}, {k:"colOff", label:"Offline", type:"color", half:true}]],
   ["Fleet list", [{k:"groupsOpen", label:"Groups in the list start", type:"select", opts:()=>[["open","Expanded"],["closed","Collapsed"]]},
      {k:"rowDetail", label:"Second line of each row", type:"select", opts:()=>[["reg","Registration or IMEI"],["status","Status and place"],["pos","Time of last position"],["srv","Time last heard by server"]]}]],
+  /* which readings the bottom panel's Live tab shows (all by default) */
+  ["Data list", [{k:"dlPos", label:"Position", type:"select", opts:()=>[["left","Left panel"],["bottom","Bottom panel with icons"]],
+       help:"DEV NOTE: the live product saves this but does not use it yet. Decide what Left panel should do."},
+     {k:"dlItems", label:"Items", type:"picklist", full:true, search:"Search data list items", opts:()=>DL_ITEMS.reduce((o, g)=>o.concat([["__h", g[0]]], g[1]), [])}]],
   ["Region and units", [{k:"lang", label:"Language", type:"select", opts:()=>[["en","English"],["hi","हिन्दी Hindi"],["te","తెలుగు Telugu"],["ar","العربية Arabic"],["fa","فارسی Farsi"],["fr","Français"],["pt","Português"],["ru","Русский"]], help:"The prototype translates the main navigation only. Arabic and Farsi switch the layout to right-to-left."},
      {k:"dist", label:"Distance", type:"select", opts:()=>[["km","Kilometres"],["mi","Miles"],["nmi","Nautical miles"]], half:true},
      {k:"cap", label:"Fuel", type:"select", opts:()=>[["l","Litres"],["gal","Gallons"]], half:true},
@@ -5778,6 +5881,15 @@ const UI_GROUPS = [
      {k:"dst", label:"Apply daylight saving time", type:"toggle"}]]
 ];
 const allUiFields = () => UI_GROUPS.reduce((s, g)=>s.concat(g[1]), []);
+/* bottom panel data items, in the live product's groups and order */
+const DL_ITEMS = [
+  ["General", [["odometer","Odometer"],["engine_hours","Engine hours"],["status","Status"],["model","Model"],["vin","VIN"],["plate_number","Plate number"],
+    ["sim_number","SIM card number"],["driver","Driver"],["trailer","Trailer"]]],
+  ["Location", [["time_position","Time (position)"],["time_server","Time (server)"],["address","Address"],["position","Position"],["speed","Speed"],
+    ["altitude","Altitude"],["angle","Angle"],["nearest_zone","Nearest zone"],["nearest_marker","Nearest marker"]]]];
+const DL_ALL = DL_ITEMS.reduce((o, g)=>o.concat(g[1].map(x => x[0])), []);
+PREFS.dlItems = DL_ALL.slice();
+const dlOn = k => (PREFS.dlItems || DL_ALL).indexOf(k) !== -1;
 function pageForm(groups, d, saveKey, saveLabel, extra){
   SET.fields = groups.reduce((s, g)=>s.concat(g[1]), []);
   return '<form class="set-form" id="set-form" novalidate autocomplete="off">'+ groups.map(g=>
@@ -8749,6 +8861,7 @@ $("#detail").addEventListener("click", e=>{
   if(k === "dmin"){ st.detailOpen = false; hideTip(); renderDetail(); renderGraph(); return; }
   if(k === "dopen"){ st.detailOpen = true; renderDetail(); renderGraph(); return; }
   if(k === "immob" && st.sel){ openCommand(st.sel, st.sel.immob ? 1 : 0); return; }
+  if(k === "dksend" && st.sel){ dkSend(st.sel); return; }
   if(k === "copy"){ toast("Coordinates copied"); }
   if(k === "copyep"){ toast("Copied " + SERVER.host + ":" + SERVER.port); }
   if(k === "remove" && st.sel){
@@ -8807,9 +8920,13 @@ $("#detail").addEventListener("keydown", e=>{
   speedAt(c, (c._i == null ? st._spd.length - 1 : c._i) + (e.key === "ArrowLeft" ? -1 : 1));
 });
 $("#detail").addEventListener("scroll", ()=>{ hideTip(); updateFades(); }, true);
+$("#detail").addEventListener("keydown", e=>{ if(e.key === "Enter" && e.target.id === "dk-cmd" && st.sel){ e.preventDefault(); dkSend(st.sel); } });
 
 $("#detail").addEventListener("change", e=>{
   const id = e.target.id;
+  /* Asset control: a template fills in its command */
+  if(id === "dk-tpl"){ st.dkTpl = e.target.value; const t = TEMPLATES[+e.target.value]; st.dkCmd = e.target.value !== "" && t ? t.cmd.trim() : ""; st.dkErr = false; refreshPane(); return; }
+  if(id === "dk-cmd"){ st.dkCmd = e.target.value; return; }
   if(id === "tf-preset"){
     if(e.target.value === "custom"){ st.tfd.preset = "custom"; refreshPane(); $("#tf-from").focus(); return; }
     setTripFilter(e.target.value); st.trip = null; refreshPane(); tripChanged(); return;
