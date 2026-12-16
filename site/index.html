@@ -194,8 +194,8 @@ button{background:none;border:0;cursor:pointer;padding:0}
   --lw:calc(var(--lpw) + var(--gap));--rw:0px;
 }
 .live.list-min{--lpw:var(--rail)}
-/* Events / History tabs need room for the period filter */
-.live.lwide:not(.list-min){--lpw:360px}
+/* one width on every tab (Assets, Events, Places, History), so switching tabs doesn't move the map */
+.live:not(.list-min){--lpw:360px}
 .live.has-detail{--rpw:392px;--rw:calc(var(--rpw) + var(--gap))}
 .live.has-detail.detail-min{--rpw:var(--rail)}
 
@@ -276,7 +276,9 @@ button{background:none;border:0;cursor:pointer;padding:0}
   border:2px solid var(--n0);
 }
 .row.on .tile{background:var(--n0);box-shadow:0 0 0 1px var(--n30)}
-.row .nm{display:block;font-size:12.5px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .nm{display:flex;align-items:center;gap:5px;font-size:12.5px;font-weight:500;white-space:nowrap;min-width:0}
+.row .nmt{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.row .nm .xtag{flex:none;margin:0}
 .row .sub{display:block;font-size:11px;color:var(--n60);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .row .rt{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:2px}
 .row .rl{white-space:nowrap;line-height:17px}
@@ -1023,7 +1025,7 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
   /* phones: cards overlap the map; overlays only clear the collapsed rails */
   .live,.live.list-min,.live.has-detail,.live.has-detail.detail-min{--gap:12px;--lw:calc(var(--rail) + var(--gap));--rw:0px}
   .live{--lpw:min(320px,calc(100vw - 24px))}
-  .live.lwide:not(.list-min){--lpw:min(360px,calc(100vw - 24px))}
+  .live:not(.list-min){--lpw:min(360px,calc(100vw - 24px))}
   .live.list-min{--lpw:var(--rail)}
   .live.has-detail{--rpw:calc(100vw - 24px)}
   .live.has-detail.detail-min{--rpw:var(--rail)}
@@ -2090,9 +2092,7 @@ input.pk-open{border-color:var(--n90) !important;box-shadow:0 0 0 3px var(--n20)
 /* ============ r39: left panel — Assets · Events · Places · History ============ */
 #listtop[hidden]{display:none}
 /* the asset rows carry two checkboxes, so the Assets tab gets a little more width */
-.live:not(.lwide):not(.list-min){--lpw:340px}
-@media (max-width:1120px){ .live:not(.lwide):not(.list-min){--lpw:320px} }
-@media (max-width:860px){ .live:not(.lwide):not(.list-min){--lpw:min(320px,calc(100vw - 24px))} }
+
 .lc-n{overflow:hidden}
 .lt-chips{display:flex;align-items:flex-start;gap:var(--s2)}
 .lt-chips .segs{flex:1;min-width:0}
@@ -3508,8 +3508,9 @@ function rowLine(a){
   const d = PREFS.rowDetail;
   if(a.s === "pending" || d === "reg") return subLine(a);
   if(d === "status") return a.s === "moving" ? a.loc : isIdle(a) ? "Idling · " + a.loc : a.s === "parked" ? "Parked · " + a.loc : "Last heard " + ago(a.ago);
-  if(d === "pos") return "Position at " + hhmm(new Date(NOW.getTime() - a.ago * 60000));
-  return "Server heard at " + hhmm(new Date(NOW.getTime() - Math.max(0, a.ago * 60 - 4) * 1000));
+  /* just the date and time, like the live product: no repeated "Position at" on every row */
+  const t = d === "pos" ? new Date(NOW.getTime() - a.ago * 60000) : new Date(NOW.getTime() - Math.max(0, a.ago * 60 - 4) * 1000);
+  return dmy(t) + " " + hhmmss(t);
 }
 function rowHTML(a){
     const i = ASSETS.indexOf(a);
@@ -3530,8 +3531,9 @@ function rowHTML(a){
       '<label class="rchk" title="'+(fol?"Stop following":"Follow on map")+'"><input type="checkbox" data-fol="'+i+'"'+(fol?" checked":"")+(noFollow?" disabled":"")+' aria-label="Follow '+esc(a.n)+' on map"></label>'+
       '<button class="row'+(st.sel===a?" on":"")+(a.alarm && !tint.hl?" alarm":"")+(tint.c?" tint":"")+'" data-idx="'+i+'"'+(tint.c ? ' style="--rt:'+tint.c+'"' : '')+(tint.hl ? ' title="Highlighted by the alert rule: '+esc(tint.hl)+'"' : '')+'>'+
       '<span class="tile">'+assetIco(a)+'<span class="st" style="'+dot+'"></span></span>'+
-      '<span style="min-width:0"><span class="nm">'+esc(a.n)+'</span>'+
-      '<span class="sub">'+(isExpired(a) ? '<span class="xtag">Expired</span>' : '')+(fol ? '<span class="xtag fol">Following</span>' : '')+esc(rowLine(a))+'</span></span>'+
+      /* tags sit on the name line (the name shortens first), so the second line always shows in full */
+      '<span style="min-width:0"><span class="nm"><span class="nmt">'+esc(a.n)+'</span>'+(isExpired(a) ? '<span class="xtag">Expired</span>' : '')+(fol ? '<span class="xtag fol">Following</span>' : '')+'</span>'+
+      '<span class="sub">'+esc(rowLine(a))+'</span></span>'+
       /* right side on two lines, like the name side: "62 km/h", then the state icons */
       '<span class="rt"><span class="rl"><span class="rv">'+esc(String(rv))+'</span>'+(pend ? '' : ' <span class="rk">'+rk+'</span>')+'</span>'+
         (pend ? '<span class="rk">'+rk+'</span>' : stateIcons(a))+'</span>'+
@@ -8731,7 +8733,6 @@ function render(){
   if(st.menu) renderDrawer();
   if(live){
     $("#view-live").classList.toggle("list-min", !st.listOpen);
-    $("#view-live").classList.toggle("lwide", st.ltab !== "vehicles");
     renderLeft(); renderRail(); renderDetail(); renderMap(); renderTripBanner(); renderGraph();
     clearTimeout(st._gt); st._gt = setTimeout(drawGraph, 240);   /* graph width changes as cards animate */
   } else { stopPlay(); if(adm) renderAdmin(); else renderReports(); }
