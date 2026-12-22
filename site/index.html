@@ -301,6 +301,37 @@ button{background:none;border:0;cursor:pointer;padding:0}
   box-shadow:var(--e-raised);
 }
 .maptools{bottom:calc(var(--gh) + var(--gap));right:calc(var(--rw) + var(--gap));display:flex;flex-direction:column;overflow:hidden}
+/* map toolbar: groups of square buttons, top-left of the map */
+.mapbar{top:var(--gap);left:calc(var(--lw) + var(--gap));display:flex;flex-direction:column;gap:6px;max-height:calc(100% - var(--gh) - var(--gap) * 2);overflow-y:auto;overflow-x:hidden;scrollbar-width:none;background:none;border:0;box-shadow:none;padding:0}
+.mapbar::-webkit-scrollbar{display:none}
+.mb-g{display:flex;flex-direction:column;background:var(--n0);border:1px solid var(--n30);border-radius:var(--rx-ctl);box-shadow:var(--e-float);overflow:hidden;flex:none}
+.mb{width:30px;height:28px;display:grid;place-items:center;color:var(--n80)}
+.mb + .mb{border-top:1px solid var(--n10)}
+.mb svg{width:15px;height:15px}
+.mb:hover:not(:disabled){background:var(--n5);color:var(--n100)}
+.mb.off{color:var(--n40)}
+.mb:disabled{cursor:not-allowed;color:var(--n30)}
+.histbar{top:var(--gap);left:calc(var(--lw) + var(--gap) + 44px);display:flex;align-items:center;gap:8px;padding:3px 3px 3px 10px}
+.histbar[hidden]{display:none}
+.hb-t{font-size:11.5px;font-weight:600;color:var(--n70);white-space:nowrap}
+.histbar .mb-g{flex-direction:row;box-shadow:none}
+.histbar .mb + .mb{border-top:0;border-left:1px solid var(--n10)}
+.mb-h .mb:not(.off):not(:disabled){color:var(--a60)}
+.clu:hover circle:nth-child(3){fill:#0B7F59}
+/* image gallery */
+#igsheet.ig-sheet{width:min(980px,100%);max-width:none;height:min(640px,88vh)}
+.ig-body{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr)}
+.ig-left{display:flex;flex-direction:column;min-height:0;border-right:1px solid var(--n20)}
+.ig-filt{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3);padding:var(--s4);border-bottom:1px solid var(--n20)}
+.ig-filt .rp-f:nth-child(3),.ig-filt .rp-f:nth-child(4){grid-column:1 / -1}
+.ig-acts{grid-column:1 / -1;display:flex;justify-content:flex-end;gap:var(--s2)}
+.ig-table{flex:1;min-height:0;border:0;border-radius:0}
+.ig-table tbody tr{cursor:pointer}
+.ig-prev{display:grid;place-items:center;padding:var(--s4);background:var(--n5);min-height:0;overflow:auto}
+.ig-prev img{max-width:100%;max-height:100%;border-radius:var(--rx-ctl);cursor:zoom-in;box-shadow:var(--e-float)}
+.ig-prev.big img{max-width:none;max-height:none;width:160%;cursor:zoom-out}
+.ig-foot{justify-content:space-between}
+.ig-foot .pg-nav{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--n70)}
 .maptools button{width:30px;height:30px;display:grid;place-items:center;color:var(--n80)}
 .cm-sched{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1.3fr);gap:var(--s2) var(--s3);padding:var(--s4);border-radius:var(--rx-row);background:var(--n5);border:1px solid var(--n20)}
 .cm-sched .f{margin:0}
@@ -347,7 +378,7 @@ button{background:none;border:0;cursor:pointer;padding:0}
   border-radius:var(--rx-tag);background:rgba(255,255,255,.88);color:var(--n60);font-size:11px;
 }
 /* "Following …" pill, top-left of the map */
-.followpill{top:var(--gap);left:calc(var(--lw) + var(--gap));display:flex;align-items:center;gap:var(--s3);padding:5px 5px 5px var(--s4);font-size:12px;font-weight:500;color:var(--n80)}
+.followpill{top:var(--gap);left:calc(var(--lw) + var(--gap) + 44px);display:flex;align-items:center;gap:var(--s3);padding:5px 5px 5px var(--s4);font-size:12px;font-weight:500;color:var(--n80)}
 .followpill[hidden]{display:none}
 .followpill i{width:7px;height:7px;border-radius:50%;background:var(--g50);box-shadow:0 0 0 3px var(--g10)}
 .followpill button{padding:4px 10px;border-radius:var(--rx-tag);background:var(--n10);font-size:11.5px;font-weight:500}
@@ -536,6 +567,94 @@ button{background:none;border:0;cursor:pointer;padding:0}
 .rbtn.on{background:var(--n0);color:var(--n100);font-weight:500;box-shadow:0 1px 2px rgba(16,22,27,.10)}
 
 .tablewrap{border:1px solid var(--n30);border-radius:var(--rx-panel);overflow:hidden;background:var(--n0)}
+/* reports: tabs, the two lists, Report properties, viewer */
+.rp-top{display:flex;align-items:flex-end;gap:var(--s6);margin-bottom:var(--s4);border-bottom:1px solid var(--n30)}
+.rp-top h2{margin:0 0 9px;font-size:19px;font-weight:600;letter-spacing:-.018em}
+.rp-tabs{display:flex;gap:var(--s5)}
+.rp-tabs button{padding:8px 2px 9px;font-size:13px;color:var(--n70);border-bottom:2px solid transparent;margin-bottom:-1px}
+.rp-tabs button.on{color:var(--n100);font-weight:600;border-bottom-color:var(--n100)}
+.rp-card{background:var(--n0);border:1px solid var(--n30);border-radius:var(--rx-panel);overflow:hidden}
+.rp-bar{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);padding:var(--s3) var(--s4);border-bottom:1px solid var(--n20)}
+.rp-bar .search{flex:0 1 420px}
+.rp-tools{display:flex;align-items:center;gap:4px;flex:none}
+.rp-tools .ib{width:32px;height:32px;border:1px solid var(--n30);border-radius:var(--rx-ctl);background:var(--n0)}
+.rp-tools .ib:disabled{opacity:.45}
+.rp-tools .ib.pri{background:var(--a50);border-color:var(--a50);color:var(--n0)}
+.rp-table{border:0;border-radius:0}
+.rp-table th.c,.rp-table td.c{text-align:center}
+.rp-table th.c .sortb{margin:0 auto}
+.rp-table td.acts{text-align:center}
+.rp-table td.acts .ib{width:28px;height:28px}
+.rp-none{text-align:center;padding:var(--s7) !important}
+.rp-yn{display:inline-grid;place-items:center}
+.rp-yn svg{width:13px;height:13px}
+.rp-yn.y{color:var(--g60)}
+.rp-yn.n{color:var(--r50)}
+.rp-foot{display:flex;align-items:center;justify-content:space-between;gap:var(--s4);padding:var(--s2) var(--s4);border-top:1px solid var(--n20);flex-wrap:wrap}
+.rp-foot .pg-view{font-size:12px;color:var(--n60)}
+#rpsheet.rp-sheet{width:min(940px,100%);max-width:none}
+.rp-form{padding:var(--s4) var(--s5) var(--s5)}
+.rp-sec{margin-bottom:var(--s5)}
+.rp-sec:last-child{margin-bottom:0}
+.rp-sec h3{margin:0 0 var(--s3);padding-bottom:6px;border-bottom:1px solid var(--n20);font-size:11px;font-weight:600;letter-spacing:.03em;text-transform:uppercase;color:var(--n60)}
+.rp-row{display:grid;gap:var(--s3) var(--s4)}
+.rp-row + .rp-row,.rp-cks + .rp-row{margin-top:var(--s3)}
+.rp-row.r-top{grid-template-columns:minmax(0,1.2fr) minmax(0,1.2fr) minmax(0,.6fr)}
+.rp-row.r-5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.rp-row.r-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.rp-row.r-sched{grid-template-columns:1fr}
+.rp-row.r-time{grid-template-columns:1fr}
+.rp-two{display:grid;grid-template-columns:1fr 1fr;gap:var(--s6)}
+.rp-f{display:flex;flex-direction:column;gap:5px;min-width:0}
+.rp-f > label{font-size:12px;font-weight:500;color:var(--n70)}
+.rp-f > label small{font-weight:400;color:var(--n50)}
+.rp-cks{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s5)}
+.rp-ck{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;color:var(--n90);cursor:pointer}
+.rp-ck input{width:16px;height:16px;margin:0;accent-color:var(--a50)}
+.rp-ck.off{color:var(--n50);cursor:not-allowed}
+.rp-f.err .rp-dd-t{border-color:var(--r50)}
+/* the same field look as the other forms (.f) */
+.rp-f input:not([type=checkbox]),.rp-f select{width:100%;height:32px;padding:0 10px;border-radius:var(--rx-ctl);border:1px solid var(--n40);background:var(--n0);font-size:12.5px;color:var(--n100)}
+.rp-f input::placeholder{color:var(--n50)}
+.rp-f input:focus,.rp-f select:focus{outline:none;border-color:var(--n90);box-shadow:0 0 0 3px var(--n20)}
+.rp-f input:disabled,.rp-f select:disabled{background:var(--n5);color:var(--n50)}
+.rp-f .plk-q{position:relative;border-bottom:1px solid var(--n20)}
+.rp-f .plk-q svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);width:13px;height:13px;color:var(--n60)}
+.rp-f .plk-q input{height:32px;border:0;border-radius:0;padding:0 10px 0 30px;background:var(--n5);box-shadow:none}
+.rp-f .plk-q input:focus{box-shadow:none;background:var(--n0)}
+.rp-f.err input,.rp-f.err select{border-color:var(--r50)}
+.rp-f .msg{display:block;font-size:11.5px;color:var(--r60);margin-top:3px}
+/* picker dropdowns */
+.rp-dd-t{width:100%;height:32px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 10px;border:1px solid var(--n40);border-radius:var(--rx-ctl);background:var(--n0);font-size:12.5px;color:var(--n60);text-align:left}
+.rp-dd-t.has{color:var(--n100)}
+.rp-dd-t span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rp-dd-t svg{width:14px;height:14px;flex:none;color:var(--n60);transform:rotate(90deg)}
+.rp-dd-t[aria-expanded="true"]{border-color:var(--n90);box-shadow:0 0 0 3px var(--n20)}
+.rp-dd-t:disabled{background:var(--n5);color:var(--n50);cursor:not-allowed}
+.rp-ddp{position:fixed;z-index:80;display:flex;flex-direction:column;background:var(--n0);border:1px solid var(--n30);border-radius:var(--rx-ctl);box-shadow:var(--e-overlay);overflow:hidden}
+.rp-ddq{position:relative;flex:none;border-bottom:1px solid var(--n20)}
+.rp-ddq svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);width:13px;height:13px;color:var(--n60)}
+.rp-ddq input{width:100%;height:32px;border:0;padding:0 10px 0 30px;font-size:12.5px;background:var(--n5);outline:none}
+.rp-dds{overflow:auto;min-height:0;padding:2px 0}
+.rp-ddr{display:flex;align-items:center;gap:8px;padding:5px 10px;font-size:12.5px;cursor:pointer;min-width:0}
+.rp-ddr span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rp-ddr input{width:15px;height:15px;margin:0;flex:none;accent-color:var(--a50)}
+.rp-ddr.str{background:var(--n5)}
+.rp-ddr:hover{background:var(--a10)}
+.rp-ddr.gh{font-weight:600;color:var(--n80)}
+.rp-ddr.sa{color:var(--n70)}
+.rp-ddr:not(.gh):not(.sa){padding-left:28px}
+.rp-dde{padding:12px;font-size:12px;color:var(--n60);text-align:center}
+.rp-hm{display:inline-flex;align-items:center;gap:4px}
+.rp-f .rp-hm select{width:64px;padding:0 6px}
+.rp-hm b{font-weight:500;color:var(--n60)}
+.rp-dt{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.rp-f .rp-dt input[type=date]{width:150px}
+#rvsheet.rv-sheet{width:min(1100px,100%);max-width:none;height:min(780px,90vh)}
+.rv-sheet .sheet-head .btn{gap:6px}
+.rv-body{overflow:auto}
+@media (max-width:980px){ .rp-row.r-5{grid-template-columns:repeat(3,minmax(0,1fr))} }
+@media (max-width:760px){ .rp-two,.rp-row.r-top,.rp-row.r-4{grid-template-columns:1fr} .rp-row.r-5{grid-template-columns:1fr 1fr} }
 table{width:100%;border-collapse:collapse;font-size:12.5px}
 th,td{padding:10px var(--s5);text-align:left;white-space:nowrap}
 th{font-size:11px;font-weight:500;color:var(--n60);background:var(--n5);border-bottom:1px solid var(--n30)}
@@ -1943,9 +2062,24 @@ input.pk-open{border-color:var(--n90) !important;box-shadow:0 0 0 3px var(--n20)
 .dk-card h3 svg{width:13px;height:13px;color:var(--n50)}
 .dk-card dl{margin:0;display:flex;flex-direction:column}
 .dk-card .dk-kv{border:0;min-height:0;padding:4px 0;font-size:12px}
-.dk-cloc{flex-basis:272px;padding:0;border:0}
-.dk-cloc .dp-loc{height:100%;display:flex;flex-direction:column}
-.dk-cloc .dp-loc-f{margin-top:auto}
+/* Location card: labelled rows, the same 26px rhythm as the grid */
+.dk-cloc{flex:0 0 336px}
+.dk-cloc h3{min-height:26px;margin-bottom:2px}
+.dk-cloc .lc-acts{margin-left:auto;display:flex;gap:4px}
+.dk-cloc .lbtn,.dk-cloc .lbtn.cp{display:grid;width:26px;height:26px}
+.dk-cloc .lbtn svg{width:13px;height:13px}
+.lc-rows{margin:0}
+.lc-r{display:grid;grid-template-columns:100px minmax(0,1fr);gap:var(--s3);align-items:center;min-height:26px;font-size:12px}
+.lc-r dt{color:var(--n60);white-space:nowrap}
+.lc-r dd{margin:0;min-width:0;font-weight:500;color:var(--n100);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lc-r dd:has(.lc-n){display:flex;align-items:baseline}
+.lc-r .lc-n{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lc-r dd small{flex:none;font-size:11px;font-weight:400;color:var(--n60);margin-left:6px}
+.lc-r dd .lnk{font-variant-numeric:tabular-nums}
+.lc-r.lc-ml{align-items:start;padding:5px 0}
+.lc-r.lc-ml dd{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.35}
+.lc-f{margin-top:auto;padding-top:var(--s2);display:flex;align-items:center;gap:5px;font-size:11px;color:var(--n60)}
+.lc-f svg{width:12px;height:12px}
 .dp-loc-cta{padding:0 var(--s4) var(--s3)}
 .dp-loc-cta .mapcta{margin:0;height:34px;gap:8px}
 .dk-casset{flex-basis:262px}
@@ -2239,7 +2373,7 @@ td.ev-none{white-space:normal;text-align:center;padding:var(--s6) var(--s4) !imp
 .plr .ib{width:26px;height:26px}
 .plr .ib svg{width:14px;height:14px}
 /* marker / route / zone properties on the map */
-.plpanel{top:var(--gap);left:calc(var(--lw) + var(--gap));width:304px;max-height:calc(100% - var(--gh) - var(--gap) * 2);display:flex;flex-direction:column;border-radius:var(--rx-card);box-shadow:var(--e-float);overflow:hidden}
+.plpanel{top:var(--gap);left:calc(var(--lw) + var(--gap) + 44px);width:304px;max-height:calc(100% - var(--gh) - var(--gap) * 2);display:flex;flex-direction:column;border-radius:var(--rx-card);box-shadow:var(--e-float);overflow:hidden}
 .plpanel[hidden]{display:none}
 .maparea.drawing .mapsvg{cursor:crosshair}
 .pp-h{flex:none;display:flex;align-items:center;gap:var(--s2);padding:var(--s2) var(--s3) var(--s2) var(--s4);border-bottom:1px solid var(--n20)}
@@ -2297,7 +2431,7 @@ td.ev-none{white-space:normal;text-align:center;padding:var(--s6) var(--s4) !imp
 .f .tailc input[type=color]{width:52px;flex:none;padding:2px 4px;cursor:pointer}
 .f .tailc input.mono{flex:1;text-transform:uppercase}
 /* windows opened from another window sit above it */
-#icmodal,#obmodal,#cfmodal{z-index:70}
+#icmodal,#obmodal,#cfmodal,#rvmodal{z-index:70}
 #cfmodal{z-index:75}
 .ic-sheet{width:min(560px,100%)}
 .ic-body{gap:var(--s3)}
@@ -2332,6 +2466,24 @@ td.ev-none{white-space:normal;text-align:center;padding:var(--s6) var(--s4) !imp
 .ob-none{text-align:center;padding:var(--s5) var(--s4) !important}
 .svc-x{color:var(--r60);font-weight:500}
 .ob-list td svg{width:14px;height:14px;color:var(--g60)}
+/* Edit asset → Cameras */
+.cam-tab{flex:none;display:flex;flex-direction:column;gap:var(--s3)}
+.cam-tab > *{flex:none}
+#aform .cam-tab > .fsec{margin-top:var(--s2)}
+#aform .cam-tab > .fsec:first-child{border-top:0;padding-top:0;margin-top:0}
+.cam-save{display:flex;align-items:center;justify-content:flex-end;gap:var(--s3);margin:0}
+.cam-ok{font-size:12px;color:var(--g60)}
+.cam-h{display:flex;align-items:center;justify-content:space-between;gap:var(--s3)}
+.cam-ch{display:flex;align-items:center;gap:4px;font-size:12px;font-weight:400;color:var(--n70);text-transform:none;letter-spacing:0}
+.cam-ch .btn{min-width:30px;justify-content:center;padding:0 8px}
+.cam-ch .btn svg{width:12px;height:12px}
+.cam-warn{color:#B2650C}
+.cam-sts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s3)}
+.cam-st{border:1px solid var(--n30);border-radius:var(--rx-card);padding:var(--s3) var(--s4);display:flex;flex-direction:column;gap:3px;min-width:0}
+.cam-st b{font-size:15px;font-weight:600;color:var(--n100)}
+.cam-st b.cam-okc{color:var(--g60)}
+.cam-st b.cam-warnc{color:#B2650C}
+.cam-st span{font-size:11.5px;color:var(--n60);line-height:1.4}
 .ob-list td.r svg{color:inherit}
 td.info-params{white-space:normal !important;word-break:break-word;font-size:11.5px;line-height:1.5}
 .cnum{display:flex;align-items:center;gap:8px}
@@ -2383,14 +2535,28 @@ td.info-params{white-space:normal !important;word-break:break-word;font-size:11.
 /* Follow (new window) page */
 body.follow-only .strip,body.follow-only #list,body.follow-only #detail,body.follow-only .ntf-toasts{display:none !important}
 body.follow-only .live{--lw:0px;--lpw:0px}
-.followinfo{top:calc(var(--gap) + 44px);left:var(--gap);width:300px;padding:var(--s3) var(--s4);box-shadow:var(--e-float);border-radius:var(--rx-card)}
+/* left: the Data | Value table; the map takes the rest */
+.followinfo{position:absolute;top:0;left:0;bottom:0;width:380px;overflow:auto;background:var(--n0);border-right:1px solid var(--n30);z-index:6}
 .followinfo[hidden]{display:none}
-.fi-h{display:flex;flex-direction:column;gap:2px;margin-bottom:var(--s2)}
-.fi-h b{font-size:13px}
-.fi-h span{font-size:11.5px;color:var(--n60)}
-.fi-t{width:100%;font-size:12px}
-.fi-t th{text-align:left;font-weight:500;color:var(--n60);padding:3px 8px 3px 0;white-space:nowrap;vertical-align:top}
-.fi-t td{padding:3px 0;color:var(--n90)}
+body.follow-only.fi-on #mapslot{position:absolute;top:0;right:0;bottom:0;left:380px}
+body.follow-only.fi-on .mapnote{left:396px}
+.fo-t{width:100%;border-collapse:collapse;font-size:12.5px}
+.fo-t th{position:sticky;top:0;background:var(--n5);text-align:left;font-weight:600;color:var(--n70);padding:9px 14px;border-bottom:1px solid var(--n30)}
+.fo-t td{padding:7px 14px;border-bottom:1px solid var(--n10);vertical-align:top;color:var(--n100)}
+.fo-t td:first-child{color:var(--n60);width:42%}
+.fo-t .fo-sec td{background:var(--n5);text-align:center;font-weight:600;color:var(--n70);padding:8px 14px;width:auto}
+.fo-t td small{font-size:11px;color:var(--n60);margin-left:2px}
+.fo-wait{text-align:center;padding:14px !important}
+.followctl{top:var(--gap);right:var(--gap);display:flex;align-items:center;gap:var(--s3);padding:6px 10px;font-size:12.5px}
+.followctl[hidden]{display:none}
+.fo-ck{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.fo-ck input{accent-color:var(--a50);width:15px;height:15px;margin:0}
+.followctl select{height:30px;border:1px solid var(--n40);border-radius:var(--rx-ctl);padding:0 8px;font-size:12.5px;background:var(--n0)}
+.fo-name{font-weight:600;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* the Follow page has only zoom on the map, like the live product */
+body.follow-only #maplayer,body.follow-only #followpill,body.follow-only #histbar,body.follow-only .mb-g + .mb-g,body.follow-only .mb[data-mb="fit"]{display:none !important}
+body.follow-only .mapbar{left:var(--gap)}
+body.follow-only.fi-on .mapbar{left:calc(380px + var(--gap))}
 .fi-wait{margin:0;font-size:12.5px;color:var(--n60)}
 /* Object details: status dropdown, actions column, First / Prev / Page / Next / Last */
 .od-f{flex:0 0 auto;width:auto;min-width:150px}
@@ -2448,6 +2614,22 @@ td.sh-none{text-align:center;padding:var(--s6) var(--s4) !important;white-space:
 
 <svg class="sr" aria-hidden="true">
 <symbol id="i-chip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9.5 2.5V6M14.5 2.5V6M9.5 18v3.5M14.5 18v3.5M2.5 9.5H6M2.5 14.5H6M18 9.5h3.5M18 14.5h3.5"/></symbol>
+<symbol id="i-mb-arrow" viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 3.5 3.8 10.6l7 2.6 2.6 7Z"/></symbol>
+<symbol id="i-mb-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 6V4.5h14V6M12 4.5v15M9 19.5h6"/></symbol>
+<symbol id="i-mb-road" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 3 4 21M15.5 3 20 21M12 4v2.5M12 10.5v3M12 17.5V20"/></symbol>
+<symbol id="i-mb-traffic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2.5" width="8" height="19" rx="3"/><circle cx="12" cy="7" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="17" r="1.5"/><path d="M8 6.5H5.5M8 11.5H5.5M16 6.5h2.5M16 11.5h2.5"/></symbol>
+<symbol id="i-mb-kml" viewBox="0 0 24 24" fill="currentColor"><text x="12" y="15.6" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="9.6" font-weight="700" letter-spacing="-.3">KML</text></symbol>
+<symbol id="i-mb-cluster" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="2.6" fill="currentColor"/><circle cx="12" cy="4" r="1.7" fill="currentColor"/><circle cx="19" cy="15.5" r="1.7" fill="currentColor"/><circle cx="5" cy="15.5" r="1.7" fill="currentColor"/><circle cx="18" cy="6" r="1.4" fill="currentColor"/><circle cx="6" cy="6" r="1.4" fill="currentColor"/><path d="M12 6v3.2M17.5 14.6 14.3 13M6.5 14.6 9.7 13"/></symbol>
+<symbol id="i-mb-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5a2 2 0 0 1 2-2h2.2L9.2 4h5.6l1.5 2.5h2.2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2Z"/><circle cx="12" cy="13" r="3.4"/></symbol>
+<symbol id="i-mb-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5M4 4l5.5 5.5M20 4l-5.5 5.5M4 20l5.5-5.5M20 20l-5.5-5.5"/></symbol>
+<symbol id="i-mb-ruler" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V4h5v11h11v5Z"/><path d="M4 8h2M4 12h3M4 16h2M13 20v-2M17 20v-3"/></symbol>
+<symbol id="i-mb-measure" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.5" r="1.8"/><path d="M11 6.2 5.5 20M13 6.2 18.5 20M8 13.5h8"/></symbol>
+<symbol id="i-mb-print" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8V3.5h10V8"/><rect x="3.5" y="8" width="17" height="8.5" rx="2"/><path d="M7 13.5h10v7H7Z"/></symbol>
+<symbol id="i-mb-snap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3.5v8a7 7 0 0 0 14 0v-8h-4.5v8a2.5 2.5 0 0 1-5 0v-8Z"/><path d="M5 7.5h4.5M14.5 7.5H19"/></symbol>
+<symbol id="i-mb-arrows" viewBox="0 0 24 24" fill="currentColor"><path d="M6 3.5 10.5 12 6 9.8 1.5 12Z" transform="translate(1 3)"/><path d="M6 3.5 10.5 12 6 9.8 1.5 12Z" transform="translate(11 6)"/></symbol>
+<symbol id="i-mb-points" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3.5 18 9 11l5 3 6.5-8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="3.5" cy="18" r="1.9" fill="#fff"/><circle cx="9" cy="11" r="1.9" fill="#fff"/><circle cx="14" cy="14" r="1.9" fill="#fff"/><circle cx="20.5" cy="6" r="1.9" fill="#fff"/></symbol>
+<symbol id="i-mb-parking" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 21.5 5 15.5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v10.5Z"/><path d="M10 15V7h2.6a2.4 2.4 0 0 1 0 4.8H10" stroke-linecap="round"/></symbol>
+<symbol id="i-mb-event" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M12 21.5 5 15.5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v10.5Z"/><path d="M14.5 7h-4.5v8h4.5M10 11h3.5"/></symbol>
 <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
 <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6h.01"/></symbol>
 <symbol id="i-gauge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.6 17.5a8.5 8.5 0 1 1 14.8 0"/><path d="m12 13.5 3.6-3.6"/><circle cx="12" cy="13.5" r="1.3" fill="currentColor" stroke="none"/></symbol>
@@ -2636,7 +2818,7 @@ td.sh-none{text-align:center;padding:var(--s6) var(--s4) !important;white-space:
         <p class="lg-regmsg" id="lg-regmsg" role="status"></p>
         <div class="lg-regacts"><button type="button" class="btn btn-quiet" data-lg="back">Back to sign in</button><button type="button" class="btn btn-primary" data-lg="create">Create account</button></div>
       </div>
-      <p class="login-foot">Demo build r45 — any credentials will work.</p>
+      <p class="login-foot">Demo build r48 — any credentials will work.</p>
     </div>
   </div>
 </section>
@@ -2702,7 +2884,8 @@ td.sh-none{text-align:center;padding:var(--s6) var(--s4) !important;white-space:
       <div id="mapslot"></div>
       <div class="mapctl followpill" id="followpill" hidden></div>
       <!-- Follow (new window) page: what the followed asset last sent -->
-      <div class="mapctl followinfo" id="followinfo" hidden></div>
+      <div class="followinfo" id="followinfo" hidden></div>
+      <div class="mapctl followctl" id="followctl" hidden></div>
       <!-- basemap picker, top-right of the map (live map and Follow page). PLACEHOLDER — switches nothing until the map SDK is wired -->
       <div class="mapctl maplayer" id="maplayer">
         <select id="fl-layer" aria-label="Map layer" title="Map layer">
@@ -2712,13 +2895,9 @@ td.sh-none{text-align:center;padding:var(--s6) var(--s4) !important;white-space:
       </div>
       <!-- marker / route / zone properties while adding or editing one: clicks on the map add its points -->
       <div class="mapctl plpanel" id="plpanel" role="dialog" aria-label="Place properties" hidden></div>
-      <div class="mapctl maptools">
-        <button aria-label="Map layers" title="Map layers" id="layersbtn" aria-haspopup="true" aria-expanded="false"><svg><use href="#i-layers"/></svg></button>
-        <button aria-label="Zoom in" title="Zoom in" id="zin"><svg><use href="#i-plus"/></svg></button>
-        <button aria-label="Zoom out" title="Zoom out" id="zout"><svg><use href="#i-minus"/></svg></button>
-        <button aria-label="Fit all assets" title="Fit all assets" id="recentre"><svg><use href="#i-locate"/></svg></button>
-      </div>
-      <div class="mapctl layerpop" id="layerpop" role="dialog" aria-label="Map layers" hidden></div>
+      <!-- map toolbar: renderMapBar() -->
+      <div class="mapctl mapbar" id="mapbar" role="toolbar" aria-label="Map tools" aria-orientation="vertical"></div>
+      <div class="mapctl histbar" id="histbar" role="toolbar" aria-label="History route" hidden></div>
       <div class="mapnote">Schematic basemap — map SDK not wired yet</div>
       <div class="mapctl tripbanner" id="tripbanner" hidden></div>
     </div>
@@ -2841,6 +3020,18 @@ td.sh-none{text-align:center;padding:var(--s6) var(--s4) !important;white-space:
 <!-- SENSOR / SERVICE / CUSTOM FIELD / VIRTUAL ACC PROPERTIES (Edit asset): renderOb() -->
 <div class="modal" id="obmodal" role="dialog" aria-modal="true" aria-labelledby="obhead">
   <div class="sheet form ob-sheet" id="obsheet"></div>
+</div>
+<!-- REPORT PROPERTIES (Reports → Add / Edit): renderRpForm() -->
+<div class="modal" id="rpmodal" role="dialog" aria-modal="true" aria-labelledby="rphead">
+  <div class="sheet form rp-sheet" id="rpsheet"></div>
+</div>
+<!-- GENERATED REPORT viewer: rpView() -->
+<div class="modal" id="rvmodal" role="dialog" aria-modal="true" aria-labelledby="rvhead">
+  <div class="sheet rv-sheet" id="rvsheet"></div>
+</div>
+<!-- IMAGE GALLERY (map toolbar → camera): renderIg() -->
+<div class="modal" id="igmodal" role="dialog" aria-modal="true" aria-labelledby="ighead">
+  <div class="sheet ig-sheet" id="igsheet"></div>
 </div>
 <!-- YES / CANCEL: confirmBox() -->
 <div class="modal" id="cfmodal" role="alertdialog" aria-modal="true" aria-labelledby="cfhead">
@@ -3326,7 +3517,7 @@ function tripPath(a, i, col, wd){
     'stroke="'+PREFS.routeCol+'" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/>'+ dots +
     '<circle cx="'+sx.toFixed(1)+'" cy="'+sy.toFixed(1)+'" r="6" fill="#FFFFFF" stroke="'+PREFS.routeCol+'" stroke-width="2.6"/>';
 }
-/* KML layers switched on in Settings → KML layers (or the map's Layers button).
+/* KML layers switched on in Settings → KML layers (the map toolbar's KML button hides them all).
    The real build parses the uploaded file; the demo draws fixed shapes. */
 const KML_COL = ["#5B6CFF","#0E8FA8","#B5568B","#7A8A1F"];
 function kmlShapes(){
@@ -3372,32 +3563,190 @@ function mapView(){
   return clamp(c[0] - w/2, 0, VW - w).toFixed(1)+' '+clamp(c[1] - h/2, 0, VH - h).toFixed(1)+' '+w.toFixed(1)+' '+h.toFixed(1);
 }
 function saveMapView(){ try{ localStorage.setItem("fleet.mapview", JSON.stringify({z:st.zoom, c:st.zc})); }catch(e){} }
-function renderLayers(){
-  const p = $("#layerpop");
-  p.innerHTML = '<div class="lp-h">KML layers</div>'+
-    (KMLS.length ? KMLS.map((k, i)=>'<label class="lp-i"><input type="checkbox" data-kmlon="'+i+'"'+(k.active ? " checked" : "")+'>'+
-      '<span style="min-width:0">'+esc(k.name)+(k.desc ? '<small>'+esc(k.desc)+'</small>' : '')+'</span>'+
-      '<span class="lp-sw" style="background:'+KML_COL[i % KML_COL.length]+';opacity:.75"></span></label>').join("")
-      : '<div class="lp-none">No layers yet. Upload a KML file to show zones or routes.</div>')+
-    '<div class="lp-foot"><button class="lnk" data-lp="manage">Manage KML layers</button></div>';
+/* ================= map toolbar (as the live product, top-left of the map) =================
+   Zoom · what is drawn (assets, names, markers, routes, zones, traffic, KML, clustering) ·
+   image gallery, street view · fullscreen, ruler, measure · print.
+   While History → Show is on, a second bar: route line, snap to road, arrows, data points,
+   parking, events, close. Placeholders (greyed) are the ones the live product has not wired either. */
+st.mo = {assets:true, labels:true, markers:true, routes:true, zones:true, traffic:false, kml:true, cluster:true};
+st.ho = {line:true, snap:false, arrows:false, points:false, parking:false, events:false};
+function renderMapBar(){
+  const M = st.mo, H = st.ho;
+  const b = (k, icon, title, o) => { o = o || {};
+    return '<button class="mb'+(o.off ? " off" : "")+'" data-mb="'+k+'" title="'+esc(title)+'" aria-label="'+esc(title)+'"'+
+      (o.dis ? ' disabled' : '')+(o.press != null ? ' aria-pressed="'+o.press+'"' : '')+'>'+ico(icon)+'</button>'; };
+  const fs = !!document.fullscreenElement;
+  let h = '<div class="mb-g">'+b("zin", "i-plus", "Zoom in")+b("zout", "i-minus", "Zoom out")+b("fit", "i-locate", "Fit all assets")+'</div>'+
+    '<div class="mb-g">'+
+      b("assets", "i-mb-arrow", M.assets ? "Assets on map — hide all asset markers" : "Assets on map — show all asset markers", {off:!M.assets, press:M.assets})+
+      b("labels", "i-mb-text", !M.assets ? "Asset names — turn on assets (arrow above) first" : M.labels ? "Asset names — hide names on map" : "Asset names — show names on map",
+        {off:!M.assets || !M.labels, dis:!M.assets, press:M.labels})+
+      b("markers", "i-shield", M.markers ? "Markers — hide place markers on map" : "Markers — show place markers on map", {off:!M.markers, press:M.markers})+
+      b("routes", "i-mb-road", M.routes ? "Routes — hide saved routes on map" : "Routes — show saved routes on map", {off:!M.routes, press:M.routes})+
+      b("zones", "i-zone", M.zones ? "Zones — hide saved zones on map" : "Zones — show saved zones on map", {off:!M.zones, press:M.zones})+
+      b("traffic", "i-mb-traffic", "Traffic — needs a live traffic provider (not set up yet)", {off:true, dis:true})+
+      b("kml", "i-mb-kml", M.kml ? "KML — hide KML layers from map" : "KML — show KML layers on map", {off:!M.kml, press:M.kml})+
+      b("cluster", "i-mb-cluster", M.cluster ? "Clustering — show each asset separately (no grouping)" : "Clustering — group nearby assets when zoomed out", {off:!M.cluster, press:M.cluster})+
+      b("gallery", "i-mb-camera", "Image gallery")+
+      b("street", "i-person", "Street View — not on the map yet; open it from an asset's ⋯ menu", {off:true, dis:true})+'</div>'+
+    '<div class="mb-g">'+b("full", "i-mb-expand", fs ? "Exit fullscreen map" : "Fullscreen map", {press:fs})+
+      b("ruler", "i-mb-ruler", "Distance ruler (planned)", {off:true, dis:true})+b("measure", "i-mb-measure", "Measure area (planned)", {off:true, dis:true})+'</div>'+
+    '<div class="mb-g">'+b("print", "i-mb-print", "Print")+'</div>';
+  /* History route bar: across the top of the map, so the column stays short */
+  let hb = "";
+  if(st.hShown && st.hA){
+    const ev = st.hRows.some(r => r.kind === "event");
+    hb = '<span class="hb-t">History route</span><div class="mb-g mb-h" role="group" aria-label="History route">'+
+      b("h-line", "i-route", H.line ? "Hide route line" : "Show route line", {off:!H.line, press:H.line})+
+      b("h-snap", "i-mb-snap", H.snap ? "Show original GPS route" : "Snap route to road", {off:!H.snap, press:H.snap})+
+      b("h-arrows", "i-mb-arrows", H.arrows ? "Hide direction arrows on route" : "Show direction arrows on route", {off:!H.arrows, press:H.arrows})+
+      b("h-points", "i-mb-points", H.points ? "Hide GPS data points" : "Show GPS data points on route", {off:!H.points, press:H.points})+
+      b("h-parking", "i-mb-parking", H.parking ? "Hide parking (P) markers" : "Show parking / stop markers (P)", {off:!H.parking, press:H.parking})+
+      b("h-events", "i-mb-event", !ev ? "No events with a position in this period" : H.events ? "Hide event markers on map" : "Show event markers on map (E)", {off:!ev || !H.events, dis:!ev, press:H.events})+
+      b("h-close", "i-eraser", "Close history on map — same as History → Hide")+'</div>';
+  }
+  $("#mapbar").innerHTML = h;
+  const hbar = $("#histbar"); hbar.innerHTML = hb; hbar.hidden = !hb;
 }
-function toggleLayers(open){
-  const p = $("#layerpop"), b = $("#layersbtn");
-  if(open === undefined) open = p.hidden;
-  if(open) renderLayers();
-  p.hidden = !open; b.classList.toggle("on", open); b.setAttribute("aria-expanded", String(open));
+function mapBarClick(k){
+  const M = st.mo, H = st.ho;
+  if(k === "zin"){ if(st.followAll){ st.followAll = false; renderLeft(); }
+    if(!st.zc) st.zc = st.sel && st.sel.s !== "pending" ? [px(st.sel), py(st.sel)] : [VW/2, VH/2];
+    st.zoom = Math.min(4, +(st.zoom * 1.5).toFixed(3)); saveMapView(); renderMap(); return; }
+  if(k === "zout"){ if(st.followAll){ st.followAll = false; renderLeft(); }
+    st.zoom = Math.max(1, +(st.zoom / 1.5).toFixed(3)); if(st.zoom < 1.01) st.zoom = 1; saveMapView(); renderMap(); return; }
+  if(k === "fit"){ st.follow = null; st.followAll = false; PL.focus = null; st.zoom = 1; st.zc = null; saveMapView(); render(); toast("Map fitted to all assets"); return; }
+  if(k in M){ M[k] = !M[k]; renderMap(); renderMapBar(); return; }
+  if(k === "gallery"){ igOpen(); return; }
+  if(k === "full"){ const m = $("#maparea"); if(document.fullscreenElement) document.exitFullscreen && document.exitFullscreen(); else if(m.requestFullscreen) m.requestFullscreen().catch(()=>toast("Fullscreen isn't available here")); return; }
+  if(k === "print"){ window.print(); return; }
+  if(k === "h-close"){ histHide(); return; }
+  if(k === "h-snap"){ H.snap = !H.snap; renderMapBar(); toast(H.snap ? "Snapped to road · the prototype keeps the GPS line (the routing service does this)" : "Showing the original GPS route"); return; }
+  const hk = k.replace("h-", "");
+  if(hk in H){ H[hk] = !H[hk]; renderMap(); renderMapBar(); }
 }
+/* history extras: arrows, data points, P and E markers on the shown route (sized in screen px) */
+function histExtras(){
+  if(!st.hShown || !st.hA) return "";
+  const a = st.hA, H = st.ho, k = 1 / mapScale() / svgScale(), keys = [...new Set(st.hKeys)];
+  let g = "";
+  if(H.arrows) keys.forEach(key => { const pts = tripPts(a, key); if(!pts) return;
+    [.15, .35, .55, .75, .92].forEach(f => { const p = alongPath(pts, f);
+      g += '<path d="M0 -6.5 L5.5 5 L0 2.5 L-5.5 5Z" fill="#FFFFFF" stroke="#10161B" stroke-width="1.4" stroke-linejoin="round" transform="translate('+p.x.toFixed(1)+' '+p.y.toFixed(1)+') rotate('+p.ang.toFixed(0)+') scale('+k.toFixed(4)+')"/>'; }); });
+  if(H.points) keys.forEach(key => { const pts = tripPts(a, key); if(!pts) return;
+    for(let f = 0; f <= 1.0001; f += .05){ const p = alongPath(pts, f);
+      g += '<circle cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="'+(3 * k).toFixed(3)+'" fill="#FFFFFF" stroke="#10161B" stroke-width="'+(1.2 * k).toFixed(3)+'"/>'; } });
+  /* a stop or an event sits where the asset set off again: the start of the next drive (else the last one) */
+  const at = i => { const R = st.hRows, nx = R.slice(i).find(r => r.kind === "drive" && r.key != null), pv = R.slice(0, i).reverse().find(r => r.kind === "drive" && r.key != null);
+    const d = nx || pv, pts = d && tripPts(a, d.key); return pts ? (nx ? {x:pts[0][0], y:pts[0][1]} : {x:pts[pts.length - 1][0], y:pts[pts.length - 1][1]}) : {x:px(a), y:py(a)}; };
+  const badge = (p, t, c, dx) => '<g transform="translate('+p.x.toFixed(1)+' '+p.y.toFixed(1)+') scale('+k.toFixed(4)+') translate('+(dx || 0)+' 0)"><path d="M0 0 L-8 -7 L-8 -20 Q-8 -22 -6 -22 L6 -22 Q8 -22 8 -20 L8 -7Z" fill="'+c+'" stroke="#FFFFFF" stroke-width="1.6"/>'+
+    '<text y="-10" text-anchor="middle" fill="#FFFFFF" style="font:700 10px Inter,sans-serif">'+t+'</text></g>';
+  st.hRows.forEach((r, i) => {
+    if(H.parking && r.kind === "parking") g += badge(at(i), "P", "#2F6FEB");
+    if(H.events && r.kind === "event") g += badge(at(i), "E", "#C8253A", 18);
+  });
+  return g ? '<g style="pointer-events:none">'+g+'</g>' : "";
+}
+/* how many screen px one map unit takes (the map drawing is scaled to fill the area) */
+const svgScale = () => { const m = $("#maparea"); return m && m.clientWidth ? Math.max(m.clientWidth / VW, m.clientHeight / VH) : 1; };
+/* asset name next to its marker: "Ravi — Creta (49 km/h)", sized in screen px */
+function assetLabel(a){
+  const k = 1 / mapScale() / svgScale(), r = 10 * svgScale(), t = a.n + " (" + fS(a.s === "moving" ? a.spd : 0) + " " + sU() + ")", w = t.length * 5.6 + 12;
+  return '<g transform="translate('+px(a).toFixed(1)+' '+py(a).toFixed(1)+') scale('+k.toFixed(4)+')" style="pointer-events:none">'+
+    '<rect x="'+(r + 3).toFixed(0)+'" y="-9" width="'+w.toFixed(0)+'" height="18" rx="3" fill="#FFFFFF" fill-opacity=".94" stroke="#C9D0D6" stroke-width="1"/>'+
+    '<text x="'+(r + 9).toFixed(0)+'" y="4" fill="#10161B" style="font:500 11px Inter,sans-serif">'+esc(t)+'</text></g>';
+}
+/* assets closer than ~26 px on screen join one bubble; click it to zoom in */
+function clusterAssets(list){
+  const R = 26 / mapScale(), out = [];
+  list.forEach(a => { const x = px(a), y = py(a), c = out.find(c => Math.hypot(c.x - x, c.y - y) < R);
+    if(c){ c.items.push(a); c.x = (c.x * (c.items.length - 1) + x) / c.items.length; c.y = (c.y * (c.items.length - 1) + y) / c.items.length; } else out.push({x:x, y:y, items:[a]}); });
+  return out;
+}
+const clusterBubble = c => { const k = 1 / mapScale() / svgScale(), n = c.items.length, r = n < 5 ? 13 : 16;
+  return '<g class="clu" data-clu="'+c.x.toFixed(1)+','+c.y.toFixed(1)+'" transform="translate('+c.x.toFixed(1)+' '+c.y.toFixed(1)+') scale('+k.toFixed(3)+')" style="cursor:zoom-in">'+
+    '<title>'+n+' assets: '+esc(c.items.map(a => a.n).join(", "))+' — click to zoom in</title>'+
+    '<circle r="'+(r + 4)+'" fill="#0E9F6E" opacity=".22"/><circle r="'+r+'" fill="#0E9F6E" stroke="#FFFFFF" stroke-width="2"/>'+
+    '<text y="4" text-anchor="middle" fill="#FFFFFF" style="font:700 11.5px Inter,sans-serif">'+n+'</text></g>'; };
+
+/* ---------------- image gallery (map toolbar → camera) ----------------
+   Images a camera on the tracker sent. Sample: a few snapshots for the assets with a camera */
+const IG = {obj:"", filter:"week", from:"", fromH:"00", fromM:"00", to:"", toH:"23", toM:"59", sel:new Set(), cur:null, page:1, big:false, list:null, shown:null};
+function igSeed(){
+  if(IG.list) return;
+  const cams = ["352094081234567", "352094082110043", "352094082129188"].map(i => ASSETS.find(a => a.imei === i)).filter(Boolean);
+  IG.list = []; let id = 0;
+  cams.forEach((a, j) => { for(let d = 0; d < 5; d++) for(let k = 0; k < 2; k++){
+    const m = 7 * 60 + ((j * 97 + d * 131 + k * 263) % 720), dt = isoDay(TODAY, d);
+    if(dt === TODAY && m > NOW_MIN) continue;
+    IG.list.push({id:++id, a:a, dt:dt, m:m, key:dt + "T" + fmtMin(m)}); } });
+  IG.list.sort((x, y)=> x.key < y.key ? 1 : -1);
+  Object.assign(IG, rpRange(IG.filter));
+}
+/* a dash-cam style snapshot, drawn (the real one is the JPEG the camera sent) */
+function igImg(x){
+  const t = x.dt + " " + fmtMin(x.m) + ":" + pad2((x.id * 17) % 60), sky = x.m < 7 * 60 || x.m > 18 * 60 ? "#1B2430" : "#6C8FB3";
+  const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400"><defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+sky+'"/><stop offset="1" stop-color="#C9D3DC"/></linearGradient></defs>'+
+    '<rect width="640" height="230" fill="url(#s)"/><rect y="230" width="640" height="170" fill="#4A4F55"/>'+
+    '<path d="M250 230 L390 230 L620 400 L20 400Z" fill="#3A3E43"/><path d="M318 240 L322 240 L330 280 L310 280Z M306 300 L334 300 L344 360 L296 360Z" fill="#E9E3C8"/>'+
+    '<rect x="'+(90 + x.id * 37 % 300)+'" y="196" width="70" height="40" rx="6" fill="#8A9199"/><rect x="'+(100 + x.id * 37 % 300)+'" y="204" width="50" height="14" rx="3" fill="#2C3E50"/>'+
+    '<rect x="0" y="360" width="640" height="40" fill="#000" fill-opacity=".55"/><text x="16" y="386" fill="#fff" font-family="monospace" font-size="18">'+esc(x.a.reg || x.a.imei)+'  '+t+'  '+fS(x.id * 13 % 60)+' km/h</text></svg>';
+  return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+}
+function igOpen(){ igSeed(); IG.shown = igFilter(); IG.sel.clear(); IG.cur = null; IG.page = 1; renderIg(); $("#igmodal").classList.add("on"); }
+const igClose = () => $("#igmodal").classList.remove("on");
+function igFilter(){
+  const lo = IG.from + "T" + IG.fromH + ":" + IG.fromM, hi = IG.to + "T" + IG.toH + ":" + IG.toM;
+  return IG.list.filter(x => (!IG.obj || x.a.imei === IG.obj) && x.key >= lo && x.key <= hi);
+}
+function renderIg(){
+  const per = 20, list = IG.shown, pages = Math.max(1, Math.ceil(list.length / per)); IG.page = clamp(IG.page, 1, pages);
+  const rows = list.slice((IG.page - 1) * per, IG.page * per), cust = IG.filter !== "custom", cur = IG.list.find(x => x.id === IG.cur);
+  const sel = (id, opts, v, dis, aria) => '<select id="'+id+'"'+(dis ? " disabled" : "")+(aria ? ' aria-label="'+aria+'"' : '')+'>'+opts.map(o=>'<option value="'+esc(o[0])+'"'+(String(v) === String(o[0]) ? " selected" : "")+'>'+esc(o[1])+'</option>').join("")+'</select>';
+  const tm = (p, lab) => '<div class="rp-f"><label>'+lab+'</label><span class="rp-dt"><input type="date" id="ig-'+p+'" value="'+IG[p]+'" max="'+TODAY+'"'+(cust ? " disabled" : "")+'>'+
+    '<span class="rp-hm">'+sel("ig-"+p+"H", HH.map(x=>[x,x]), IG[p+"H"], cust, lab + " hour")+'<b>:</b>'+sel("ig-"+p+"M", MM.map(x=>[x,x]), IG[p+"M"], cust, lab + " minute")+'</span></span></div>';
+  const allOn = rows.length > 0 && rows.every(x => IG.sel.has(x.id));
+  $("#igsheet").innerHTML = '<div class="sheet-head"><span class="sheet-ico">'+ico("i-mb-camera")+'</span><div style="flex:1"><h2 id="ighead">Image gallery</h2></div>'+
+      '<button class="d-close" data-ig="close" aria-label="Close" title="Close">'+ico("i-close")+'</button></div>'+
+    '<div class="ig-body"><div class="ig-left">'+
+      '<div class="ig-filt"><div class="rp-f"><label>Asset</label>'+sel("ig-obj", [["","All assets"]].concat(ASSETS.filter(a => a.s !== "pending").map(a => [a.imei, a.n])), IG.obj)+'</div>'+
+        '<div class="rp-f"><label>Filter</label>'+sel("ig-filter", TF_PRESETS, IG.filter)+'</div>'+tm("from", "Time from")+tm("to", "Time to")+
+        '<div class="ig-acts"><button class="btn btn-quiet btn-sm" data-ig="delall"'+(IG.obj ? "" : " disabled title=\"Select an asset first\"")+'>Delete all</button><button class="btn btn-primary btn-sm" data-ig="show">Show</button></div></div>'+
+      '<div class="set-table ig-table"><table><thead><tr><th class="cb"><input type="checkbox" data-igall'+(allOn ? " checked" : "")+' aria-label="Select all on page"></th><th>Time</th><th>Asset</th></tr></thead><tbody>'+
+        (rows.length ? rows.map(x => '<tr class="'+(IG.cur === x.id ? "picked" : "")+'" data-igrow="'+x.id+'"><td class="cb"><input type="checkbox" data-igsel="'+x.id+'"'+(IG.sel.has(x.id) ? " checked" : "")+' aria-label="Select image"></td>'+
+          '<td class="num">'+x.dt+' '+fmtT(x.m)+'</td><td>'+esc(x.a.n)+'</td></tr>').join("") : '<tr><td colspan="3" class="muted rp-none">No images found</td></tr>')+'</tbody></table></div></div>'+
+      '<div class="ig-prev'+(IG.big ? " big" : "")+'">'+(cur ? '<img src="'+igImg(cur)+'" alt="'+esc(cur.a.n)+' '+cur.dt+'" data-ig="big" title="Click to '+(IG.big ? "shrink" : "enlarge")+'">' : '<p class="muted">Select a row to preview</p>')+'</div></div>'+
+    '<div class="sheet-foot ig-foot"><div class="rp-tools"><button class="ib" data-ig="refresh" title="Refresh" aria-label="Refresh">'+ico("i-refresh")+'</button>'+
+      '<button class="ib" data-ig="delsel" title="Delete selected" aria-label="Delete selected"'+(IG.sel.size ? "" : " disabled")+'>'+ico("i-trash")+'</button></div>'+
+      '<div class="pg-nav"><button class="ib" data-ig="prev" aria-label="Previous"'+(IG.page <= 1 ? " disabled" : "")+'>‹</button><span>Page '+IG.page+' of '+pages+' ('+list.length+' image'+(list.length === 1 ? "" : "s")+')</span>'+
+      '<button class="ib" data-ig="next" aria-label="Next"'+(IG.page >= pages ? " disabled" : "")+'>›</button></div></div>';
+  document.querySelectorAll("#igsheet [data-mixed]").forEach(c => { c.indeterminate = true; });
+}
+function igDelete(ids, msg){
+  confirmBox("Delete images", msg, "Delete", ()=>{ IG.list = IG.list.filter(x => !ids.has(x.id)); IG.shown = IG.shown.filter(x => !ids.has(x.id));
+    ids.forEach(i => IG.sel.delete(i)); if(ids.has(IG.cur)) IG.cur = null; closeConfirm(); renderIg(); toast(ids.size + (ids.size === 1 ? " image" : " images") + " deleted"); });
+}
+
 function renderMap(){
-  const list = visible(), sel = st.sel;
-  let g = kmlShapes() + placeShapes();
-  /* History → Show: every drive of the period stays on the map until Hide */
-  if(st.hShown && st.hA) [...new Set(st.hKeys)].forEach(k => { if(!(sel === st.hA && st.trip === k)) g += tripPath(st.hA, k); });
+  const list = st.fo && document.body.classList.contains("follow-only") ? [st.fo] : visible(), sel = st.sel;
+  let g = (st.mo.kml ? kmlShapes() : "") + placeShapes();
+  /* History → Show: every drive of the period stays on the map until Hide (toolbar: route line on / off) */
+  if(st.hShown && st.hA && st.ho.line) [...new Set(st.hKeys)].forEach(k => { if(!(sel === st.hA && st.trip === k)) g += tripPath(st.hA, k); });
   if(sel && st.trip !== null) g += st.hShown && sel === st.hA ? tripPath(sel, st.trip) + tripPath(sel, st.trip, PREFS.routeHi, 4.5) : tripPath(sel, st.trip);
-  /* tails behind moving assets (Edit asset → Icon → Tail) */
-  list.forEach(a=>{ if(a.s === "moving" && !st.hide.has(a.imei)) g += tailShape(a); });
-  /* an asset with no packet yet has no position, so nothing to plot; hidden ones are left off */
-  list.forEach(a=>{ if(a !== sel && a.s !== "pending" && !st.hide.has(a.imei)) g += marker(a,false); });
-  if(sel && sel.s !== "pending" && list.indexOf(sel) !== -1) g += marker(sel,true);
+  g += histExtras();
+  /* toolbar: assets on / off, names, clustering */
+  if(st.mo.assets){
+    /* tails behind moving assets (Edit asset → Icon → Tail) */
+    list.forEach(a=>{ if(a.s === "moving" && !st.hide.has(a.imei)) g += tailShape(a); });
+    /* an asset with no packet yet has no position, so nothing to plot; hidden ones are left off */
+    const show = list.filter(a => a !== sel && a.s !== "pending" && !st.hide.has(a.imei)), single = [];
+    let bubbles = "";
+    (st.mo.cluster ? clusterAssets(show) : show.map(a => ({items:[a]}))).forEach(c => { if(c.items.length > 1) bubbles += clusterBubble(c); else { g += marker(c.items[0], false); single.push(c.items[0]); } });
+    const selOn = sel && sel.s !== "pending" && list.indexOf(sel) !== -1;
+    if(selOn){ g += marker(sel,true); single.push(sel); }
+    if(st.mo.labels) single.forEach(a => { g += assetLabel(a); });
+    g += bubbles;   /* on top, so a name never covers a bubble */
+  }
   /* pin for the event picked in the fleet Events tab */
   if(st.evPin && (st.ltab === "events" || st.ltab === "history")){
     const ep = st.evPin, c = EV_COL[ep.sev] || "#3B454E";
@@ -3423,7 +3772,7 @@ function renderMap(){
     fp.innerHTML = '<i></i><span>Following all assets</span><button data-act="unfollow">Stop</button>';
   } else { fp.hidden = true; fp.innerHTML = ""; }
   if(PL.form) fp.hidden = true;
-  placePlayback();
+  placePlayback(); renderMapBar();
 }
 function renderTripBanner(){
   const el = $("#tripbanner");
@@ -3867,7 +4216,7 @@ function detailHead(a){
       headBtns()+'</div>'+
     '<div class="dp-state">'+
       '<span class="pill '+a.s+'"><i style="background:'+statusFill(stKey(a))+'"></i>'+stateTxt+'</span>'+
-      '<span class="schip'+(engineOn(a)?" on":"")+'">'+ico(engineOn(a)?"i-power":"i-power-off")+(engineOn(a)?"Engine on":"Engine off")+'</span>'+
+      '<span class="schip'+(engineOn(a)?" on":"")+'">'+ico(engineOn(a)?"i-power":"i-power-off")+(engineOn(a)?"Ignition on":"Ignition off")+'</span>'+
       '<span class="schip'+(gpsOk(a)?" on":"")+'">'+ico(gpsOk(a)?"i-gps":"i-gps-off")+(gpsOk(a)?"GPS fix":"No GPS")+'</span>'+
     '</div>'+ alarm +
   '</header>';
@@ -3945,7 +4294,7 @@ function dockHead(a){
       '<div class="dk-id"><span class="d-tile">'+assetIco(a)+'<span class="st" style="'+statusDot(a)+'"></span></span>'+
         '<div class="dk-idt"><h2 class="d-name" id="dk-title">'+esc(a.n)+'</h2><div class="d-sub">'+esc(sub)+'</div></div></div>'+
       '<div class="dk-state"><span class="pill '+a.s+'"><i style="background:'+statusFill(stKey(a))+'"></i>'+esc(stateTxt)+'</span>'+
-        (pend ? '' : '<span class="schip'+(engineOn(a) ? " on" : "")+'">'+ico(engineOn(a) ? "i-power" : "i-power-off")+(engineOn(a) ? "Engine on" : "Engine off")+'</span>'+
+        (pend ? '' : '<span class="schip'+(engineOn(a) ? " on" : "")+'">'+ico(engineOn(a) ? "i-power" : "i-power-off")+(engineOn(a) ? "Ignition on" : "Ignition off")+'</span>'+
           '<span class="schip'+(gpsOk(a) ? " on" : "")+'">'+ico(gpsOk(a) ? "i-gps" : "i-gps-off")+(gpsOk(a) ? "GPS fix" : "No GPS")+'</span>')+'</div>'+
       (pend ? '<span class="dk-sp"></span>' : detailTabs(a))+
       '<span class="dh-btns">'+
@@ -4003,20 +4352,19 @@ function paneLive(a, off){
   const over = mv && a.spd > SPEED_LIMIT;
   const tPos = new Date(NOW.getTime() - a.ago * 60000), tSrv = new Date(tPos.getTime() + 4000);
   const dt = d => dmy(d) + " " + hhmmss(d);
-  const mk = nearestMarker(a), drv = driverOf(a), trl = a.trailer || (TRAILERS.find(t => t.veh === a.imei) || {}).name || "";
+  const drv = driverOf(a), trl = a.trailer || (TRAILERS.find(t => t.veh === a.imei) || {}).name || "";
   /* rows: [label, value html, plain text for the tooltip] or a heading [title, icon] */
   const R = [], H = (t, i) => R.push({h:t, i:i}), V = (k, v, tip) => R.push({k:k, v:v, tip:tip});
   const sec = (t, i, rows) => { rows = rows.filter(Boolean); if(rows.length){ H(t, i); rows.forEach(r => V(r[0], r[1], r[2])); } };
+  /* only the Data list items (Settings → User interface → Data list) and the asset's own sensors, custom fields and
+     services. Ignition, voltages, GPS / GSM levels, GPS power states and Towing alarm are sensors, not fixed rows */
   sec("Now", "i-gauge", [
     dlOn("speed") && ["Speed", (off ? dash : '<b class="dkg-big'+(over ? " over" : "")+'">'+fS(mv ? a.spd : 0)+'</b><small>'+sU()+'</small>')],
     dlOn("status") && ["Status", esc(stTxt + " · " + sinceTxt), stTxt + " · " + sinceTxt],
-    dlOn("angle") && ["Heading", off ? dash : esc(a.hd) + " " + a.ang + "°"],
-    dlOn("altitude") && ["Altitude", off ? dash : u(a.alt, "m")]]);
-  sec("Device", "i-chip", [
-    ["Engine", engineOn(a) ? "On" : "Off"], ["GPS", off || !gpsOk(a) ? "No fix" : "Fix · level " + a.gps], ["GSM signal", off ? dash : a.gsm + " of 5"],
+    dlOn("angle") && ["Angle", off ? dash : a.ang + "° " + esc(a.hd), a.ang + "° " + a.hd],
+    dlOn("altitude") && ["Altitude", off ? dash : u(a.alt, "m")],
     dlOn("time_position") && ["Time (position)", '<span class="num">'+dt(tPos)+'</span>'],
     dlOn("time_server") && ["Time (server)", '<span class="num">'+dt(tSrv)+'</span>']]);
-  sec("Power", "i-batt", [["Vehicle battery", off ? dash : u(a.volt.toFixed(2), "V")], ["Backup battery", off ? dash : u(a.tbat.toFixed(2), "V")]]);
   sec("Vehicle", "i-car", [
     dlOn("model") && ["Model", a.veh ? esc(a.veh) : dash, a.veh], dlOn("plate_number") && ["Plate number", a.reg ? esc(a.reg) : dash],
     dlOn("vin") && ["VIN", a.vin ? '<span class="mono">'+esc(a.vin)+'</span>' : dash, a.vin], dlOn("sim_number") && ["SIM card number", a.sim ? esc(a.sim) : dash],
@@ -4051,8 +4399,7 @@ function paneLive(a, off){
     '<div class="dk-cmdrow"><input id="dk-cmd" class="mono'+(st.dkErr ? " err" : "")+'" type="text" value="'+esc(st.dkCmd || "")+'" placeholder="Command" aria-label="GPRS command" autocomplete="off">'+
       '<button class="btn btn-primary btn-sm dk-send" data-act="dksend" title="Send command" aria-label="Send command">'+ico("i-send")+'</button></div>'
     : '<p class="muted dk-cmsg">Asset control is not enabled for your account. Please contact your administrator.</p>')+'</section>';
-  const loc = dlOn("address") || dlOn("position") || dlOn("nearest_zone") || dlOn("nearest_marker")
-    ? '<section class="dk-card dk-cloc">'+ locBlock(a, true, {addr:dlOn("address"), pos:dlOn("position"), zone:dlOn("nearest_zone"), mk:dlOn("nearest_marker") ? mk : null}) +'</section>' : '';
+  const loc = locCard(a, off);
   return '<div class="dk-scroll"><div class="dk-cards" id="dk-cards">'+ loc + grid + ctl +'</div>'+
     '<button class="dk-arr l" data-dkscroll="-1" aria-label="Scroll left" hidden>'+ico("i-back")+'</button>'+
     '<button class="dk-arr r" data-dkscroll="1" aria-label="Scroll right" hidden>'+ico("i-chev")+'</button></div>';
@@ -4070,13 +4417,46 @@ function dkSend(a){
 /* a sensor's reading from the last packet; null when the device doesn't send that parameter */
 function sensorVal(a, x, off){
   if(off) return '<span class="muted">—</span>';
-  const p = {io239:engineOn(a) ? 1 : 0, io66:Math.round(a.volt * 1000), io67:Math.round(a.tbat * 1000), io21:a.gsm, io16:Math.round(a.odo * 1000)}[x.param];
+  const p = {io239:engineOn(a) ? 1 : 0, io66:Math.round(a.volt * 1000), io67:Math.round(a.tbat * 1000), io21:a.gsm, io16:Math.round(a.odo * 1000),
+    gpslev:a.gps, io69:gpsOk(a) ? 1 : 2, io246:a.alarm === "towing" ? 1 : 0}[x.param];
   if(p === undefined) return null;
   if(x.rtype === "logic") return esc(p ? (x.t1 || "On") : (x.t0 || "Off"));
+  /* a dictionary entry for this raw value wins (Edit asset → Sensors → Dictionary) */
+  const dw = (x.dict || []).find(r => String(r[0]) === String(p));
+  if(dw) return esc(dw[1]);
+  if(x.rtype === "string") return esc(String(p));
   let v = p;
   if(x.formula){ try{ v = Function("X", "return " + x.formula.replace(/[^0-9X+\-*/(). ]/g, ""))(p); }catch(e){ v = p; } }
   if(x.rtype === "percentage" && x.hv !== ""){ const lo = +x.lv || 0, hi = +x.hv || 1; return Math.round(clamp((v - lo) / (hi - lo), 0, 1) * 100) + '<small>%</small>'; }
   return (Math.round(v * 100) / 100).toLocaleString("en-IN") + (x.units ? '<small>'+esc(x.units)+'</small>' : '');
+}
+/* Location card of the Live tab: one labelled row per Data list item — Address, Nearest marker, Nearest zone, Position */
+function locCard(a, off){
+  const dash = '<span class="muted">—</span>', ok = !noFix(a), R = [];
+  const away = km => fD(km, 2) + ' ' + dU() + ' away';
+  const maps = "https://www.google.com/maps/search/?api=1&query=" + a.lat.toFixed(6) + "," + a.lng.toFixed(6);
+  if(dlOn("address")) R.push(["Address", ok ? esc(a.loc) : dash, ok ? a.loc : "", " lc-ml"]);
+  if(dlOn("nearest_marker")){ const m = ok && nearestMarker(a);
+    R.push(["Nearest marker", m ? '<span class="lc-n">'+esc(m.n)+'</span><small>'+away(m.km)+'</small>' : dash, m ? m.n + " · " + away(m.km) : ""]); }
+  if(dlOn("nearest_zone")){ const z = ok && nearestZone(a);
+    R.push(["Nearest zone", z ? '<span class="lc-n">'+esc(z.n)+'</span><small>'+away(z.km)+'</small>' : dash, z ? z.n + " · " + away(z.km) : ""]); }
+  if(dlOn("position")) R.push(["Position", ok ? '<a class="lnk" href="'+maps+'" target="_blank" rel="noopener" title="Open in Google Maps">'+
+    a.lat.toFixed(6)+'°, '+a.lng.toFixed(6)+'°</a>' : dash, ""]);
+  if(!R.length) return '';
+  return '<section class="dk-card dk-cloc"><h3>'+ico("i-pin")+'Location<span class="lc-acts">'+
+      '<button class="lbtn cp" data-act="copy" data-tv="'+a.lat.toFixed(6)+', '+a.lng.toFixed(6)+'" data-tk="Copy coordinates" aria-label="Copy coordinates">'+ico("i-copy")+'</button>'+
+      '<button class="lbtn" data-act="centre" data-tv="Centre on map" aria-label="Centre on map">'+ico("i-locate")+'</button></span></h3>'+
+    '<dl class="lc-rows">'+ R.map(r => '<div class="lc-r'+(r[3] || '')+'"'+(r[2] ? ' title="'+esc(r[2])+'"' : '')+'><dt>'+r[0]+'</dt><dd>'+r[1]+'</dd></div>').join("") +'</dl>'+
+    '<div class="lc-f">'+ico("i-clock")+(off ? "Last fix " : "Updated ")+ago(a.ago)+'</div></section>';
+}
+/* nearest zone: the one the server reports, or else the closest zone centre (straight-line km) */
+function nearestZone(a){
+  if(a.zone && !/^Outside|^—/.test(a.zone)) return {n:a.zone, km:a.zkm || 0};
+  let best = null;
+  PLC.zones.forEach(z=>{ const c = z.pts.reduce((s, p) => [s[0] + p[0] / z.pts.length, s[1] + p[1] / z.pts.length], [0, 0]), k = Math.PI / 180;
+    const d = 6371 * 2 * Math.asin(Math.sqrt(Math.sin((c[0] - a.lat) * k / 2) ** 2 + Math.cos(a.lat * k) * Math.cos(c[0] * k) * Math.sin((c[1] - a.lng) * k / 2) ** 2));
+    if(!best || d < best.km) best = {n:z.n, km:d}; });
+  return best;
 }
 /* nearest marker to the asset, straight-line km */
 function nearestMarker(a){
@@ -5094,6 +5474,7 @@ function openAssetForm(mode, a, imei){
     : {name:mode === "dup" ? a.n + " (copy)" : "", imei:imei || "", veh:"", vin:"", plate:"", g:"", driver:"", trailer:"", model:"", sim:"", odoType:"gps", odo:"", ehType:"off", eh:""};
   AF.tab = "main"; AF.ic = mode === "edit" ? icDraft(a) : null;
   AF.fu = mode === "edit" ? Object.assign({}, a.fuel) : null; AF.ac = mode === "edit" ? JSON.parse(JSON.stringify(a.acc)) : null;
+  AF.vd = mode === "edit" ? Object.assign({}, camVideo(a)) : null; AF.vdMsg = "";
   OBS.sel.clear(); OBS.menu = false;
   closeMenu(); renderAF(); $("#amodal").classList.add("on");
   setTimeout(()=>{ const i = $("#asheet .form-body input:not([readonly])"); if(i) i.focus(); }, 30);
@@ -5104,7 +5485,7 @@ function renderAF(){
   $("#asheet").classList.toggle("tabbed", AF.mode === "edit");
   $("#asheet").innerHTML = '<div class="sheet-head"><span class="sheet-ico">'+ico("i-chip")+'</span><div style="flex:1"><h2 id="ahead">'+t+'</h2>'+
       (AF.mode === "dup" ? '<p>'+esc(AF.a.n)+'</p>' : '')+'</div><button type="button" class="d-close" data-aact="close" aria-label="Close">'+ico("i-close")+'</button></div>'+
-    /* Edit asset has tabs: Main · Icon · Fuel consumption · Accuracy · Sensors · Service · Custom fields · Info */
+    /* Edit asset has tabs: Main · Icon · Fuel consumption · Accuracy · Sensors · Service · Custom fields · Cameras · Info */
     (AF.mode === "edit" ? '<div class="stabs af-tabs" role="tablist">'+AF_TABS.map(t=>
       '<button type="button" role="tab" data-aftab="'+t[0]+'" aria-selected="'+(AF.tab === t[0])+'" class="'+(AF.tab === t[0] ? "on" : "")+'">'+t[1]+'</button>').join("")+'</div>' : '')+
     '<form class="form-body adm-form" id="aform" novalidate autocomplete="off">'+afBody()+
@@ -5118,6 +5499,7 @@ function afBody(){
   if(t === "fuel") return aGroups(fuelFields(AF.fu), AF.fu, "xu");
   if(t === "accuracy") return aGroups(accFields(AF.ac), AF.ac, "xa");
   if(t === "info") return infoHTML();
+  if(t === "cameras") return camsHTML();
   if(t === "sensors" || t === "service" || t === "custom") return obListHTML(t);
   return aGroups(assetFields(), AF.draft, "x");
 }
@@ -5258,6 +5640,7 @@ function afReadTab(){
   else if(AF.tab === "icon") AF.ic = readFields(flat(iconFields()), AF.ic, "xi");
   else if(AF.tab === "fuel") AF.fu = readFields(flat(fuelFields(AF.fu)), AF.fu, "xu");
   else if(AF.tab === "accuracy") AF.ac = readFields(flat(accFields(AF.ac)), AF.ac, "xa");
+  else if(AF.tab === "cameras") AF.vd = camRead();
 }
 
 /* Select icon window: default icons + the account's uploaded icons */
@@ -5305,18 +5688,19 @@ $("#icmodal").addEventListener("change", e=>{
 /* ---------------- Edit asset: Fuel consumption · Accuracy · Sensors · Service · Custom fields · Info ----------------
    Fuel consumption and Accuracy are saved with the window's Save. Sensors, services and custom fields
    are lists with their own Add / Edit window, saved straight away. Info shows the last data received. */
-const AF_TABS = [["main","Main"],["icon","Icon"],["fuel","Fuel consumption"],["accuracy","Accuracy"],["sensors","Sensors"],["service","Service"],["custom","Custom fields"],["info","Info"]];
+const AF_TABS = [["main","Main"],["icon","Icon"],["fuel","Fuel consumption"],["accuracy","Accuracy"],["sensors","Sensors"],["service","Service"],["custom","Custom fields"],["cameras","Cameras"],["info","Info"]];
 const TZ_ADJ = []; for(let h = -14; h <= 14; h++) TZ_ADJ.push([h ? (h < 0 ? "- " : "+ ") + Math.abs(h) + " hour" : "", "(UTC " + (h < 0 ? "-" : h > 0 ? "+" : "") + Math.abs(h) + ":00)"]);
 const SENSOR_TYPES = [["batt","Battery"],["di","Digital input"],["do","Digital output"],["da","Driver assign"],["engh","Engine hours"],["fuel","Fuel level"],["fuelsumup","Fuel level sum up"],
   ["fuelcons","Fuel consumption"],["gsm","GSM level"],["gps","GPS level"],["acc","Ignition (ACC)"],["odo","Odometer"],["pa","Passenger assign"],["temp","Temperature"],["ta","Trailer assign"],["cust","Custom"]];
 const RESULT_TYPES = [["logic","Logic"],["value","Value"],["string","String"],["percentage","Percentage"]];
 const CMP_OPS = [["eq","="],["gr",">"],["lw","<"]];
 /* parameters the tracker sends (Teltonika AVL IDs) */
-const DEV_PARAMS = ["gpslev","hdop","io1","io9","io16","io21","io66","io67","io69","io181","io182","io239","io240"];
+const DEV_PARAMS = ["gpslev","hdop","io1","io9","io16","io21","io66","io67","io69","io181","io182","io239","io240","io246"];
 function devParams(a){
   if(a.s === "pending") return "";
   return ["gpslev=" + a.gps, "hdop=" + (a.gps > 6 ? "0.9" : "2.4"), "io1=" + (engineOn(a) ? 1 : 0), "io16=" + Math.round(a.odo * 1000), "io21=" + a.gsm,
-    "io66=" + Math.round(a.volt * 1000), "io67=" + Math.round(a.tbat * 1000), "io69=1", "io239=" + (engineOn(a) ? 1 : 0), "io240=" + (a.s === "moving" ? 1 : 0)].join(", ");
+    "io66=" + Math.round(a.volt * 1000), "io67=" + Math.round(a.tbat * 1000), "io69=" + (gpsOk(a) ? 1 : 2), "io239=" + (engineOn(a) ? 1 : 0), "io240=" + (a.s === "moving" ? 1 : 0),
+    "io246=" + (a.alarm === "towing" ? 1 : 0)].join(", ");
 }
 let obSeq = 0;
 const obId = () => ++obSeq;
@@ -5335,8 +5719,12 @@ function objDefaults(a){
   a.sensors = [
     sensor({name:"Ignition", type:"acc", param:"io239", dl:true, popup:true, rtype:"logic", t1:"On", t0:"Off"}),
     sensor({name:"External voltage", type:"batt", param:"io66", dl:true, popup:true, rtype:"value", units:"V", formula:"X/1000", lv:"0", hv:"30"}),
-    sensor({name:"Tracker battery", type:"batt", param:"io67", popup:true, rtype:"value", units:"V", formula:"X/1000", lv:"3.5", hv:"4.2"}),
-    sensor({name:"GSM level", type:"gsm", param:"io21", rtype:"percentage", units:"%", lv:"0", hv:"5"}),
+    sensor({name:"Tracker battery", type:"batt", param:"io67", dl:true, popup:true, rtype:"value", units:"V", formula:"X/1000", lv:"3.5", hv:"4.2"}),
+    sensor({name:"GSM level", type:"gsm", param:"io21", dl:true, rtype:"value", lv:"0", hv:"5"}),
+    sensor({name:"GPS level", type:"gps", param:"gpslev", dl:true, rtype:"value"}),
+    /* io69 = GNSS status; the dictionary turns the number into text */
+    sensor({name:"GPS power states", type:"cust", param:"io69", dl:true, rtype:"string", dict:[["0","GPS off"],["1","GPS connected"],["2","GPS on, no fix"],["3","GPS sleep"]]}),
+    sensor({name:"Towing alarm", type:"di", param:"io246", dl:true, popup:true, rtype:"logic", t1:"Alarm", t0:"No alarm"}),
     sensor({name:"Odometer", type:"odo", param:"io16", rtype:"value", units:"km", formula:"X/1000"})];
   const odo = Math.round(a.odo), h = (parseInt(a.imei.slice(-3), 10) || 7) % 9;
   a.services = [
@@ -5429,6 +5817,90 @@ function obListHTML(kind){
     '<input type="file" hidden id="ob-file" accept=".'+L.file+',.json,application/json,text/plain"></div>';
 }
 /* Info: what the tracker last sent */
+/* ---- Edit asset → Cameras (as the live product) ----
+   Video settings are saved with their own button; cameras are added, edited and removed straight away
+   (the asset's Save isn't needed). Real build: /api/video/config, save_settings, save_camera, delete_camera, quick_setup */
+const CAM_ROLES = [["road","Road"],["cabin","Cabin"],["left","Left"],["right","Right"],["rear","Rear"],["cargo","Cargo"],["other","Camera"]];
+const CAM_ROLE = r => (CAM_ROLES.find(x => x[0] === r) || ["", r])[1];
+const CAM_SRC = [["none","No live video","Alarm photos / clips and the clip library still work."],
+  ["device","Camera device (through this server)","Live video and SD-card playback straight from the dashcam: the server tells it to send, relays the picture to you and stores nothing. For JT/T 1078 devices such as the DC600."],
+  ["stream","Video server","Play each camera from its stream address, or from the server-wide address when a camera has none."],
+  ["demo","Demo picture","A generated test picture, for trying the screens without a device."]];
+/* server-wide video settings (real build: from the server's config) */
+const VIDEO_SRV = {relay:false, relay_port:0, live_template:"", alarm_media:true};
+const camVideo = a => a.video || (a.video = {source:"none", session_sec:120, daily_sec:1800, plan_mb:0, event_front:true});
+const camList = a => a.cams || (a.cams = []);
+let CAM_SEQ = 0;
+const camNew = (ch, role) => ({id:++CAM_SEQ, channel:ch, name:CAM_ROLE(role), role:role, enabled:true, private:role === "cabin", mirrored:role === "cabin", live_url:"", live_url_sd:"", playback_url:"", snapshot_url:""});
+/* sample: Ravi's dashcam (road + cabin) shows the demo picture, Imran has cameras set up but no live video */
+(function(){ const r = ASSETS.find(a => a.imei === "352094081234567"), i = ASSETS.find(a => a.imei === "352094082110043");
+  if(r){ camVideo(r).source = "demo"; r.cams = [camNew(1, "road"), camNew(2, "cabin")]; }
+  if(i){ camVideo(i); i.cams = [camNew(1, "road"), camNew(2, "cabin")]; } })();
+const camVidFields = v => { const src = CAM_SRC.find(x => x[0] === v.source) || CAM_SRC[0];
+  const hint = src[2] + (v.source === "stream" && !VIDEO_SRV.live_template ? " No server-wide address is configured, so each camera needs its own." : "") +
+    (v.source === "device" && !VIDEO_SRV.relay ? " The relay is not switched on in this server's settings, so nothing can play yet." : "");
+  return [["Video source and limits", [{k:"source", label:"Picture comes from", type:"select", full:true, opts:()=>CAM_SRC.map(x => [x[0], x[1]]), help:hint},
+    {k:"session_sec", label:"Live view stops after", type:"select", half:true, opts:()=>[60,120,180,300,600].map(x => [String(x), x / 60 + " min"])},
+    {k:"daily_sec", label:"Live view per user per day", type:"select", half:true, opts:()=>[["0","No limit"]].concat([10,30,60,120,240].map(x => [String(x * 60), x + " min"]))},
+    {k:"plan_mb", label:"SIM data plan per month (MB)", type:"number", min:0, step:100, half:true},
+    chkF("event_front", "When an alarm arrives, bring its camera to the big position")]]]; };
+const camRead = () => { const o = readFields(flat(camVidFields(AF.vd)), AF.vd, "xv"); o.session_sec = +o.session_sec; o.daily_sec = +o.daily_sec; o.plan_mb = Math.max(0, +o.plan_mb || 0); return o; };
+function camsHTML(){
+  const a = AF.a, v = AF.vd, cams = camList(a).slice().sort((x, y)=> x.channel - y.channel);
+  const addr = c => v.source === "demo" ? "Demo picture" : v.source === "device" ? (VIDEO_SRV.relay ? "From the device" : '<span class="cam-warn">Relay off</span>') :
+    v.source === "none" ? "—" : c.live_url ? "Own address" : VIDEO_SRV.live_template ? "Server-wide address" : '<span class="cam-warn">Not set</span>';
+  igSeed();
+  const imgs = IG.list.filter(x => x.a === a), last = imgs[0];
+  const used = a.s === "pending" ? 0 : v.source === "none" ? 0 : (parseInt(a.imei.slice(-3), 10) % 90) + 12.4;
+  const card = (b, t, cls) => '<div class="cam-st"><b'+(cls ? ' class="'+cls+'"' : '')+'>'+b+'</b><span>'+t+'</span></div>';
+  return '<div class="cam-tab">'+aGroups(camVidFields(v), v, "xv")+
+    '<div class="cam-save">'+(AF.vdMsg ? '<span class="cam-ok">'+esc(AF.vdMsg)+'</span>' : '')+'<button type="button" class="btn btn-quiet btn-sm" data-vd="save">Save video settings</button></div>'+
+    '<div class="fsec cam-h"><span>Cameras</span><span class="cam-ch"><span title="Create the usual cameras for a device with this many channels (existing ones are kept)">Device channels:</span>'+
+      [1,2,4,6,8].map(n => '<button type="button" class="btn btn-sm '+(cams.length === n ? "btn-primary" : "btn-quiet")+'" data-vdq="'+n+'" title="Create the usual cameras for a device with '+n+' channel'+(n === 1 ? "" : "s")+' (existing ones are kept)">'+n+'</button>').join("")+
+      '<button type="button" class="btn btn-quiet btn-sm" data-vd="add">'+ico("i-plus")+'Add</button></span></div>'+
+    '<div class="set-table"><table><thead><tr><th>CH</th><th>Name</th><th>Looks at</th><th>Options</th><th>Address</th><th class="r"></th></tr></thead><tbody>'+
+      (cams.length ? cams.map(c => '<tr'+(c.enabled ? '' : ' class="dim"')+'><td class="num">'+c.channel+'</td><td><b>'+esc(c.name || "—")+'</b></td><td>'+CAM_ROLE(c.role)+'</td>'+
+        '<td>'+([!c.enabled && "Off", c.private && "Private", c.mirrored && "Mirrored"].filter(Boolean).join(" · ") || "—")+'</td><td>'+addr(c)+'</td>'+
+        '<td class="r acts"><button type="button" class="ib" data-vde="'+c.id+'" title="Edit" aria-label="Edit camera CH'+c.channel+'">'+ico("i-edit")+'</button>'+
+          '<button type="button" class="ib" data-vdx="'+c.id+'" title="Remove" aria-label="Remove camera CH'+c.channel+'">'+ico("i-trash")+'</button></td></tr>').join("")
+        : '<tr><td colspan="6" class="muted">No cameras yet. Pick the number of channels of the device above.</td></tr>')+'</tbody></table></div>'+
+    '<div class="fsec"><span>Status</span></div><div class="cam-sts">'+
+      card(used.toFixed(1) + " MB", "mobile data used by video this month" + (v.plan_mb ? " · plan " + (v.plan_mb >= 1024 ? (v.plan_mb / 1024).toFixed(1) + " GB" : v.plan_mb + " MB") : ""))+
+      card(v.source === "none" ? "—" : YESTERDAY + " 18:42", "last watched")+
+      card(String(imgs.length), "alarm photos / clips received" + (last ? " · latest " + last.dt + " " + fmtT(last.m) : ""))+
+      card(VIDEO_SRV.alarm_media ? "Connected" : "Not connected", "dashcam alarm-media folder on this server", VIDEO_SRV.alarm_media ? "cam-okc" : "cam-warnc")+
+      card(VIDEO_SRV.relay ? "On" + (VIDEO_SRV.relay_port ? " · port " + VIDEO_SRV.relay_port : "") : "Off", "video relay for live view and SD-card playback", VIDEO_SRV.relay ? "cam-okc" : "cam-warnc")+'</div></div>';
+}
+/* the usual cameras for a device with n channels; channels already set up are kept */
+function camQuick(n){
+  const a = AF.a, L = camList(a), roles = ["road","cabin","left","right","rear","cargo","other","other"];
+  let added = 0;
+  for(let ch = 1; ch <= n; ch++) if(!L.some(c => c.channel === ch)){ L.push(camNew(ch, roles[ch - 1])); added++; }
+  renderAF(); toast(added ? added + (added === 1 ? " camera" : " cameras") + " added" : "Those cameras are already set up");
+}
+/* camera window (uses the Sensor / Service properties window) */
+const camFields = () => [["", [{k:"channel", label:"Channel", type:"number", min:1, max:64, half:true}, {k:"role", label:"Looks at", type:"select", half:true, opts:()=>CAM_ROLES},
+  {k:"name", label:"Name", max:50, ph:CAM_ROLE(OBS.item.role), full:true},
+  chkF("enabled", "Camera is in use"), chkF("private", "Private: hidden from sub-accounts and viewers"), chkF("mirrored", "Mirror the picture")].concat(AF.vd.source === "stream" ? [
+  {k:"live_url", label:"Live address (main stream)", full:true, mono:true, ph:VIDEO_SRV.live_template ? "Empty = server-wide address" : "https://media.example.com/live/{imei}_{channel}.flv"},
+  {k:"live_url_sd", label:"Live address (low-rate stream)", full:true, mono:true, ph:"Empty = same as the main stream"},
+  {k:"playback_url", label:"Playback address", full:true, mono:true, ph:"https://…/playback/{imei}_{channel}.flv?from={from}&to={to}"},
+  {k:"snapshot_url", label:"Still-picture address", full:true, mono:true, ph:"https://…/snap/{imei}_{channel}.jpg"},
+  {type:"note", text:() => "Ends in .flv, .m3u8 or .mp4. Placeholders: {imei} {channel} {stream} {from} {to}."}] : [])]];
+function openCam(c){
+  OBS.kind = "camera";
+  OBS.item = c ? Object.assign({}, c) : Object.assign(camNew((()=>{ let n = 1; while(camList(AF.a).some(x => x.channel === n)) n++; return n; })(), "road"), {id:0});
+  renderOb(); $("#obmodal").classList.add("on");
+  setTimeout(()=>{ const i = $("#obsheet .form-body input"); if(i) i.focus(); }, 30);
+}
+function saveCam(){
+  const o = readFields(flat(camFields()), OBS.item, "xo"); o.channel = clamp(Math.round(+o.channel || 1), 1, 64);
+  const L = camList(AF.a);
+  if(L.some(c => c.channel === o.channel && c.id !== o.id)){ showErrs({channel:"Channel " + o.channel + " already has a camera."}, "xo"); return; }
+  if(!o.name.trim()) o.name = CAM_ROLE(o.role);
+  if(o.id){ const i = L.findIndex(c => c.id === o.id); L[i] = o; } else { o.id = ++CAM_SEQ; L.push(o); }
+  closeOb(); renderAF(); toast("Camera CH" + o.channel + " saved");
+}
 function infoHTML(){
   const a = AF.a, pend = a.s === "pending", d = pend ? null : new Date(NOW.getTime() - a.ago * 60000), ds = new Date(NOW.getTime() - Math.max(0, a.ago * 60 - 4) * 1000);
   const rows = [["Altitude", pend ? "—" : a.alt + " m"], ["Angle", pend ? "—" : a.ang + "°"], ["Latitude", pend ? "—" : a.lat.toFixed(6) + "°"], ["Longitude", pend ? "—" : a.lng.toFixed(6) + "°"],
@@ -5478,7 +5950,7 @@ const cfieldFields = () => [["", [{k:"name", label:"Name", req:true, max:30}, {k
 const vaccFields = () => [["", [{k:"param", label:"Parameter", type:"select", opts:()=>[["","—"]].concat(DEV_PARAMS.map(p => [p, p]))},
   {k:"onOp", label:"ACC on when the value is", type:"select", opts:()=>CMP_OPS, half:true}, {k:"onVal", label:"Value for ACC on", type:"number", step:"any", half:true},
   {k:"offOp", label:"ACC off when the value is", type:"select", opts:()=>CMP_OPS, half:true}, {k:"offVal", label:"Value for ACC off", type:"number", step:"any", half:true}]]];
-const OB_KIND = {sensors:{t:"Sensor properties", f:sensorFields, mk:sensor}, service:{t:"Service properties", f:serviceFields, mk:service},
+const OB_KIND = {camera:{t:"Camera", f:camFields}, sensors:{t:"Sensor properties", f:sensorFields, mk:sensor}, service:{t:"Service properties", f:serviceFields, mk:service},
   custom:{t:"Custom field properties", f:cfieldFields, mk:cfield}, vacc:{t:"Virtual ACC parameter properties", f:vaccFields}};
 function openOb(kind, item){
   const a = AF.a;
@@ -5492,12 +5964,14 @@ function openOb(kind, item){
 function closeOb(){ $("#obmodal").classList.remove("on"); OBS.kind = null; }
 function renderOb(){
   const K = OB_KIND[OBS.kind];
-  $("#obsheet").innerHTML = '<div class="sheet-head"><div style="flex:1"><h2 id="obhead">'+K.t+'</h2></div><button type="button" class="d-close" data-obx="close" aria-label="Close" title="Close">'+ico("i-close")+'</button></div>'+
+  const title = OBS.kind === "camera" ? (OBS.item.id ? "Camera CH" + OBS.item.channel : "New camera") : K.t;
+  $("#obsheet").innerHTML = '<div class="sheet-head"><div style="flex:1"><h2 id="obhead">'+title+'</h2></div><button type="button" class="d-close" data-obx="close" aria-label="Close" title="Close">'+ico("i-close")+'</button></div>'+
     '<form class="form-body adm-form" id="obform" novalidate autocomplete="off">'+aGroups(K.f(), OBS.item, "xo")+'<button type="submit" hidden></button></form>'+
     '<div class="sheet-foot"><span></span><div class="foot-acts"><button type="button" class="btn btn-quiet btn-sm" data-obx="close">Cancel</button><button type="button" class="btn btn-primary btn-sm" data-obx="save">Save</button></div></div>';
 }
 const obRead = () => { OBS.item = readFields(flat(OB_KIND[OBS.kind].f()), OBS.item, "xo"); return OBS.item; };
 function saveOb(){
+  if(OBS.kind === "camera"){ saveCam(); return; }
   const kind = OBS.kind, F = flat(OB_KIND[kind].f()), o = obRead();
   if(showErrs(checkFields(F, o, true), "xo")) return;
   if(kind === "vacc"){ AF.ac.vacc = {param:o.param, onOp:o.onOp, onVal:o.onVal, offOp:o.offOp, offVal:o.offVal}; closeOb(); toast("Virtual ACC parameter set — saved with the asset"); return; }
@@ -5527,29 +6001,559 @@ function parseSpan(t){
   if(!m) return [0,0];
   return [(+m[1])*60 + (+m[2]), (+m[3])*60 + (+m[4])];
 }
-/* ---------------- reports ---------------- */
+/* ---------------- reports ----------------
+   As the live product: saved report setups (Reports tab), the files they produced (Generated tab)
+   and the Report properties window (type, assets, places, sensors, data items, format, options,
+   schedule, time period).
+   Real build: the server generates and e-mails reports; here they are built from the sample trips. */
+const RTYPES = [
+  ["Text reports", [["general","General information"],["general_merged","General information merged"],["object_info","Asset information"],
+    ["current_position","Current position"],["current_position_off","Current position offline"],["route_data_sensors","Route data with sensors"],
+    ["drives_stops","Drives and stops"],["drives_stops_sensors","Drives and stops with sensors"],["drives_stops_logic","Drives and stops with logic sensors"],
+    ["travel_sheet","Travel sheet"],["travel_sheet_dn","Travel sheet day/night"],["mileage_daily","Mileage daily"],["overspeed","Overspeeds"],
+    ["overspeed_count","Overspeed count merged"],["underspeed","Underspeeds"],["underspeed_count","Underspeed count merged"],["marker_in_out","Marker in/out"],
+    ["marker_in_out_gen","Marker in/out with general information"],["zone_in_out","Zone in/out"],["zone_in_out_general","Zone in/out with general information"],
+    ["events","Events"],["service","Service"],["fuelfillings","Fuel fillings"],["fuelthefts","Fuel thefts"],["logic_sensors","Logic sensors"],
+    ["rag","Driver behaviour RAG by asset"],["rag_driver","Driver behaviour RAG by driver"],["tasks","Tasks"],["rilogbook","RFID and iButton logbook"],
+    ["dtc","Diagnostic trouble codes"],["expenses","Expenses"]]],
+  ["Graphical reports", [["speed_graph","Speed"],["altitude_graph","Altitude"],["acc_graph","Ignition"],["fuellevel_graph","Fuel level"],["temperature_graph","Temperature"],["sensor_graph","Sensor"]]],
+  ["Map reports", [["routes","Routes"],["routes_stops","Routes with stops"]]],
+  ["Media reports", [["image_gallery","Image gallery"]]],
+  ["Extra reports", [["activity","Activity report"],["activity_summary","Activity summary report"],["trip","Trip report"],["temperature_slice","Temperature slice report"]]]];
+const RT_NAME = {}; RTYPES.forEach(g => g[1].forEach(o => { RT_NAME[o[0]] = o[1]; }));
+const RFMT = [["html","HTML"],["docx","DOCX"],["csv","CSV"],["xlsx","XLSX"],["pdf","PDF"]];
+const RFILTER = [["",""],["hour","Last hour"],["today","Today"],["yesterday","Yesterday"],["d2","2 days ago"],["d3","3 days ago"],
+  ["week","This week"],["lastweek","Last week"],["month","This month"],["lastmonth","Last month"]];
+/* data items: labels, and which ones each type offers (in groups) */
+const DI_L = {route_start:"Route start",route_end:"Route end",route_length:"Route length",move_duration:"Move duration",stop_duration:"Stop duration",stop_count:"Stop count",
+  top_speed:"Top speed",avg_speed:"Average speed",overspeed_count:"Overspeed count",underspeed_count:"Underspeed count",fuel_consumption:"Fuel consumption",
+  avg_fuel_consumption:"Avg. fuel cons. (100 km)",fuel_cost:"Fuel cost",engine_work:"Engine work",engine_idle:"Engine idle",odometer:"Odometer",engine_hours:"Engine hours",
+  driver:"Driver",trailer:"Trailer",custom_fields:"Custom fields",imei:"IMEI",group:"Group",transport_model:"Transport model",vin:"VIN",plate_number:"Plate number",
+  gps_device:"GPS device",sim_card_number:"SIM card number",time:"Time",position:"Position",speed:"Speed",altitude:"Altitude",angle:"Angle",status:"Status",
+  start:"Start",end:"End",duration:"Duration",overspeed_position:"Overspeed position",underspeed_position:"Underspeed position",time_a:"Time A",position_a:"Position A",
+  odometer_a:"Odometer A",time_b:"Time B",position_b:"Position B",odometer_b:"Odometer B",marker_in:"Marker in",marker_out:"Marker out",marker_name:"Marker name",
+  marker_position:"Marker position",zone_in:"Zone in",zone_out:"Zone out",zone_name:"Zone name",zone_position:"Zone position",event:"Event",event_position:"Event position",
+  total:"Total",service:"Service",last_service:"Last service",ign_status:"Ignition",condition:"Condition",address:"Address",before:"Before",after:"After",filled:"Filled",
+  stolen:"Stolen",sensor:"Sensor",activation_time:"Activation time",deactivation_time:"Deactivation time",activation_position:"Activation position",
+  deactivation_position:"Deactivation position",overspeed_score:"Overspeed score",harsh_acceleration_score:"Harsh acceleration score",harsh_braking_score:"Harsh braking score",
+  harsh_cornering_score:"Harsh cornering score",name:"Name",description:"Description",from:"From",start_time:"Start time",to:"To",end_time:"End time",priority:"Priority",
+  code:"Code",date:"Date",object:"Asset",quantity:"Quantity",cost:"Cost",supplier:"Supplier",buyer:"Buyer"};
+const DI_SETS = {
+  general:[["Route",["route_start","route_end","route_length"]],["Duration & stops",["move_duration","stop_duration","stop_count"]],["Speed",["top_speed","avg_speed","overspeed_count"]],
+    ["Fuel",["fuel_consumption","avg_fuel_consumption","fuel_cost"]],["Engine & odometer",["engine_work","engine_idle","odometer","engine_hours"]],["Other",["driver","trailer","custom_fields"]]],
+  general_merged:[["General merged",["route_start","route_end","route_length","move_duration","stop_duration","stop_count","top_speed","avg_speed","overspeed_count","fuel_consumption","avg_fuel_consumption","fuel_cost","engine_work","engine_idle","odometer","engine_hours","driver","trailer","total"]]],
+  routes:[["Route",["route_start","route_end","route_length","move_duration","stop_duration","stop_count","top_speed","avg_speed","overspeed_count","fuel_consumption","avg_fuel_consumption","fuel_cost","engine_work","engine_idle","odometer","engine_hours","driver","trailer"]]],
+  object_info:[["Asset",["imei","group","transport_model","vin","plate_number","odometer","engine_hours","driver","trailer","gps_device","sim_card_number"]]],
+  current_position:[["Position",["time","position","speed","altitude","angle","status","odometer","engine_hours"]]],
+  route_data_sensors:[["Route point",["time","position","speed","altitude","angle"]]],
+  drives_stops:[["Drives and stops",["status","start","end","duration","move_duration","stop_duration","route_length","top_speed","avg_speed","fuel_consumption","avg_fuel_consumption","fuel_cost","engine_work","engine_idle","driver","trailer"]]],
+  travel_sheet:[["Travel sheet",["time_a","position_a","odometer_a","time_b","position_b","odometer_b","duration","route_length","fuel_consumption","avg_fuel_consumption","fuel_cost","driver","trailer","total"]]],
+  mileage_daily:[["Daily",["time","start","end","move_duration","route_length","fuel_consumption","avg_fuel_consumption","fuel_cost","engine_hours","total","driver","trailer"]]],
+  overspeed:[["Overspeed",["start","end","duration","top_speed","avg_speed","overspeed_position"]]],
+  underspeed:[["Underspeed",["start","end","duration","top_speed","avg_speed","underspeed_position"]]],
+  overspeed_count:[["Merged",["route_start","route_end","route_length","move_duration","top_speed","avg_speed","overspeed_count"]]],
+  underspeed_count:[["Merged",["route_start","route_end","route_length","move_duration","top_speed","avg_speed","underspeed_count"]]],
+  marker_in_out:[["Marker",["marker_in","marker_out","duration","route_length","engine_hours","marker_name","marker_position","total"]]],
+  zone_in_out:[["Zone",["zone_in","zone_out","duration","route_length","engine_hours","zone_name","zone_position","total"]]],
+  events:[["Events",["time","event","speed","event_position","total"]]],
+  service:[["Service",["service","last_service","status"]]],
+  fuel_fillings:[["Fuel fillings",["time","position","before","after","filled","sensor","driver","total"]]],
+  fuel_thefts:[["Fuel thefts",["time","position","before","after","stolen","sensor","driver","total"]]],
+  logic_sensors:[["Logic sensors",["sensor","activation_time","deactivation_time","duration","activation_position","deactivation_position"]]],
+  rag:[["RAG",["overspeed_score","harsh_acceleration_score","harsh_braking_score","harsh_cornering_score"]]],
+  activity:[["Activity",["time","ign_status","condition","speed","address"]]],
+  activity_summary:[["Summary",["route_start","route_end","route_length","move_duration","stop_duration","stop_count","top_speed","avg_speed","engine_hours"]]],
+  trip:[["Trip",["time_a","position_a","time_b","position_b","duration","route_length","top_speed","avg_speed","fuel_consumption","driver","total"]]],
+  temperature_slice:[["Temperature",["time","position"]]],
+  tasks:[["Tasks",["name","description","from","start_time","to","end_time","priority","status"]]],
+  rilogbook:[["Logbook",["group","name","position"]]],
+  dtc:[["DTC",["code","position"]]],
+  expenses:[["Expenses",["date","name","object","quantity","cost","supplier","buyer","odometer","engine_hours","description","total"]]]};
+const DI_OF = {current_position_off:"current_position",drives_stops_sensors:"drives_stops",drives_stops_logic:"drives_stops",travel_sheet_dn:"travel_sheet",
+  marker_in_out_gen:"marker_in_out",zone_in_out_general:"zone_in_out",fuelfillings:"fuel_fillings",fuelthefts:"fuel_thefts",routes_stops:"routes",rag_driver:"rag"};
+const diSet = t => DI_SETS[DI_OF[t] || t] || DI_SETS.general;
+const diAll = t => diSet(t).reduce((o, g)=>o.concat(g[1]), []);
+/* which fields a type uses (the others are greyed out) */
+function rtFlags(t){
+  const n = !/graph|routes|image_gallery|mileage_daily|overspeed_count|underspeed_count|rag|tasks|rilogbook|dtc|expenses|service|fuelfillings|fuelthefts|object_info|general_merged/.test(t) ||
+    /drives_stops|travel|marker|zone|events|current_position|route_data|logic_sensors|overspeed|underspeed|general[^_]|fuel/.test(t);
+  return {markers:/marker/.test(t), zones:/zone/.test(t), sensors:/sensor|rag|route_data|drives_stops|logic|temperature|fuel|speed_graph|acc_graph|sensor_graph/.test(t),
+    coords:n && !/graph|routes|image/.test(t), addr:n && !/graph|routes|image/.test(t), items:!/graph|routes|image_gallery/.test(t) || t === "routes" || t === "routes_stops"};
+}
+const HH = Array.from({length:24}, (_, i)=>pad2(i)), MM = Array.from({length:60}, (_, i)=>pad2(i));
+function rpNew(o){
+  const r = Object.assign({id:++RP.seq, name:"", type:"general", fmt:"html", objs:[], mks:[], zns:[], sens:[], items:null, ignoreEmpty:false, coords:true, addr:false,
+    mkAddr:false, znAddr:false, stop:"1", speed:"", nsH:"22", nsM:"00", neH:"06", neM:"00", ragLo:"0", ragHi:"5", daily:false, weekly:false, email:"", sendH:"00", sendM:"00",
+    filter:"today"}, o);
+  if(!r.items) r.items = diAll(r.type);
+  if(!r.from) Object.assign(r, rpRange(r.filter || "today"));
+  return r;
+}
+function rpRange(f){
+  const p = presetRange(f || "today");
+  return {from:p.from, fromH:p.fromT.slice(0, 2), fromM:p.fromT.slice(3), to:p.to, toH:p.toT.slice(0, 2), toM:p.toT.slice(3)};
+}
+const RP = {tab:"reports", q:"", sort:{k:"name", dir:1}, gsort:{k:"date", dir:-1}, sel:new Set(), gsel:new Set(), list:[], gen:null, form:null, err:{}, view:null, seq:0};
+function rpSeed(){
+  if(RP.gen) return;
+  st.pg.reports = {n:50, p:1}; st.pg.rgen = {n:50, p:1}; PER.reports = [25,50,100,200]; PER.rgen = [25,50,100,200];
+  const all = ASSETS.filter(a => a.s !== "pending").map(a => a.imei), grp = g => ASSETS.filter(a => a.g === g).map(a => a.imei);
+  const depots = PLC.zones.filter(z => z.g === "Depots").map(z => z.n);
+  RP.list = [
+    rpNew({name:"Daily fleet summary", type:"general_merged", fmt:"xlsx", objs:all, daily:true, email:"ops@rentals.co.in", sendH:"07", filter:"yesterday"}),
+    rpNew({name:"Airport runs", type:"travel_sheet", fmt:"pdf", objs:grp("Airport fleet"), weekly:true, email:"airport@rentals.co.in, ops@rentals.co.in", sendH:"08", filter:"lastweek"}),
+    rpNew({name:"Overspeeds this week", type:"overspeed", fmt:"html", objs:all, speed:"80", filter:"week"}),
+    rpNew({name:"Depot visits", type:"zone_in_out", fmt:"csv", objs:grp("City rentals"), zns:depots, filter:"yesterday"}),
+    rpNew({name:"Service due", type:"service", fmt:"pdf", objs:all, filter:"today"}),
+    rpNew({name:"Ravi speed graph", type:"speed_graph", fmt:"html", objs:["352094081234567"], filter:"today"})];
+  const g = (r, at, sch) => ({id:++RP.seq, date:at, rep:JSON.parse(JSON.stringify(r)), sch:sch});
+  RP.gen = [g(RP.list[0], YESTERDAY + " 07:00:12", true), g(RP.list[0], isoDay(TODAY, 2) + " 07:00:09", true),
+    g(RP.list[2], TODAY + " 11:42:30", false), g(RP.list[3], TODAY + " 09:15:04", false)];
+  RP.gen[0].rep = Object.assign(RP.gen[0].rep, rpRange("d2"));
+}
+const rpTf = r => ({preset:"custom", from:r.from, fromT:r.fromH + ":" + r.fromM, to:r.to, toT:r.toH + ":" + r.toM, stop:+r.stop || 1});
+
+/* ---- page ---- */
 function renderReports(){
-  const list = visible();
-  const ranges = [["7","Last 7 days"],["15","Last 15 days"],["30","Last 30 days"]];
-  const maxKm = Math.max.apply(null, list.map(a=>a.td).concat([1]));
-  const tot = list.reduce((s,a)=>s+a.td,0);
-  const rows = list.map(a=>
-    '<tr><td><span class="sdot"><i style="background:'+((a.s==="offline"||a.s==="pending")?"var(--n30)":statusFill(stKey(a)))+'"></i>'+esc(a.n)+'</span></td>'+
-    '<td class="num">'+(a.reg ? esc(a.reg) : '—')+'</td><td>'+esc(a.g||"Ungrouped")+'</td>'+
-    '<td class="r"><span class="distcell"><span class="distbar"><span style="width:'+(a.td/maxKm*100).toFixed(1)+'%"></span></span>'+
-      '<span class="dv">'+fD(a.td)+'</span></span></td>'+
-    '<td class="r">'+esc(a.tt)+'</td><td class="r">'+a.tc+'</td>'+
-    '<td class="r">'+(a.av ? fS(a.av) : "—")+'</td><td class="r">'+Math.round(a.odo * UN().k).toLocaleString("en-IN")+'</td></tr>').join("");
-  $("#view-reports").innerHTML =
-    '<div class="rep-head"><div><h2>Utilisation</h2>'+
-      '<p>'+list.length+' assets, '+fD(tot)+' '+dU()+' total. Built from trip records, not live position.</p></div>'+
-      '<div style="display:flex;gap:12px;align-items:center">'+
-        '<div class="rsel">'+ranges.map(r=>'<button class="rbtn'+(st.range===r[0]?" on":"")+'" data-range="'+r[0]+'">'+r[1]+'</button>').join("")+'</div>'+
-        '<button class="btn btn-primary" data-act="export">'+ico("i-down")+'Export CSV</button></div></div>'+
-    '<div class="tablewrap"><table><thead><tr><th>Asset</th><th>Registration</th><th>Group</th>'+
-      '<th class="r">Distance ('+dU()+')</th><th class="r">Driving</th><th class="r">Trips</th>'+
-      '<th class="r">Avg '+sU()+'</th><th class="r">Odometer</th></tr></thead><tbody>'+
-      (rows || '<tr><td colspan="8" style="color:var(--n60)">No assets match.</td></tr>')+'</tbody></table></div>';
+  rpSeed();
+  const el = $("#view-reports"), tabs = [["reports","Reports"],["generated","Generated"]];
+  if(el.dataset.tab !== RP.tab){
+    el.dataset.tab = RP.tab;
+    el.innerHTML = '<div class="rp-top"><h2>Reports</h2><div class="rp-tabs" role="tablist">'+tabs.map(t=>
+        '<button role="tab" data-rptab="'+t[0]+'" aria-selected="'+(RP.tab === t[0])+'" class="'+(RP.tab === t[0] ? "on" : "")+'">'+t[1]+'</button>').join("")+'</div></div>'+
+      '<div class="rp-card"><div class="rp-bar"><div class="search">'+ico("i-search")+'<input id="rp-q" type="search" placeholder="Search" aria-label="Search reports" autocomplete="off" value="'+esc(RP.q)+'"></div>'+
+        '<div class="rp-tools" id="rp-tools"></div></div><div id="rp-body"></div></div>';
+  }
+  renderRpBody();
+}
+const rpTick = on => '<span class="rp-yn '+(on ? "y" : "n")+'" title="'+(on ? "Yes" : "No")+'">'+ico(on ? "i-check" : "i-close")+'</span>';
+function rpPager(key, P){
+  const pg = st.pg[key], b = (m, t, ch, off) => '<button class="ib" data-pgm="'+key+':'+m+'" title="'+t+'" aria-label="'+t+'"'+(off ? " disabled" : "")+'>'+ch+'</button>';
+  return '<div class="pg-nav">'+b("first", "First page", "«", pg.p <= 1)+b("prev", "Previous page", "‹", pg.p <= 1)+'<span>Page '+(P.total ? pg.p : 0)+' of '+P.pages+'</span>'+
+    b("next", "Next page", "›", pg.p >= P.pages)+b("last", "Last page", "»", pg.p >= P.pages)+
+    '<select data-pgn="'+key+'" aria-label="Rows per page">'+PER[key].map(n=>'<option'+(n === pg.n ? " selected" : "")+'>'+n+'</option>').join("")+'</select></div>'+
+    '<span class="pg-view">'+(P.total === 0 ? "No records to view" : P.total === 1 ? "1 record" : P.total + " records")+'</span>';
+}
+function renderRpBody(){
+  const el = $("#rp-body"); if(!el) return;
+  const q = RP.q.trim().toLowerCase(), gen = RP.tab === "generated";
+  const th = (k, t, cls, srt) => { const S = gen ? RP.gsort : RP.sort, on = S.k === k;
+    return '<th'+(cls ? ' class="'+cls+'"' : '')+'><button class="sortb'+(on ? " on" + (S.dir < 0 ? " desc" : "") : "")+'" data-rpsort="'+k+'">'+t+ico("i-chev")+'</button></th>'; };
+  const cnt = r => ({objects:r.objs.length, markers:r.mks.length, zones:r.zns.length, sensors:r.sens.length});
+  if(!gen){
+    const sv = {name:r => r.name.toLowerCase(), type:r => RT_NAME[r.type], format:r => r.fmt, objects:r => r.objs.length, markers:r => r.mks.length, zones:r => r.zns.length,
+      sensors:r => r.sens.length, daily:r => +r.daily, weekly:r => +r.weekly}[RP.sort.k];
+    const list = RP.list.filter(r => !q || (r.name + " " + RT_NAME[r.type]).toLowerCase().indexOf(q) !== -1)
+      .sort((x, y)=>{ const a = sv(x), b = sv(y); return (a < b ? -1 : a > b ? 1 : 0) * RP.sort.dir; });
+    const P = pageOf(list, "reports"), allOn = P.rows.length > 0 && P.rows.every(r => RP.sel.has(r.id));
+    el.innerHTML = '<div class="set-table rp-table"><table><thead><tr><th class="cb"><input type="checkbox" data-rpall'+(allOn ? " checked" : "")+' aria-label="Select all on page"></th>'+
+        th("name","Name")+th("type","Type")+th("format","Format","c")+th("objects","Assets","c")+th("markers","Markers","c")+th("zones","Zones","c")+th("sensors","Sensors","c")+
+        th("daily","Daily","c")+th("weekly","Weekly","c")+'<th class="c">Actions</th></tr></thead><tbody>'+
+      (P.rows.length ? P.rows.map(r=>{ const c = cnt(r);
+        return '<tr class="'+(RP.sel.has(r.id) ? "picked" : "")+'"><td class="cb"><input type="checkbox" data-rpsel="'+r.id+'"'+(RP.sel.has(r.id) ? " checked" : "")+' aria-label="Select '+esc(r.name)+'"></td>'+
+          '<td><b>'+esc(r.name)+'</b></td><td>'+esc(RT_NAME[r.type])+'</td><td class="c">'+r.fmt.toUpperCase()+'</td>'+
+          '<td class="c num">'+(c.objects === ASSETS.filter(a => a.s !== "pending").length ? "All" : c.objects)+'</td><td class="c num">'+c.markers+'</td><td class="c num">'+c.zones+'</td><td class="c num">'+c.sensors+'</td>'+
+          '<td class="c">'+rpTick(r.daily)+'</td><td class="c">'+rpTick(r.weekly)+'</td>'+
+          '<td class="c acts"><button class="ib" data-rpedit="'+r.id+'" title="Edit" aria-label="Edit '+esc(r.name)+'">'+ico("i-edit")+'</button>'+
+            '<button class="ib" data-rpgen="'+r.id+'" title="Generate" aria-label="Generate '+esc(r.name)+'">'+ico("i-play")+'</button>'+
+            '<button class="ib" data-rpdel="'+r.id+'" title="Delete" aria-label="Delete '+esc(r.name)+'">'+ico("i-trash")+'</button></td></tr>'; }).join("")
+        : '<tr><td colspan="11" class="muted rp-none">'+(q ? "No reports match the search." : "No reports")+'</td></tr>')+'</tbody></table></div>'+
+      '<div class="pg-foot rp-foot">'+ rpPager("reports", P) +'</div>';
+    $("#rp-tools").innerHTML = '<button class="ib pri" data-rp="add" title="Add report" aria-label="Add report">'+ico("i-plus")+'</button>'+
+      '<button class="ib" data-rp="refresh" title="Refresh" aria-label="Refresh">'+ico("i-refresh")+'</button>'+
+      '<button class="ib" data-rp="delsel" title="Delete selected" aria-label="Delete selected"'+(RP.sel.size ? "" : " disabled")+'>'+ico("i-trash")+'</button>';
+    return;
+  }
+  const sv = {date:g => g.date, name:g => g.rep.name.toLowerCase(), type:g => RT_NAME[g.rep.type], format:g => g.rep.fmt, objects:g => g.rep.objs.length,
+    zones:g => g.rep.zns.length, sensors:g => g.rep.sens.length, scheduled:g => +g.sch}[RP.gsort.k];
+  const list = RP.gen.filter(g => !q || (g.rep.name + " " + RT_NAME[g.rep.type] + " " + g.date).toLowerCase().indexOf(q) !== -1)
+    .sort((x, y)=>{ const a = sv(x), b = sv(y); return (a < b ? -1 : a > b ? 1 : 0) * RP.gsort.dir; });
+  const P = pageOf(list, "rgen"), allOn = P.rows.length > 0 && P.rows.every(g => RP.gsel.has(g.id));
+  el.innerHTML = '<div class="set-table rp-table"><table><thead><tr><th class="cb"><input type="checkbox" data-rpgall'+(allOn ? " checked" : "")+' aria-label="Select all on page"></th>'+
+      th("date","Date")+th("name","Name")+th("type","Type")+th("format","Format","c")+th("objects","Assets","c")+th("zones","Zones","c")+th("sensors","Sensors","c")+
+      th("scheduled","Scheduled","c")+'<th class="c">Actions</th></tr></thead><tbody>'+
+    (P.rows.length ? P.rows.map(g=>'<tr class="'+(RP.gsel.has(g.id) ? "picked" : "")+'"><td class="cb"><input type="checkbox" data-rpgsel="'+g.id+'"'+(RP.gsel.has(g.id) ? " checked" : "")+' aria-label="Select '+esc(g.rep.name)+'"></td>'+
+        '<td class="num">'+esc(g.date)+'</td><td><b>'+esc(g.rep.name)+'</b></td><td>'+esc(RT_NAME[g.rep.type])+'</td><td class="c">'+g.rep.fmt.toUpperCase()+'</td>'+
+        '<td class="c num">'+g.rep.objs.length+'</td><td class="c num">'+g.rep.zns.length+'</td><td class="c num">'+g.rep.sens.length+'</td><td class="c">'+rpTick(g.sch)+'</td>'+
+        '<td class="c acts"><button class="ib" data-rpopen="'+g.id+'" title="Open report" aria-label="Open '+esc(g.rep.name)+'">'+ico("i-eye")+'</button>'+
+          '<button class="ib" data-rpdl="'+g.id+'" title="Download report" aria-label="Download '+esc(g.rep.name)+'">'+ico("i-down")+'</button>'+
+          '<button class="ib" data-rpgdel="'+g.id+'" title="Delete report" aria-label="Delete '+esc(g.rep.name)+'">'+ico("i-trash")+'</button></td></tr>').join("")
+      : '<tr><td colspan="10" class="muted rp-none">'+(q ? "No generated reports match the search." : "No generated reports")+'</td></tr>')+'</tbody></table></div>'+
+    '<div class="pg-foot rp-foot">'+ rpPager("rgen", P) +'</div>';
+  $("#rp-tools").innerHTML = '<button class="ib" data-rp="refresh" title="Refresh" aria-label="Refresh">'+ico("i-refresh")+'</button>'+
+    '<button class="ib" data-rp="gdelsel" title="Delete selected" aria-label="Delete selected"'+(RP.gsel.size ? "" : " disabled")+'>'+ico("i-trash")+'</button>';
+}
+/* ---- Report properties ---- */
+function rpOpen(r){
+  rpSeed();
+  RP.form = JSON.parse(JSON.stringify(r || rpNew({})));
+  RP.isNew = !r; RP.err = {};
+  renderRpForm(); $("#rpmodal").classList.add("on");
+  setTimeout(()=>{ const i = $("#rp-name"); if(i) i.focus(); }, 30);
+}
+const rpClose = () => { RP.dd = null; rpDdPanel(); $("#rpmodal").classList.remove("on"); RP.form = null; };
+/* the five pickers (Assets, Markers, Zones, Sensors, Data items) are dropdowns, as in the live product:
+   the button sums up the choice; the panel has Search, [Select all], a checkbox per group and the
+   items sorted by name. Selections live in RP.form */
+const RPDD = {objs:{ent:"assets", all:"All assets", none:"No assets"}, mks:{ent:"markers", none:"No markers"}, zns:{ent:"zones", none:"No zones"},
+  sens:{ent:"sensors", none:"No sensors for selected assets"}, items:{ent:"data items", all:"All selected", none:"No data items"}};
+function rpDdRows(k){
+  const r = RP.form, pl = (L) => L.map(x => ({v:x.n, l:x.n, g:x.g || "Ungrouped"}));
+  let rows = k === "objs" ? ASSETS.filter(a => a.s !== "pending").map(a => ({v:a.imei, l:a.n, g:a.g || "Ungrouped"})) :
+    k === "mks" ? pl(PLC.markers) : k === "zns" ? pl(PLC.zones) :
+    k === "sens" ? ASSETS.filter(a => r.objs.indexOf(a.imei) !== -1).reduce((o, a)=>o.concat((a.sensors || []).map(x => ({v:x.name, l:x.name, g:a.n}))), []) :
+    diSet(r.type).reduce((o, g)=>o.concat(g[1].map(x => ({v:x, l:DI_L[x], g:g[0]}))), []);
+  return rows;
+}
+const rpDdVals = k => [...new Set(rpDdRows(k).map(x => x.v))];
+function rpDdSum(k){
+  const D = RPDD[k], sel = RP.form[k], all = rpDdVals(k);
+  if(!sel.length) return "Nothing selected";
+  if(D.all && all.length && all.every(v => sel.indexOf(v) !== -1)) return D.all;
+  if(sel.length === 1){ const x = rpDdRows(k).find(x => x.v === sel[0]); return x ? x.l : sel[0]; }
+  return sel.length + " " + D.ent + " selected";
+}
+const rpDdBtn = (k, off) => '<button type="button" class="rp-dd-t'+(RP.form[k].length ? " has" : "")+'" data-rpdd="'+k+'"'+(off ? " disabled" : "")+' aria-haspopup="listbox" aria-expanded="'+(RP.dd && RP.dd.k === k)+'">'+
+  '<span>'+esc(rpDdSum(k))+'</span>'+ico("i-chev")+'</button>';
+/* the open panel: fixed under (or over) its button, as wide as it */
+function rpDdPanel(){
+  let p = $("#rp-ddp");
+  if(!RP.dd || !RP.form){ if(p) p.remove(); return; }
+  const k = RP.dd.k, b = $('#rpsheet [data-rpdd="'+k+'"]'); if(!b){ RP.dd = null; if(p) p.remove(); return; }
+  if(!p){ p = document.createElement("div"); p.id = "rp-ddp"; p.className = "rp-ddp"; p.setAttribute("role", "listbox"); p.setAttribute("aria-multiselectable", "true"); $("#rpmodal").appendChild(p);
+    p.innerHTML = '<div class="rp-ddq">'+ico("i-search")+'<input type="search" placeholder="Search" aria-label="Filter '+RPDD[k].ent+'" data-rpddq></div><div class="rp-dds"></div>'; }
+  const R = b.getBoundingClientRect(), below = innerHeight - R.bottom - 8, above = R.top - 8, up = below < 220 && above > below, h = Math.max(140, Math.min(320, up ? above : below));
+  Object.assign(p.style, {left:Math.round(R.left) + "px", width:Math.round(R.width) + "px", maxHeight:h + "px", top:up ? "auto" : Math.round(R.bottom + 2) + "px", bottom:up ? Math.round(innerHeight - R.top + 2) + "px" : "auto"});
+  rpDdList();
+}
+function rpDdList(){
+  const p = $("#rp-ddp"); if(!p) return;
+  const k = RP.dd.k, sel = new Set(RP.form[k]), q = RP.dd.q.trim().toLowerCase(), rows = rpDdRows(k);
+  const groups = [...new Set(rows.map(x => x.g))].sort((a, b)=> a.localeCompare(b, undefined, {sensitivity:"base"}));
+  const vis = groups.map(g => { const all = rows.filter(x => x.g === g).sort((a, b)=> a.l.localeCompare(b.l, undefined, {sensitivity:"base"}));
+    return [g, all, g.toLowerCase().indexOf(q) !== -1 ? all : all.filter(x => (x.l + " " + x.v).toLowerCase().indexOf(q) !== -1)]; }).filter(x => x[2].length);
+  const shown = vis.reduce((o, x)=>o.concat(x[2]), []), on = v => sel.has(v);
+  const ck = (state, attr, lab) => '<input type="checkbox" '+attr+(state === 2 ? " checked" : "")+(state === 1 ? ' data-mixed="1"' : '')+' aria-label="'+esc(lab)+'">';
+  const st3 = L => L.length && L.every(x => on(x.v)) ? 2 : L.some(x => on(x.v)) ? 1 : 0;
+  let i = 0;
+  p.querySelector(".rp-dds").innerHTML = !rows.length ? '<div class="rp-dde">'+RPDD[k].none+'</div>' : !shown.length ? '<div class="rp-dde">No matches</div>' :
+    '<label class="rp-ddr sa">'+ck(st3(shown), "data-rpddall", "Select all visible")+'<span>[Select all]</span></label>'+
+    vis.map(x => '<label class="rp-ddr gh">'+ck(st3(x[1]), 'data-rpddg="'+esc(x[0])+'"', "Select all in group " + x[0])+'<span>'+esc(x[0])+'</span></label>'+
+      x[2].map(o => '<label class="rp-ddr'+(i++ % 2 ? " str" : "")+'" title="'+esc(o.l)+'"><input type="checkbox" data-rpddi="'+esc(o.v)+'"'+(on(o.v) ? " checked" : "")+' aria-label="Select '+esc(o.l)+'"><span>'+esc(o.l)+'</span></label>').join("")).join("");
+  p.querySelectorAll("[data-mixed]").forEach(c => { c.indeterminate = true; });
+  const b = $('#rpsheet [data-rpdd="'+k+'"]'); if(b){ b.querySelector("span").textContent = rpDdSum(k); b.classList.toggle("has", RP.form[k].length > 0); }
+}
+/* tick / untick one, a group, or everything shown */
+function rpDdToggle(t){
+  const k = RP.dd.k, r = RP.form, sel = new Set(r[k]), rows = rpDdRows(k), q = RP.dd.q.trim().toLowerCase();
+  const visible = rows.filter(x => !q || x.g.toLowerCase().indexOf(q) !== -1 || (x.l + " " + x.v).toLowerCase().indexOf(q) !== -1);
+  const flip = L => { const vs = [...new Set(L.map(x => x.v))], all = vs.every(v => sel.has(v)); vs.forEach(v => all ? sel.delete(v) : sel.add(v)); };
+  if(t.hasAttribute("data-rpddi")){ const v = t.dataset.rpddi; sel.has(v) ? sel.delete(v) : sel.add(v); }
+  else if(t.hasAttribute("data-rpddg")) flip(rows.filter(x => x.g === t.dataset.rpddg));
+  else if(t.hasAttribute("data-rpddall")) flip(visible);
+  r[k] = rpDdVals(k).filter(v => sel.has(v));
+  if(k === "objs"){ const ok = rpDdVals("sens"); r.sens = r.sens.filter(v => ok.indexOf(v) !== -1); const sb = $('#rpsheet [data-rpdd="sens"]');
+    if(sb){ sb.querySelector("span").textContent = rpDdSum("sens"); sb.disabled = !rtFlags(r.type).sensors || !ok.length; } }
+  rpDdList();
+}
+const rpDdClose = () => { RP.dd = null; rpDdPanel(); document.querySelectorAll('#rpsheet [data-rpdd]').forEach(b => b.setAttribute("aria-expanded", "false")); };
+function renderRpForm(){
+  if(RP.dd) rpDdClose();
+  const r = RP.form, F = rtFlags(r.type), E = RP.err;
+  /* labels sit above their fields; sections run across the window so both sides fill evenly */
+  const fl = (label, ctl, err, cls) => '<div class="rp-f'+(cls ? " " + cls : "")+(err ? " err" : "")+'"><label>'+label+'</label>'+ctl+(err ? '<span class="msg">'+esc(err)+'</span>' : '')+'</div>';
+  const sel = (id, opts, v, off, aria) => '<select id="'+id+'"'+(off ? " disabled" : "")+(aria ? ' aria-label="'+aria+'"' : '')+'>'+opts.map(o=>'<option value="'+esc(o[0])+'"'+(String(v) === String(o[0]) ? " selected" : "")+'>'+esc(o[1] || "—")+'</option>').join("")+'</select>';
+  const hm2 = (p, v1, v2, aria) => '<span class="rp-hm">'+sel("rp-"+p+"H", HH.map(x=>[x,x]), v1, false, aria + " hour")+'<b>:</b>'+sel("rp-"+p+"M", MM.map(x=>[x,x]), v2, false, aria + " minute")+'</span>';
+  const ck = (k, label, off) => '<label class="rp-ck'+(off ? " off" : "")+'"><input type="checkbox" id="rp-'+k+'"'+(r[k] ? " checked" : "")+(off ? " disabled" : "")+'><span>'+label+'</span></label>';
+  const sec = (title, body) => '<section class="rp-sec"><h3>'+title+'</h3>'+body+'</section>';
+  $("#rpsheet").innerHTML = '<div class="sheet-head"><span class="sheet-ico">'+ico("i-reports")+'</span><div style="flex:1"><h2 id="rphead">Report properties</h2></div>'+
+      '<button type="button" class="d-close" data-rpx="close" aria-label="Close" title="Close">'+ico("i-close")+'</button></div>'+
+    '<form class="form-body rp-form" id="rpform" novalidate autocomplete="off">'+
+      sec("Report", '<div class="rp-row r-top">'+
+        fl("Name", '<input id="rp-name" maxlength="30" value="'+esc(r.name)+'">', E.name)+
+        fl("Type", '<select id="rp-type">'+RTYPES.map(g=>'<optgroup label="'+g[0]+'">'+g[1].map(o=>'<option value="'+o[0]+'"'+(r.type === o[0] ? " selected" : "")+'>'+o[1]+'</option>').join("")+'</optgroup>').join("")+'</select>')+
+        fl("Format", sel("rp-fmt", RFMT, r.fmt))+'</div>'+
+        '<div class="rp-row r-5">'+
+        fl("Assets", rpDdBtn("objs"), E.objs)+fl("Markers", rpDdBtn("mks", !F.markers))+fl("Zones", rpDdBtn("zns", !F.zones))+
+        fl("Sensors", rpDdBtn("sens", !F.sensors || !rpDdVals("sens").length))+fl("Data items", rpDdBtn("items", !F.items), E.items)+'</div>')+
+      sec("Options", '<div class="rp-cks">'+
+        ck("ignoreEmpty", "Ignore empty reports")+ck("coords", "Show coordinates", !F.coords)+ck("addr", "Show addresses", !F.addr)+
+        ck("mkAddr", "Markers instead of addresses", !F.addr || !r.addr)+ck("znAddr", "Zones instead of addresses", !F.addr || !r.addr)+'</div>'+
+        '<div class="rp-row r-4">'+
+        fl("Stops", sel("rp-stop", STOP_OPTS.map(o => [String(o[0]), o[1]]), r.stop))+
+        fl("Speed limit ("+sU()+")", '<input id="rp-speed" inputmode="numeric" maxlength="3" value="'+esc(r.speed)+'">', E.speed)+
+        (r.type === "travel_sheet_dn" ? fl("Night starts", hm2("ns", r.nsH, r.nsM, "Night starts"))+fl("Night ends", hm2("ne", r.neH, r.neM, "Night ends")) : '')+
+        (r.type === "rag" || r.type === "rag_driver" ? fl("Lowest score", '<input id="rp-ragLo" value="'+esc(r.ragLo)+'">')+fl("Highest score", '<input id="rp-ragHi" value="'+esc(r.ragHi)+'">') : '')+'</div>')+
+      '<div class="rp-two">'+
+        sec("Schedule", '<div class="rp-cks">'+ck("daily", "Daily")+ck("weekly", "Weekly")+'</div>'+
+          '<div class="rp-row r-sched">'+fl("Send via e-mail", '<input id="rp-email" placeholder="one@example.com, two@example.com" value="'+esc(r.email)+'">', E.email)+
+          fl("Send at <small>(daily / weekly)</small>", hm2("send", r.sendH, r.sendM, "Scheduled send"))+'</div>')+
+        sec("Time period", '<div class="rp-row r-time">'+fl("Filter", sel("rp-filter", RFILTER, r.filter))+
+          fl("Time from", '<span class="rp-dt"><input type="date" id="rp-from" value="'+r.from+'" max="'+TODAY+'">'+hm2("from", r.fromH, r.fromM, "Time from")+'</span>', E.time)+
+          fl("Time to", '<span class="rp-dt"><input type="date" id="rp-to" value="'+r.to+'" max="'+TODAY+'">'+hm2("to", r.toH, r.toM, "Time to")+'</span>')+'</div>')+
+      '</div><button type="submit" hidden></button></form>'+
+    '<div class="sheet-foot"><span></span><div class="foot-acts"><button type="button" class="btn btn-quiet btn-sm" data-rpx="close">Cancel</button>'+
+      '<button type="button" class="btn btn-quiet btn-sm" data-rpx="generate">'+ico("i-play")+'Generate</button>'+
+      '<button type="button" class="btn btn-primary btn-sm" data-rpx="save">Save</button></div></div>';
+}
+/* form → RP.form */
+function rpRead(){
+  const r = RP.form, v = id => ($("#rp-" + id) || {}).value, c = id => !!($("#rp-" + id) || {}).checked;
+  const F = rtFlags(r.type);
+  Object.assign(r, {name:v("name").trim(), fmt:v("fmt"), ignoreEmpty:c("ignoreEmpty"), coords:c("coords"), addr:c("addr"),
+    mkAddr:c("mkAddr"), znAddr:c("znAddr"), stop:v("stop"), speed:v("speed").replace(/\D/g, "").slice(0, 3), daily:c("daily"), weekly:c("weekly"), email:v("email").trim(),
+    sendH:v("sendH"), sendM:v("sendM"), filter:v("filter"), from:v("from"), fromH:v("fromH"), fromM:v("fromM"), to:v("to"), toH:v("toH"), toM:v("toM")});
+  /* picks a type doesn't use are not kept */
+  if(!F.markers) r.mks = [];
+  if(!F.zones) r.zns = [];
+  if(!F.sensors) r.sens = [];
+  if(!r.addr){ r.mkAddr = false; r.znAddr = false; }
+  if($("#rp-nsH")) Object.assign(r, {nsH:v("nsH"), nsM:v("nsM"), neH:v("neH"), neM:v("neM")});
+  if($("#rp-ragLo")) Object.assign(r, {ragLo:v("ragLo"), ragHi:v("ragHi")});
+  return r;
+}
+function rpCheck(r, save){
+  const E = {};
+  if(save && !r.name) E.name = "Give the report a name.";
+  if(!r.objs.length) E.objs = "At least one asset must be selected.";
+  if(rtFlags(r.type).items && !r.items.length) E.items = "Pick at least one data item.";
+  if(r.email && r.email.split(/[,;]\s*/).some(x => x && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(x))) E.email = "Check the e-mail addresses.";
+  if((r.daily || r.weekly) && !r.email) E.email = "Add an e-mail address to send the scheduled report to.";
+  if(!r.from || !r.to) E.time = "Pick both dates.";
+  else if(r.from + r.fromH + r.fromM > r.to + r.toH + r.toM) E.time = "The start is after the end.";
+  RP.err = E;
+  if(Object.keys(E).length){ renderRpForm(); const f = $("#rpsheet .rp-f.err input, #rpsheet .rp-f.err select, #rpsheet .rp-f.err button"); if(f) f.focus(); return false; }
+  return true;
+}
+function rpSave(){
+  const r = rpRead(); if(!rpCheck(r, true)) return;
+  const i = RP.list.findIndex(x => x.id === r.id);
+  if(i === -1) RP.list.push(r); else RP.list[i] = r;
+  rpClose(); renderReports();
+  toast("Report saved" + (r.daily || r.weekly ? " · sent " + [r.daily && "daily", r.weekly && "weekly"].filter(Boolean).join(" and ") + " at " + r.sendH + ":" + r.sendM : ""));
+}
+/* generate: adds a row to Generated and opens the report */
+function rpGenerate(r, fromForm){
+  const doc = rpBuild(r);
+  if(r.ignoreEmpty && doc.empty){ toast("Nothing to report in this period — not generated (Ignore empty reports is on)"); return; }
+  const now = demoNow(), g = {id:++RP.seq, date:dmy(now) + " " + hhmmss(now), rep:JSON.parse(JSON.stringify(r)), sch:false, doc:doc};
+  if(!g.rep.name) g.rep.name = RT_NAME[r.type];
+  RP.gen.unshift(g);
+  if(RP.tab === "generated") renderRpBody();
+  rpView(g);
+  if(!fromForm) toast("Generated · " + g.rep.name);
+}
+
+/* ---- building a report from the sample data ---- */
+const rpLL = p => [BOX.lat0 + (1 - p.y / VH) * (BOX.lat1 - BOX.lat0), BOX.lng0 + p.x / VW * (BOX.lng1 - BOX.lng0)];
+function rpBuild(r){
+  const tf = rpTf(r), sel = ASSETS.filter(a => r.objs.indexOf(a.imei) !== -1 && a.s !== "pending"), t = r.type, F = rtFlags(t);
+  const items = F.items ? diAll(t).filter(k => r.items.indexOf(k) !== -1) : [];
+  const lim = +r.speed || (/underspeed/.test(t) ? 20 : SPEED_LIMIT);
+  const kpl = a => +((a.fuel || {}).summer) || 14, price = a => +((a.fuel || {}).cost) || 102.5;
+  const pos = (a, ll, place) => {
+    const out = [];
+    if(r.coords && F.coords) out.push(ll[0].toFixed(6) + ", " + ll[1].toFixed(6));
+    if(r.addr && F.addr) out.push(r.mkAddr ? (nearestMarker({lat:ll[0], lng:ll[1]}) || {n:"—"}).n : r.znAddr ? a.zone : (place ? place + ", Hyderabad" : a.loc));
+    return out.join(" · ") || "—";
+  };
+  const tPt = (a, tr, f) => { const pts = tripPts(a, tr.key); return pts ? rpLL(alongPath(pts, f)) : [a.lat, a.lng]; };
+  const tripsOf = a => tripsInRange(a, tf).slice().reverse().reduce((o, g)=>o.concat(g.trips.map(x => Object.assign({dt:g.dt}, x))), []);
+  const loMin = (Date.parse(tf.to + "T" + tf.toT + ":00Z") - Date.parse(tf.from + "T" + tf.fromT + ":00Z")) / 60000;
+  const litres = (a, km) => km / kpl(a);
+  /* value of one data item: [shown, number for the Total row] */
+  const sumOf = (a, T) => {
+    const km = T.reduce((s, x)=>s + x.km, 0), mv = T.reduce((s, x)=>s + x.min, 0), idle = T.reduce((s, x)=>s + x.idle, 0), L = litres(a, km);
+    return {route_start:T.length ? dtm(T[0].dt, T[0].s0) : "—", route_end:T.length ? dtm(T[T.length - 1].dt, T[T.length - 1].s1) : "—",
+      route_length:[fD(km, 2) + " " + dU(), km], move_duration:[durTxt(mv), mv], stop_duration:[durTxt(Math.max(0, Math.round(loMin - mv))), Math.max(0, loMin - mv)],
+      stop_count:[String(Math.max(0, T.length - 1)), Math.max(0, T.length - 1)], top_speed:T.length ? fS(Math.max.apply(null, T.map(x => x.mx))) + " " + sU() : "—",
+      avg_speed:mv ? fS(Math.round(km / (mv / 60))) + " " + sU() : "—", overspeed_count:[String(T.filter(x => x.mx > lim).length), T.filter(x => x.mx > lim).length],
+      underspeed_count:[String(T.filter(x => x.av < lim).length), T.filter(x => x.av < lim).length],
+      fuel_consumption:[L.toFixed(2) + " l", L], avg_fuel_consumption:(100 / kpl(a)).toFixed(2) + " l", fuel_cost:[(L * price(a)).toFixed(2) + " " + PREFS.cur, L * price(a)],
+      engine_work:[durTxt(mv + idle), mv + idle], engine_idle:[durTxt(idle), idle], odometer:Math.round(a.odo).toLocaleString("en-IN") + " km",
+      engine_hours:engHours(a).toLocaleString("en-IN") + " h", driver:driverOf(a) || "—", trailer:a.trailer || "—",
+      custom_fields:(a.cfields || []).map(c => c.name + ": " + c.value).join("; ") || "—",
+      imei:a.imei, group:a.g || "Ungrouped", transport_model:a.veh || "—", vin:a.vin || "—", plate_number:a.reg || "—", gps_device:"Teltonika " + a.model, sim_card_number:a.sim || "—",
+      time:dmy(new Date(NOW.getTime() - a.ago * 60000)) + " " + hhmmss(new Date(NOW.getTime() - a.ago * 60000)), position:pos(a, [a.lat, a.lng]),
+      speed:fS(a.s === "moving" ? a.spd : 0) + " " + sU(), altitude:a.alt + " m", angle:a.ang + "°",
+      status:a.s === "moving" ? "Moving " + a.dur : a.s === "offline" ? "Offline" : isIdle(a) ? "Idle " + a.dur : "Stopped " + a.dur};
+  };
+  const cell = v => Array.isArray(v) ? v : [v == null ? "—" : String(v), null];
+  const sections = [];
+  const table = (title, rowsets, totals) => {
+    /* rowsets: list of {k:value}; items in order */
+    let rows = rowsets.map(o => items.filter(k => k !== "total").map(k => cell(o[k])));
+    const cols = items.filter(k => k !== "total").map(k => DI_L[k]);
+    if(items.indexOf("total") !== -1 && rows.length && totals !== false){
+      const sums = cols.map((_, i)=> rows.some(x => x[i][1] != null) ? rows.reduce((s, x)=>s + (x[i][1] || 0), 0) : null);
+      const ks = items.filter(k => k !== "total");
+      rows = rows.concat([ks.map((k, i)=> i === 0 && sums[0] == null ? ["Total", null] : sums[i] == null ? ["", null] :
+        [/duration|work|idle/.test(k) ? durTxt(Math.round(sums[i])) : /length/.test(k) ? fD(sums[i], 2) + " " + dU() : /fuel_consumption/.test(k) ? sums[i].toFixed(2) + " l" :
+          /cost/.test(k) ? sums[i].toFixed(2) + " " + PREFS.cur : String(Math.round(sums[i])), null])]);
+      rows[rows.length - 1].total = true;
+    }
+    sections.push({title:title, cols:cols, rows:rows.map(x => { const o = x.map(c => c[0]); o.total = x.total; return o; })});
+  };
+  const merged = /general_merged|overspeed_count|underspeed_count|object_info|current_position|rag/.test(t);
+  if(merged){
+    const list = t === "current_position_off" ? sel.filter(a => a.s === "offline") : sel;
+    const rowsets = list.map(a => { const o = sumOf(a, tripsOf(a)), m = Object.assign({}, o);
+      if(/rag/.test(t)){ const n = o.overspeed_count[1], h = (parseInt(a.imei.slice(-2), 10) || 3);
+        Object.assign(m, {overspeed_score:(Math.max(0, 5 - n * .8)).toFixed(1), harsh_acceleration_score:(3 + h % 20 / 10).toFixed(1),
+          harsh_braking_score:(2.6 + h % 23 / 10).toFixed(1), harsh_cornering_score:(3.2 + h % 17 / 10).toFixed(1)}); }
+      return m; });
+    const who = t === "rag_driver" ? list.map(a => driverOf(a) || a.n) : list.map(a => a.n);
+    const before = items.slice(); items.unshift("__a"); DI_L.__a = t === "rag_driver" ? "Driver" : "Asset";
+    rowsets.forEach((o, i)=>{ o.__a = [who[i], null]; });
+    table("", rowsets);
+    items.splice(0, items.length, ...before);
+  } else if(/graph/.test(t)){
+    sel.forEach(a=>{
+      const pk = histPackets(a, tf), key = {speed_graph:"spd", altitude_graph:"alt", acc_graph:"ign", sensor_graph:"volt"}[t];
+      if(!key || pk.length < 2){ sections.push({title:a.n, none:/fuel|temperature/.test(t) ? "This asset has no " + (/fuel/.test(t) ? "fuel level" : "temperature") + " sensor." : "No data in this period."}); return; }
+      sections.push({title:a.n, chart:pk.map(p => [p.fix, key === "ign" ? (p.ign === "On" ? 1 : 0) : +p[key]]),
+        unit:{spd:sU(), alt:"m", ign:"", volt:"V"}[key], label:{spd:"Speed", alt:"Altitude", ign:"Ignition", volt:r.sens[0] || "External voltage"}[key]});
+    });
+  } else if(/routes/.test(t)){
+    sel.forEach(a=>{ const T = tripsOf(a);
+      sections.push({title:a.n, map:T.map(x => tripPts(a, x.key)).filter(Boolean), stops:t === "routes_stops", none:T.length ? "" : "No movement in this period."});
+      if(T.length && items.length){ const o = sumOf(a, T); table("", [o]); sections[sections.length - 1].sub = true; }
+    });
+  } else if(t === "image_gallery"){
+    sel.forEach(a => sections.push({title:a.n, none:"No images in this period. Images come from a camera connected to the tracker."}));
+  } else sel.forEach(a=>{
+    const T = tripsOf(a), set = [];
+    if(/^drives_stops/.test(t)){
+      T.forEach((x, i)=>{
+        const L = litres(a, x.km);
+        set.push({status:"Moving", start:dtm(x.dt, x.s0), end:dtm(x.dt, x.s1), duration:[durTxt(x.min), x.min], move_duration:[durTxt(x.min), x.min], stop_duration:["0 min", 0],
+          route_length:[fD(x.km, 2) + " " + dU(), x.km], top_speed:fS(x.mx) + " " + sU(), avg_speed:fS(x.av) + " " + sU(), fuel_consumption:[L.toFixed(2) + " l", L],
+          avg_fuel_consumption:(100 / kpl(a)).toFixed(2) + " l", fuel_cost:[(L * price(a)).toFixed(2) + " " + PREFS.cur, L * price(a)], engine_work:[durTxt(x.min), x.min],
+          engine_idle:[durTxt(x.idle), x.idle], driver:driverOf(a) || "—", trailer:a.trailer || "—"});
+        const nx = T[i + 1];
+        if(nx){ const gap = (Date.parse(nx.dt) - Date.parse(x.dt)) / 60000 + nx.s0 - x.s1;
+          if(gap >= tf.stop) set.push({status:"Stopped", start:dtm(x.dt, x.s1), end:dtm(nx.dt, nx.s0), duration:[durTxt(gap), gap], move_duration:["0 min", 0], stop_duration:[durTxt(gap), gap],
+            route_length:["0 " + dU(), 0], top_speed:"—", avg_speed:"—", fuel_consumption:["0.00 l", 0], avg_fuel_consumption:"—", fuel_cost:["0.00 " + PREFS.cur, 0],
+            engine_work:["0 min", 0], engine_idle:["0 min", 0], driver:driverOf(a) || "—", trailer:a.trailer || "—"}); }
+      });
+    } else if(/travel_sheet|^trip$/.test(t)){
+      const nS = +r.nsH * 60 + +r.nsM, nE = +r.neH * 60 + +r.neM, night = m => nS > nE ? (m >= nS || m < nE) : (m >= nS && m < nE);
+      let odo = a.odo - T.reduce((s, x)=>s + x.km, 0);
+      T.forEach(x=>{ const L = litres(a, x.km);
+        set.push({time_a:dtm(x.dt, x.s0) + (t === "travel_sheet_dn" ? (night(x.s0) ? " (night)" : " (day)") : ""), position_a:pos(a, tPt(a, x, 0), x.a), odometer_a:Math.round(odo).toLocaleString("en-IN") + " km",
+          time_b:dtm(x.dt, x.s1), position_b:pos(a, tPt(a, x, 1), x.b), odometer_b:Math.round(odo + x.km).toLocaleString("en-IN") + " km",
+          duration:[durTxt(x.min), x.min], route_length:[fD(x.km, 2) + " " + dU(), x.km], top_speed:fS(x.mx) + " " + sU(), avg_speed:fS(x.av) + " " + sU(),
+          fuel_consumption:[L.toFixed(2) + " l", L], avg_fuel_consumption:(100 / kpl(a)).toFixed(2) + " l", fuel_cost:[(L * price(a)).toFixed(2) + " " + PREFS.cur, L * price(a)],
+          driver:driverOf(a) || "—", trailer:a.trailer || "—"});
+        odo += x.km; });
+    } else if(t === "mileage_daily"){
+      const days = [...new Set(T.map(x => x.dt))];
+      days.forEach(d=>{ const D = T.filter(x => x.dt === d), o = sumOf(a, D);
+        set.push(Object.assign({}, o, {time:d, start:dtm(d, D[0].s0), end:dtm(d, D[D.length - 1].s1)})); });
+    } else if(t === "overspeed" || t === "underspeed"){
+      T.filter(x => t === "overspeed" ? x.mx > lim : x.av < lim).forEach(x=>{
+        const m = Math.round((x.s0 + x.s1) / 2), d = 2 + x.key % 5;
+        set.push({start:dtm(x.dt, m), end:dtm(x.dt, m + d), duration:[durTxt(d), d], top_speed:fS(x.mx) + " " + sU(), avg_speed:fS(t === "overspeed" ? Math.max(lim + 1, x.mx - 6) : x.av) + " " + sU(),
+          overspeed_position:pos(a, tPt(a, x, .5), x.a), underspeed_position:pos(a, tPt(a, x, .5), x.a)});
+      });
+    } else if(/zone_in_out|marker_in_out/.test(t)){
+      const isZ = /zone/.test(t), names = isZ ? r.zns : r.mks, src = isZ ? PLC.zones : PLC.markers;
+      if(names.length) T.forEach((x, i)=>{ const n = names[(x.key + i) % names.length], pl = src.find(z => z.n === n), nx = T[i + 1];
+        const out = nx ? (Date.parse(nx.dt) - Date.parse(x.dt)) / 60000 + nx.s0 - x.s1 : 0; if(!nx || out < tf.stop) return;
+        const c = pl ? pl.pts.reduce((s, p)=>[s[0] + p[0] / pl.pts.length, s[1] + p[1] / pl.pts.length], [0, 0]) : [a.lat, a.lng];
+        const o = {duration:[durTxt(out), out], route_length:["0.00 " + dU(), 0], engine_hours:"0 h"};   /* parked inside: engine off */
+        o[isZ ? "zone_in" : "marker_in"] = dtm(x.dt, x.s1); o[isZ ? "zone_out" : "marker_out"] = dtm(nx.dt, nx.s0);
+        o[isZ ? "zone_name" : "marker_name"] = n; o[isZ ? "zone_position" : "marker_position"] = c[0].toFixed(6) + ", " + c[1].toFixed(6);
+        set.push(o); });
+      if(/gen/.test(t) && set.length) set.unshift(Object.assign({}, sumOf(a, T)));
+    } else if(t === "events"){
+      eventsAll(a).filter(e => e.key >= tfLo(tf) && e.key <= tfHi(tf) && !st.evDel.has(e.id)).sort((x, y)=> x.key < y.key ? -1 : 1)
+        .forEach(e => set.push({time:evTime(e), event:[e.title, 1], speed:(evSpeed(e) || "0") + " " + sU(), event_position:pos(a, evLatLng(e), e.place)}));
+    } else if(t === "service"){
+      (a.services || []).forEach(s => { const stt = serviceStatus(a, s);
+        set.push({service:s.name, last_service:[s.lastOdo ? Math.round(+s.lastOdo).toLocaleString("en-IN") + " km" : "", s.lastDate || ""].filter(Boolean).join(" · ") || "—",
+          status:stt.map(x => x.text).join(" · ") || "—"}); });
+    } else if(t === "logic_sensors"){
+      const S = (a.sensors || []).filter(s => s.rtype === "logic" && (!r.sens.length || r.sens.indexOf(s.name) !== -1));
+      S.forEach(s => T.forEach(x => set.push({sensor:s.name, activation_time:dtm(x.dt, x.s0), deactivation_time:dtm(x.dt, x.s1), duration:durTxt(x.min),
+        activation_position:pos(a, tPt(a, x, 0), x.a), deactivation_position:pos(a, tPt(a, x, 1), x.b)})));
+    } else if(t === "route_data_sensors"){
+      const S = (a.sensors || []).filter(s => r.sens.indexOf(s.name) !== -1);
+      histPackets(a, tf).slice(0, 400).forEach(p => { const o = {time:dmy(p.fix) + " " + hhmmss(p.fix), position:pos(a, [p.lat, p.lng]), speed:fS(p.spd) + " " + sU(), altitude:p.alt + " m", angle:p.ang + "°"};
+        S.forEach(s => { o["s:" + s.name] = s.param === "io239" ? (p.ign === "On" ? s.t1 || "On" : s.t0 || "Off") : s.param === "io66" ? p.volt + " V" : "—"; });
+        set.push(o); });
+      S.forEach(s => { items.push("s:" + s.name); DI_L["s:" + s.name] = s.name; });
+    } else if(t === "activity"){
+      histPackets(a, tf).slice(0, 400).forEach(p => set.push({time:dmy(p.fix) + " " + hhmmss(p.fix), ign_status:p.ign, condition:p.spd > 0 ? "Moving" : p.ign === "On" ? "Idle" : "Stopped",
+        speed:fS(p.spd) + " " + sU(), address:pos(a, [p.lat, p.lng])}));
+    } else if(t === "activity_summary" || t === "general"){
+      if(T.length || t === "general") set.push(sumOf(a, T));
+    }
+    /* tasks, RFID logbook, DTC, expenses, fuel fillings / thefts, temperature slice: no such data on the sample assets */
+    if(set.length) table(a.n, set);
+    else sections.push({title:a.n, none:/fuel/.test(t) ? "No fuel level sensor on this asset." : /temperature/.test(t) ? "No temperature sensor on this asset." : "No data in this period."});
+    if(t === "route_data_sensors") items.splice(items.length - (a.sensors || []).filter(s => r.sens.indexOf(s.name) !== -1).length);
+  });
+  const empty = !sections.some(s => (s.rows && s.rows.length) || s.chart || (s.map && s.map.length));
+  return {title:r.name || RT_NAME[t], type:RT_NAME[t], period:tf.from + " " + tf.fromT + " – " + tf.to + " " + tf.toT, sections:ignoreFilter(r, sections), empty:empty};
+}
+const ignoreFilter = (r, S) => r.ignoreEmpty ? S.filter(s => !s.none) : S;
+/* a small line chart for the graphical reports */
+function rpChart(s){
+  const W = 760, H = 170, L = 40, R = 12, T = 12, B = 24, n = s.chart.length;
+  const vs = s.chart.map(p => p[1]), top = Math.max(1, Math.max.apply(null, vs)), lo = Math.min(0, Math.min.apply(null, vs));
+  const X = i => L + i / (n - 1) * (W - L - R), Y = v => T + (1 - (v - lo) / (top - lo)) * (H - T - B);
+  const line = s.chart.map((p, i)=> X(i).toFixed(1) + "," + Y(p[1]).toFixed(1)).join(" ");
+  const ax = [0, .25, .5, .75, 1].map(f => Math.round(f * (n - 1))).map(i => '<text x="'+X(i).toFixed(1)+'" y="'+(H - 6)+'" text-anchor="'+(i === 0 ? "start" : i === n - 1 ? "end" : "middle")+'">'+
+    (dmy(s.chart[0][0]) !== dmy(s.chart[n - 1][0]) ? shortDay(dmy(s.chart[i][0])) + " " : "")+hhmm(s.chart[i][0])+'</text>').join("");
+  return '<svg class="rpv-chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(s.label)+'">'+
+    [lo, (lo + top) / 2, top].map(v => '<line x1="'+L+'" x2="'+(W - R)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="#E3E7EB"/><text x="'+(L - 6)+'" y="'+(Y(v) + 3)+'" text-anchor="end">'+(Math.round(v * 10) / 10)+'</text>').join("")+
+    '<polyline points="'+line+'" fill="none" stroke="#10161B" stroke-width="1.6" stroke-linejoin="round"/>'+ax+'</svg>';
+}
+function rpMap(s){
+  const all = s.map.reduce((o, p)=>o.concat(p), []); if(!all.length) return "";
+  const xs = all.map(p => p[0]), ys = all.map(p => p[1]), x0 = Math.min.apply(null, xs) - 20, y0 = Math.min.apply(null, ys) - 20;
+  const w = Math.max.apply(null, xs) - x0 + 20, h = Math.max.apply(null, ys) - y0 + 20;
+  return '<svg class="rpv-map" viewBox="'+x0+' '+y0+' '+w+' '+h+'" role="img" aria-label="Route map">'+
+    s.map.map(p => '<polyline points="'+p.map(q => q.join(",")).join(" ")+'" fill="none" stroke="'+PREFS.routeCol+'" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>'+
+      (s.stops ? '<circle cx="'+p[p.length - 1][0]+'" cy="'+p[p.length - 1][1]+'" r="7" fill="#2F6FEB"/><text x="'+p[p.length - 1][0]+'" y="'+(p[p.length - 1][1] + 3.5)+'" text-anchor="middle" fill="#fff" font-size="9" font-weight="700">P</text>' : '')).join("")+
+    '<circle cx="'+s.map[0][0][0]+'" cy="'+s.map[0][0][1]+'" r="5" fill="#0E9F6E"/></svg>';
+}
+function rpDocHTML(d){
+  return '<div class="rpv"><h1>'+esc(d.title)+'</h1><p class="rpv-m">'+esc(d.type)+' · '+esc(d.period)+'</p>'+
+    (d.sections.length ? d.sections.map(s => (s.sub ? '' : (s.title ? '<h2>'+esc(s.title)+(s.chart ? '<small> · '+esc(s.label)+(s.unit ? ' ('+esc(s.unit)+')' : ' (1 = on)')+'</small>' : '')+'</h2>' : ''))+
+      (s.none ? '<p class="rpv-none">'+esc(s.none)+'</p>' : s.chart ? rpChart(s) : s.map ? rpMap(s) :
+      '<div class="rpv-t"><table><thead><tr>'+s.cols.map(c => '<th>'+esc(c)+'</th>').join("")+'</tr></thead><tbody>'+
+        s.rows.map(r => '<tr'+(r.total ? ' class="tot"' : '')+'>'+r.map(c => '<td>'+esc(c)+'</td>').join("")+'</tr>').join("")+'</tbody></table></div>')).join("")
+      : '<p class="rpv-none">Nothing to report in this period.</p>')+'</div>';
+}
+const RPV_CSS = '.rpv{font:13px/1.45 Inter,system-ui,sans-serif;color:#10161B}.rpv h1{font-size:18px;margin:0 0 2px}.rpv h2{font-size:13.5px;margin:18px 0 6px}'+
+  '.rpv-m{margin:0;color:#5B6670;font-size:12px}.rpv h2 small{font-weight:400;color:#5B6670}.rpv-none{color:#5B6670;font-size:12.5px;margin:4px 0}.rpv-t{overflow:auto;border:1px solid #DDE2E7;border-radius:6px}'+
+  '.rpv table{border-collapse:collapse;width:100%;font-size:12px}.rpv th{background:#F5F7F9;text-align:left;font-weight:600;color:#4A545D;padding:6px 9px;border-bottom:1px solid #DDE2E7;white-space:nowrap}'+
+  '.rpv td{padding:6px 9px;border-bottom:1px solid #EEF1F3;white-space:nowrap}.rpv tr.tot td{font-weight:600;background:#F5F7F9}'+
+  '.rpv svg{width:100%;height:auto;display:block;font-size:10px;fill:#6B7680}.rpv-map{max-height:340px;background:#EDEFF2;border-radius:6px}';
+/* viewer */
+function rpView(g){
+  if(!g.doc) g.doc = rpBuild(g.rep);
+  RP.view = g;
+  $("#rvsheet").innerHTML = '<div class="sheet-head"><span class="sheet-ico">'+ico("i-reports")+'</span><div style="flex:1"><h2 id="rvhead">Generated report</h2></div>'+
+      '<button class="btn btn-quiet btn-sm" data-rv="dl">'+ico("i-down")+'Download '+g.rep.fmt.toUpperCase()+'</button>'+
+      '<button class="d-close" data-rv="close" aria-label="Close" title="Close">'+ico("i-close")+'</button></div>'+
+    '<div class="form-body rv-body"><style>'+RPV_CSS+'</style>'+rpDocHTML(g.doc)+'</div>';
+  $("#rvmodal").classList.add("on");
+}
+const rvClose = () => { $("#rvmodal").classList.remove("on"); RP.view = null; };
+function rpDownload(g){
+  if(!g.doc) g.doc = rpBuild(g.rep);
+  const d = g.doc, base = (g.rep.name || "report").replace(/\W+/g, "-") + "_" + g.date.slice(0, 10), f = g.rep.fmt;
+  if(f === "html"){ downloadFile('<!DOCTYPE html><html><head><meta charset="utf-8"><title>'+esc(d.title)+'</title><style>body{margin:24px}'+RPV_CSS+'</style></head><body>'+rpDocHTML(d)+'</body></html>', base + ".html", "text/html"); toast("Downloaded " + base + ".html"); return; }
+  if(f === "csv"){
+    const rows = [];
+    d.sections.forEach(s => { if(!s.rows) return; rows.push([s.title || d.title]); rows.push(s.cols); s.rows.forEach(r => rows.push(r)); rows.push([]); });
+    if(!rows.length){ toast("Nothing to download — this report has no table"); return; }
+    downloadCSV(rows, base + ".csv"); toast("Downloaded " + base + ".csv"); return;
+  }
+  toast(f.toUpperCase() + " file is produced by the server · the prototype downloads HTML and CSV");
 }
 
 /* ================= settings =================
@@ -6742,9 +7746,10 @@ function placeShapes(){
   let g = '';
   const editing = F && F.id;
   /* only ticked places are drawn (the row tick in Places), and only if they're set to visible */
-  PLC.zones.forEach(z => { if(z.on && PL.sel.has(z.id) && z.id !== editing) g += zone(z, false); });
-  PLC.routes.forEach(r => { if(r.on && PL.sel.has(r.id) && r.id !== editing) g += route(r, false); });
-  PLC.markers.forEach(m => { if(m.on && PL.sel.has(m.id) && m.id !== editing) g += marker(m); });
+  /* map toolbar: zones / routes / markers on or off */
+  if(st.mo.zones) PLC.zones.forEach(z => { if(z.on && PL.sel.has(z.id) && z.id !== editing) g += zone(z, false); });
+  if(st.mo.routes) PLC.routes.forEach(r => { if(r.on && PL.sel.has(r.id) && r.id !== editing) g += route(r, false); });
+  if(st.mo.markers) PLC.markers.forEach(m => { if(m.on && PL.sel.has(m.id) && m.id !== editing) g += marker(m); });
   if(F){
     g += F.type === "zones" ? zone(F, true) : F.type === "routes" ? route(F, true) : marker(F);
     if(F.type !== "markers") F.pts.forEach(p => { g += '<circle cx="'+mX(p).toFixed(1)+'" cy="'+mY(p).toFixed(1)+'" r="'+f2(3.2)+'" fill="#FFFFFF" stroke="'+F.col+'" stroke-width="'+f2(1.6)+'"/>'; });
@@ -7269,21 +8274,62 @@ function followFromHash(){
   const m = /^#follow=(\d{6,})$/.exec(location.hash); if(!m) return;
   const a = ASSETS.find(x => x.imei === m[1]); if(!a) return;
   $("#do-login").click();
+  st.fo = a; FO.info = true; FO.follow = true;
   st.follow = a; st.followAll = false; st.sel = null; st.listOpen = false;
-  document.title = "Follow (" + a.n + ")";
-  document.body.classList.add("follow-only");
+  document.title = "Follow — " + a.n;
+  document.body.classList.add("follow-only", "fi-on");
   render(); renderFollowInfo(a);
+  clearInterval(FO.t); FO.t = setInterval(()=>{ const c = $("#fo-status"); if(c && st.fo) c.textContent = foStatus(st.fo); }, 1000);
+}
+/* the Follow page, as the live product: a Data | Value table (General · Location · Sensors, items from
+   Settings → User interface → Data list) beside a map that follows just this asset; Info and Follow
+   switches, the map layer and the asset's name in the corner */
+const FO = {info:true, follow:true, t:null};
+/* "Moving 0 h 48 min 12 s": the state and how long it has lasted, ticking every second */
+function foStatus(a){
+  const off = a.s === "offline", lab = off ? "Offline" : isIdle(a) ? "Engine idle" : a.s === "moving" ? "Moving" : "Stopped";
+  const since = off ? a.ago : durMin(a.dur);   /* minutes in this state */
+  let sec = Math.max(0, Math.round(since * 60 + (demoNow() - NOW) / 1000));
+  const d = Math.floor(sec / 86400), h = Math.floor(sec % 86400 / 3600), mi = Math.floor(sec % 3600 / 60), ss = sec % 60, out = [];
+  if(d) out.push(d + " d"); if(d || h) out.push(h + " h"); if(d || h || mi) out.push(mi + " min"); out.push(ss + " s");
+  return lab + " " + out.join(" ");
 }
 function renderFollowInfo(a){
-  const el = $("#followinfo"), pend = a.s === "pending";
-  const d = new Date(NOW.getTime() - a.ago * 60000);
-  el.hidden = false;
-  el.innerHTML = '<div class="fi-h"><b>Follow ('+esc(a.n)+')</b>'+(pend ? '' : '<span>'+esc(a.n)+' ('+(a.s === "moving" ? fS(a.spd) : 0)+' '+sU()+')</span>')+'</div>'+
-    (pend ? '<p class="fi-wait">Waiting for a valid position…</p>' :
-    '<table class="fi-t"><tbody>'+[["Address", a.loc], ["Angle", a.ang + "° " + a.hd], ["Altitude", a.alt + " m"], ["Odometer", Math.round(a.odo * UN().k).toLocaleString("en-IN") + " " + dU()],
-      ["Position", a.lat.toFixed(6) + ", " + a.lng.toFixed(6)], ["Time", dmy(d) + " " + hhmmss(d)], ["Speed", (a.s === "moving" ? fS(a.spd) : 0) + " " + sU()]].map(r =>
-      '<tr><th>'+r[0]+'</th><td>'+esc(r[1])+'</td></tr>').join("")+'</tbody></table>');
+  const el = $("#followinfo"), pend = a.s === "pending", off = a.s === "offline";
+  const tPos = new Date(NOW.getTime() - a.ago * 60000), tSrv = new Date(tPos.getTime() + 4000), dt = d => dmy(d) + " " + hhmmss(d);
+  const spd = (a.s === "moving" ? fS(a.spd) : 0) + " " + sU(), dash = '<span class="muted">—</span>';
+  const v = x => x ? esc(x) : dash;
+  const gen = [dlOn("odometer") && ["Odometer", Math.round(a.odo * UN().k).toLocaleString("en-IN") + " " + dU()], dlOn("engine_hours") && ["Engine hours", engHours(a).toLocaleString("en-IN") + " h"],
+    dlOn("status") && ["Status", '<span id="fo-status">'+esc(foStatus(a))+'</span>', true], dlOn("model") && ["Model", v(a.veh), true], dlOn("vin") && ["VIN", v(a.vin), true],
+    dlOn("plate_number") && ["Plate", v(a.reg), true], dlOn("sim_number") && ["SIM card number", v(a.sim), true]].filter(Boolean);
+  const maps = "https://www.google.com/maps?q=" + a.lat.toFixed(6) + "," + a.lng.toFixed(6);
+  const loc = pend ? [] : [dlOn("address") && ["Address", esc(a.loc), true], dlOn("altitude") && ["Altitude", a.alt + " m"], dlOn("angle") && ["Angle", a.ang + " °"],
+    dlOn("position") && ["Position", '<a class="lnk" href="'+maps+'" target="_blank" rel="noopener">'+a.lat.toFixed(6)+' °, '+a.lng.toFixed(6)+' °</a>', true],
+    dlOn("speed") && ["Speed", spd], dlOn("time_position") && ["Time (position)", dt(tPos)], dlOn("time_server") && ["Time (server)", dt(tSrv)]].filter(Boolean);
+  const sens = (a.sensors || []).filter(x => x.dl).sort((x, y)=> x.name.localeCompare(y.name)).map(x => { const r = sensorVal(a, x, off); return [esc(x.name), r === null ? dash : r, true]; });
+  const sec = (t, rows) => rows.length ? '<tr class="fo-sec"><td colspan="2">'+t+'</td></tr>'+rows.map(r => '<tr><td>'+r[0]+'</td><td>'+(r[2] ? r[1] : esc(r[1]))+'</td></tr>').join("") : '';
+  el.hidden = !FO.info;
+  el.innerHTML = '<table class="fo-t"><thead><tr><th>Data</th><th>Value</th></tr></thead><tbody>'+
+    sec("General", gen) + (pend ? '<tr><td colspan="2" class="muted fo-wait">Waiting for a valid position…</td></tr>' : sec("Location", loc) + sec("Sensors", sens))+'</tbody></table>';
+  const c = $("#followctl");
+  c.hidden = false;
+  c.innerHTML = '<label class="fo-ck"><input type="checkbox" data-fo="info"'+(FO.info ? " checked" : "")+'> Info</label>'+
+    '<label class="fo-ck"><input type="checkbox" data-fo="follow"'+(FO.follow ? " checked" : "")+'> Follow</label>'+
+    '<select id="fo-layer" aria-label="Map layer" title="Map layer">'+[...$("#fl-layer").options].map(o => '<option'+(o.selected ? " selected" : "")+'>'+esc(o.text)+'</option>').join("")+'</select>'+
+    '<b class="fo-name">'+esc(a.n)+'</b>';
+  document.body.classList.toggle("fi-on", FO.info);
 }
+$("#followctl").addEventListener("change", e=>{
+  const t = e.target, a = st.fo; if(!a) return;
+  if(t.id === "fo-layer"){ $("#fl-layer").value = t.value; toast("Map layer: " + t.value + " — basemaps arrive with the map SDK"); return; }
+  if(t.dataset.fo === "info"){ FO.info = t.checked; renderFollowInfo(a); renderMap(); return; }
+  if(t.dataset.fo === "follow"){
+    FO.follow = t.checked;
+    /* follow off: the map stays where it is and stops moving with the asset */
+    if(!FO.follow){ const f = followFit(); st.zoom = f.z; st.zc = f.c; st.follow = null; } else st.follow = a;
+    renderMap();
+  }
+});
 setTimeout(followFromHash, 0);
 
 /* ================= admin control panel (r21) =================
@@ -8701,7 +9747,7 @@ $("#impbar").addEventListener("click", e=>{
 /* ---------------- drawer ---------------- */
 const DNAV = [
   {k:"live",     icon:"i-live",       t:"Live map", s:"Fleet positions, right now"},
-  {k:"reports",  icon:"i-reports",    t:"Reports",  s:"Utilisation, distance and trips"},
+  {k:"reports",  icon:"i-reports",    t:"Reports",  s:"Build, schedule and download reports"},
   {k:"groups",   icon:"i-groups-cog", t:"Groups",   s:"Create groups and assign assets"},
   {k:"settings", icon:"i-settings",   t:"Settings", s:"Assets, alert rules, account and more"}
 ];
@@ -8960,24 +10006,37 @@ $("#followpill").addEventListener("click", e=>{
   if(st.followAll){ st.followAll = false; render(); toast("Stopped following all assets"); return; }
   const n = st.follows.size === 1 ? [...st.follows][0].n : st.follows.size + " assets"; st.follows.clear(); render(); toast("Stopped following " + n);
 });
-$("#recentre").addEventListener("click", ()=>{ st.follow = null; st.followAll = false; PL.focus = null; st.zoom = 1; st.zc = null; saveMapView(); render(); toast("Map fitted to all assets"); });
-$("#zin").addEventListener("click", ()=>{
-  if(st.followAll){ st.followAll = false; renderLeft(); }
-  if(!st.zc) st.zc = st.sel && st.sel.s !== "pending" ? [px(st.sel), py(st.sel)] : [VW/2, VH/2];
-  st.zoom = Math.min(4, +(st.zoom * 1.5).toFixed(3)); saveMapView(); renderMap(); });
-$("#zout").addEventListener("click", ()=>{
-  if(st.followAll){ st.followAll = false; renderLeft(); }
-  st.zoom = Math.max(1, +(st.zoom / 1.5).toFixed(3)); if(st.zoom < 1.01){ st.zoom = 1; } saveMapView(); renderMap(); });
-$("#layersbtn").addEventListener("click", e=>{ e.stopPropagation(); toggleLayers(); });
-$("#layerpop").addEventListener("change", e=>{
-  const i = e.target.dataset.kmlon; if(i == null) return;
-  KMLS[+i].active = e.target.checked; renderMap(); renderSettingsIfOpen();
+$("#mapbar").addEventListener("click", e=>{ const b = e.target.closest("[data-mb]"); if(b && !b.disabled) mapBarClick(b.dataset.mb); });
+$("#histbar").addEventListener("click", e=>{ const b = e.target.closest("[data-mb]"); if(b && !b.disabled) mapBarClick(b.dataset.mb); });
+document.addEventListener("fullscreenchange", renderMapBar);
+/* cluster bubble: zoom in on it */
+$("#mapslot").addEventListener("click", e=>{
+  const c = e.target.closest("[data-clu]"); if(!c || PL.form) return;
+  const p = c.dataset.clu.split(",").map(Number);
+  st.follow = null; st.followAll = false; st.zc = p; st.zoom = Math.min(4, Math.max(2, +(st.zoom * 2).toFixed(3))); saveMapView(); renderMap();
 });
-$("#layerpop").addEventListener("click", e=>{
-  if(e.target.closest('[data-lp="manage"]')){ toggleLayers(false); openSettings("kml"); }
+/* image gallery */
+$("#igmodal").addEventListener("click", e=>{
+  const t = e.target;
+  if(t === e.currentTarget){ igClose(); return; }
+  const r = t.closest("[data-igrow]");
+  if(r && !t.closest(".cb")){ IG.cur = +r.dataset.igrow; IG.big = false; renderIg(); return; }
+  const b = t.closest("[data-ig]"); if(!b || b.disabled) return;
+  const k = b.dataset.ig;
+  if(k === "close") igClose();
+  else if(k === "show" || k === "refresh"){ IG.shown = igFilter(); IG.page = 1; IG.sel.clear(); if(!IG.shown.some(x => x.id === IG.cur)) IG.cur = null; renderIg(); if(k === "refresh") toast("Images refreshed"); }
+  else if(k === "prev" || k === "next"){ IG.page += k === "next" ? 1 : -1; renderIg(); }
+  else if(k === "big"){ IG.big = !IG.big; renderIg(); }
+  else if(k === "delsel"){ const n = IG.sel.size; igDelete(new Set(IG.sel), "Delete " + n + " image(s)?"); }
+  else if(k === "delall"){ const ids = new Set(IG.list.filter(x => x.a.imei === IG.obj).map(x => x.id)); igDelete(ids, "Delete ALL images for this asset?"); }
 });
-document.addEventListener("pointerdown", e=>{
-  if(!$("#layerpop").hidden && !e.target.closest("#layerpop") && !e.target.closest("#layersbtn")) toggleLayers(false);
+$("#igmodal").addEventListener("change", e=>{
+  const t = e.target, id = t.id;
+  if(t.matches("[data-igsel]")){ const i = +t.dataset.igsel; t.checked ? IG.sel.add(i) : IG.sel.delete(i); renderIg(); return; }
+  if(t.matches("[data-igall]")){ document.querySelectorAll("#igsheet [data-igsel]").forEach(c => { const i = +c.dataset.igsel; t.checked ? IG.sel.add(i) : IG.sel.delete(i); }); renderIg(); return; }
+  if(id === "ig-obj"){ IG.obj = t.value; renderIg(); return; }
+  if(id === "ig-filter"){ IG.filter = t.value; if(t.value !== "custom") Object.assign(IG, rpRange(t.value)); renderIg(); return; }
+  const m = /^ig-(from|to)(H|M)?$/.exec(id); if(m) IG[m[1] + (m[2] || "")] = t.value;
 });
 /* Live cards: arrows scroll one card; the arrows follow the scroll position */
 $("#detail").addEventListener("click", e=>{
@@ -9154,9 +10213,79 @@ $("#smod").addEventListener("keydown", e=>{
 });
 
 $("#view-reports").addEventListener("click", e=>{
-  const r = e.target.closest("[data-range]");
-  if(r){ st.range = r.dataset.range; renderReports(); return; }
-  if(e.target.closest('[data-act="export"]')) toast("CSV export queued");
+  const t = e.target;
+  const tb = t.closest("[data-rptab]");
+  if(tb){ RP.tab = tb.dataset.rptab; renderReports(); return; }
+  if(pagerEvent(e, renderRpBody)) return;
+  const so = t.closest("[data-rpsort]");
+  if(so){ const S = RP.tab === "generated" ? RP.gsort : RP.sort, k = so.dataset.rpsort; if(S.k === k) S.dir *= -1; else { S.k = k; S.dir = k === "date" ? -1 : 1; } renderRpBody(); return; }
+  const byId = (L, v) => L.find(x => x.id === +v);
+  const ed = t.closest("[data-rpedit]"); if(ed){ rpOpen(byId(RP.list, ed.dataset.rpedit)); return; }
+  const gn = t.closest("[data-rpgen]"); if(gn){ rpGenerate(byId(RP.list, gn.dataset.rpgen)); return; }
+  const dl = t.closest("[data-rpdel]");
+  if(dl){ const x = byId(RP.list, dl.dataset.rpdel); confirmBox("Delete report", "Delete " + x.name + "?", "Delete", ()=>{ RP.list = RP.list.filter(y => y !== x); RP.sel.delete(x.id); closeConfirm(); renderRpBody(); toast("Report deleted"); }); return; }
+  const op = t.closest("[data-rpopen]"); if(op){ rpView(byId(RP.gen, op.dataset.rpopen)); return; }
+  const gd = t.closest("[data-rpdl]"); if(gd){ rpDownload(byId(RP.gen, gd.dataset.rpdl)); return; }
+  const gx = t.closest("[data-rpgdel]");
+  if(gx){ const x = byId(RP.gen, gx.dataset.rpgdel); confirmBox("Delete report", "Delete this generated report?", "Delete", ()=>{ RP.gen = RP.gen.filter(y => y !== x); RP.gsel.delete(x.id); closeConfirm(); renderRpBody(); toast("Generated report deleted"); }); return; }
+  const b = t.closest("[data-rp]"); if(!b) return;
+  const k = b.dataset.rp;
+  if(k === "add") rpOpen(null);
+  else if(k === "refresh"){ renderRpBody(); toast("Reports refreshed"); }
+  else if(k === "delsel" || k === "gdelsel"){
+    const gen = k === "gdelsel", S = gen ? RP.gsel : RP.sel, n = S.size;
+    if(!n){ toast("Please select reports to delete"); return; }
+    confirmBox("Delete reports", n === 1 ? "Delete 1 selected report?" : "Delete " + n + " selected reports?", "Delete", ()=>{
+      if(gen) RP.gen = RP.gen.filter(x => !S.has(x.id)); else RP.list = RP.list.filter(x => !S.has(x.id));
+      S.clear(); closeConfirm(); renderRpBody(); toast(n + (n === 1 ? " report" : " reports") + " deleted"); });
+  }
+});
+$("#view-reports").addEventListener("change", e=>{
+  const t = e.target;
+  if(pagerEvent(e, renderRpBody)) return;
+  const gen = RP.tab === "generated", S = gen ? RP.gsel : RP.sel;
+  if(t.matches("[data-rpsel],[data-rpgsel]")){ const id = +(t.dataset.rpsel || t.dataset.rpgsel); t.checked ? S.add(id) : S.delete(id); renderRpBody(); return; }
+  if(t.matches("[data-rpall],[data-rpgall]")){ document.querySelectorAll(gen ? "#rp-body [data-rpgsel]" : "#rp-body [data-rpsel]").forEach(i => { const id = +(i.dataset.rpsel || i.dataset.rpgsel); t.checked ? S.add(id) : S.delete(id); }); renderRpBody(); }
+});
+$("#view-reports").addEventListener("input", e=>{ if(e.target.id === "rp-q"){ RP.q = e.target.value; st.pg.reports.p = 1; st.pg.rgen.p = 1; renderRpBody(); } });
+/* Report properties window */
+$("#rpmodal").addEventListener("click", e=>{
+  const t = e.target;
+  if(t.closest("#rp-ddp")){
+    const c = t.closest(".rp-ddr"); if(!c) return;
+    e.preventDefault(); rpDdToggle(c.querySelector("input")); return;
+  }
+  const dd = t.closest("[data-rpdd]");
+  if(dd){ const k = dd.dataset.rpdd; if(RP.dd && RP.dd.k === k){ rpDdClose(); return; } if(RP.dd) rpDdClose();
+    RP.dd = {k:k, q:""}; dd.setAttribute("aria-expanded", "true"); rpDdPanel(); const q = $("#rp-ddp input"); if(q) q.focus(); return; }
+  if(RP.dd) rpDdClose();
+  if(t === e.currentTarget){ rpClose(); return; }
+  const x = t.closest("[data-rpx]"); if(!x) return;
+  if(x.dataset.rpx === "close") rpClose();
+  else if(x.dataset.rpx === "save") rpSave();
+  else if(x.dataset.rpx === "generate"){ const r = rpRead(); if(rpCheck(r, false)) rpGenerate(r, true); }
+});
+$("#rpmodal").addEventListener("change", e=>{
+  const t = e.target, r = RP.form; if(!r) return;
+  if(t.id === "rp-type"){ rpRead(); r.type = t.value; r.items = diAll(r.type); RP.err = {}; renderRpForm(); return; }
+  if(t.id === "rp-filter"){ rpRead(); if(t.value) Object.assign(r, rpRange(t.value)); renderRpForm(); return; }
+  if(t.id === "rp-addr" || t.id === "rp-mkAddr" || t.id === "rp-znAddr"){
+    rpRead(); if(t.id === "rp-mkAddr" && r.mkAddr) r.znAddr = false; if(t.id === "rp-znAddr" && r.znAddr) r.mkAddr = false; renderRpForm(); return; }
+  if(/^rp-(from|to)/.test(t.id)){ const f = $("#rp-filter"); if(f) f.value = ""; }
+});
+$("#rpmodal").addEventListener("input", e=>{
+  const t = e.target;
+  if(t.matches("[data-rpddq]") && RP.dd){ RP.dd.q = t.value; rpDdList(); return; }
+  if(t.id === "rp-speed") t.value = t.value.replace(/\D/g, "").slice(0, 3);
+  const f = t.closest(".rp-f.err"); if(f) f.classList.remove("err");
+});
+$("#rpmodal").addEventListener("submit", e=>{ e.preventDefault(); rpSave(); });
+/* the panel follows its button; scrolling the form closes it */
+$("#rpmodal").addEventListener("scroll", e=>{ if(RP.dd && !e.target.closest("#rp-ddp")) rpDdClose(); }, true);
+addEventListener("resize", ()=>{ if(RP.dd) rpDdPanel(); });
+$("#rvmodal").addEventListener("click", e=>{
+  if(e.target === e.currentTarget || e.target.closest('[data-rv="close"]')){ rvClose(); return; }
+  if(e.target.closest('[data-rv="dl"]') && RP.view) rpDownload(RP.view);
 });
 $("#menubtn").addEventListener("click", openMenu);
 addEventListener("resize", ()=>{ moveInd(false); updateFades(); drawGraph(); closeVMenu(); });
@@ -9182,6 +10311,17 @@ $("#amodal").addEventListener("click", e=>{
   if(e.target === $("#amodal") || e.target.closest('[data-aact="close"]')){ closeAdd(); return; }
   const t = e.target, kindOf = () => AF.tab;
   if(OBS.menu && !t.closest(".ob-tools .xp")){ OBS.menu = false; if(!t.closest("[data-ob]")) renderAF(); }
+  /* Cameras tab */
+  const vq = t.closest("[data-vdq]"); if(vq){ AF.vd = camRead(); camQuick(+vq.dataset.vdq); return; }
+  const ve = t.closest("[data-vde]"); if(ve){ AF.vd = camRead(); openCam(camList(AF.a).find(c => c.id === +ve.dataset.vde)); return; }
+  const vx = t.closest("[data-vdx]");
+  if(vx){ const c = camList(AF.a).find(x => x.id === +vx.dataset.vdx); AF.vd = camRead();
+    confirmBox("Remove camera CH" + c.channel + "?", "Clips already saved are kept.", "Remove", ()=>{ AF.a.cams = camList(AF.a).filter(x => x !== c); closeConfirm(); renderAF(); toast("Camera CH" + c.channel + " removed"); }); return; }
+  const vd = t.closest("[data-vd]");
+  if(vd){ AF.vd = camRead();
+    if(vd.dataset.vd === "add") openCam(null);
+    else { AF.a.video = Object.assign({}, AF.vd); AF.vdMsg = "Saved."; renderAF(); setTimeout(()=>{ AF.vdMsg = ""; if(AF.mode && AF.tab === "cameras"){ AF.vd = camRead(); renderAF(); } }, 2500); }
+    return; }
   const tb = t.closest("[data-aftab]");
   if(tb){ afReadTab(); AF.tab = tb.dataset.aftab; OBS.sel.clear(); OBS.menu = false; renderAF(); return; }
   const ob = t.closest("[data-ob]");
@@ -9219,6 +10359,7 @@ $("#amodal").addEventListener("dblclick", e=>{ const r = e.target.closest("[data
 $("#amodal").addEventListener("change", e=>{
   const t = e.target;
   if(t.id === "xuf-meas"){ afReadTab(); renderAF(); return; }
+  if(t.id === "xvf-source"){ AF.vd = camRead(); renderAF(); return; }
   /* a tick switches its value box on or off */
   const row = t.closest(".cnum, .acc-row");
   if(row && t.type === "checkbox"){ const x = row.querySelector("input[type=number], select"); if(x) x.disabled = !t.checked; }
@@ -9246,6 +10387,12 @@ $("#obmodal").addEventListener("input", e=>{
 });
 $("#obmodal").addEventListener("change", e=>{
   if(e.target.id === "xof-rtype"){ obRead(); renderOb(); return; }
+  /* camera: picking what it looks at fills the name, and a new cabin camera starts private and mirrored */
+  if(e.target.id === "xof-role" && OBS.kind === "camera"){
+    const was = OBS.item.role, o = readFields(flat(camFields()), OBS.item, "xo"), r = e.target.value;
+    if(!o.name || o.name === CAM_ROLE(was)) o.name = CAM_ROLE(r);
+    if(!o.id){ o.private = r === "cabin"; o.mirrored = r === "cabin"; }
+    OBS.item = o; renderOb(); return; }
   const row = e.target.closest(".cnum");
   if(row && e.target.type === "checkbox"){ const x = row.querySelector("input[type=number]"); if(x) x.disabled = !e.target.checked; }
 });
@@ -9435,12 +10582,15 @@ $("#do-login").addEventListener("click", ()=> setTimeout(ntfStart, 300));
 document.addEventListener("keydown", e=>{
   if(e.key !== "Escape") return;
   if(NTF.open){ ntfClose(true); return; }
-  if(!$("#layerpop").hidden){ toggleLayers(false); $("#layersbtn").focus(); }
+  if($("#igmodal").classList.contains("on")){ if($("#cfmodal").classList.contains("on")) closeConfirm(); else igClose(); }
   else if($("#vmenu").classList.contains("on")) closeVMenu(true);
   else if($("#pgmodal").classList.contains("on")) closePg();
   else if(OD.menu){ OD.menu = false; renderOD(); }
   else if($("#odmodal").classList.contains("on")) closeOD();
   else if($("#cfmodal").classList.contains("on")) closeConfirm();
+  else if($("#rvmodal").classList.contains("on")) rvClose();
+  else if(RP.dd){ const k = RP.dd.k; rpDdClose(); const b = $('#rpsheet [data-rpdd="'+k+'"]'); if(b) b.focus(); }
+  else if($("#rpmodal").classList.contains("on")) rpClose();
   else if($("#icmodal").classList.contains("on")) closeIconPicker();
   else if($("#obmodal").classList.contains("on")) closeOb();
   else if(OBS.menu && AF.mode){ OBS.menu = false; renderAF(); }
