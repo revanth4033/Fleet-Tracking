@@ -650,9 +650,13 @@ button{background:none;border:0;cursor:pointer;padding:0}
 .rp-hm b{font-weight:500;color:var(--n60)}
 .rp-dt{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .rp-f .rp-dt input[type=date]{width:150px}
-#rvsheet.rv-sheet{width:min(1100px,100%);max-width:none;height:min(780px,90vh)}
+#rvsheet.rv-sheet{width:min(1240px,100%);max-width:none;height:min(800px,90vh)}
 .rv-sheet .sheet-head .btn{gap:6px}
-.rv-body{overflow:auto}
+.rv-body{overflow:auto;padding:var(--s5) var(--s6)}
+/* a report with one table fills the window: its header stays put while rows scroll */
+.rv-body:has(.rpv.one){overflow:hidden}
+.rv-body .rpv.one{display:flex;flex-direction:column;min-height:0;flex:1}
+.rv-body .rpv.one .rpv-t{flex:0 1 auto;min-height:0}
 @media (max-width:980px){ .rp-row.r-5{grid-template-columns:repeat(3,minmax(0,1fr))} }
 @media (max-width:760px){ .rp-two,.rp-row.r-top,.rp-row.r-4{grid-template-columns:1fr} .rp-row.r-5{grid-template-columns:1fr 1fr} }
 table{width:100%;border-collapse:collapse;font-size:12.5px}
@@ -2818,7 +2822,7 @@ td.sh-none{text-align:center;padding:var(--s6) var(--s4) !important;white-space:
         <p class="lg-regmsg" id="lg-regmsg" role="status"></p>
         <div class="lg-regacts"><button type="button" class="btn btn-quiet" data-lg="back">Back to sign in</button><button type="button" class="btn btn-primary" data-lg="create">Create account</button></div>
       </div>
-      <p class="login-foot">Demo build r48 — any credentials will work.</p>
+      <p class="login-foot">Demo build r49 — any credentials will work.</p>
     </div>
   </div>
 </section>
@@ -6519,18 +6523,32 @@ function rpMap(s){
       (s.stops ? '<circle cx="'+p[p.length - 1][0]+'" cy="'+p[p.length - 1][1]+'" r="7" fill="#2F6FEB"/><text x="'+p[p.length - 1][0]+'" y="'+(p[p.length - 1][1] + 3.5)+'" text-anchor="middle" fill="#fff" font-size="9" font-weight="700">P</text>' : '')).join("")+
     '<circle cx="'+s.map[0][0][0]+'" cy="'+s.map[0][0][1]+'" r="5" fill="#0E9F6E"/></svg>';
 }
+/* a column reads as numbers when every filled cell starts with a digit and is not a date */
+function rpNumCols(s){
+  return s.cols.map((c, i) => { const v = s.rows.map(r => String(r[i] ?? "")).filter(x => x && x !== "—");
+    return v.length > 0 && v.every(x => /^-?\d/.test(x) && !/^\d{4}-\d{2}-\d{2}/.test(x)); });
+}
+function rpTable(s){
+  const n = rpNumCols(s), al = i => n[i] ? ' class="r"' : '';
+  return '<div class="rpv-t"><table><thead><tr>'+s.cols.map((c, i) => '<th'+al(i)+'>'+esc(c)+'</th>').join("")+'</tr></thead><tbody>'+
+    s.rows.map(r => '<tr'+(r.total ? ' class="tot"' : '')+'>'+r.map((c, i) => '<td'+al(i)+'>'+esc(c)+'</td>').join("")+'</tr>').join("")+'</tbody></table></div>';
+}
 function rpDocHTML(d){
-  return '<div class="rpv"><h1>'+esc(d.title)+'</h1><p class="rpv-m">'+esc(d.type)+' · '+esc(d.period)+'</p>'+
+  const one = d.sections.length === 1 && d.sections[0].rows && !d.sections[0].none;
+  return '<div class="rpv'+(one ? ' one' : '')+'"><header class="rpv-hd"><h1>'+esc(d.title)+'</h1><p class="rpv-m">'+esc(d.type)+' · '+esc(d.period)+'</p></header>'+
     (d.sections.length ? d.sections.map(s => (s.sub ? '' : (s.title ? '<h2>'+esc(s.title)+(s.chart ? '<small> · '+esc(s.label)+(s.unit ? ' ('+esc(s.unit)+')' : ' (1 = on)')+'</small>' : '')+'</h2>' : ''))+
-      (s.none ? '<p class="rpv-none">'+esc(s.none)+'</p>' : s.chart ? rpChart(s) : s.map ? rpMap(s) :
-      '<div class="rpv-t"><table><thead><tr>'+s.cols.map(c => '<th>'+esc(c)+'</th>').join("")+'</tr></thead><tbody>'+
-        s.rows.map(r => '<tr'+(r.total ? ' class="tot"' : '')+'>'+r.map(c => '<td>'+esc(c)+'</td>').join("")+'</tr>').join("")+'</tbody></table></div>')).join("")
+      (s.none ? '<p class="rpv-none">'+esc(s.none)+'</p>' : s.chart ? rpChart(s) : s.map ? rpMap(s) : rpTable(s))).join("")
       : '<p class="rpv-none">Nothing to report in this period.</p>')+'</div>';
 }
-const RPV_CSS = '.rpv{font:13px/1.45 Inter,system-ui,sans-serif;color:#10161B}.rpv h1{font-size:18px;margin:0 0 2px}.rpv h2{font-size:13.5px;margin:18px 0 6px}'+
-  '.rpv-m{margin:0;color:#5B6670;font-size:12px}.rpv h2 small{font-weight:400;color:#5B6670}.rpv-none{color:#5B6670;font-size:12.5px;margin:4px 0}.rpv-t{overflow:auto;border:1px solid #DDE2E7;border-radius:6px}'+
-  '.rpv table{border-collapse:collapse;width:100%;font-size:12px}.rpv th{background:#F5F7F9;text-align:left;font-weight:600;color:#4A545D;padding:6px 9px;border-bottom:1px solid #DDE2E7;white-space:nowrap}'+
-  '.rpv td{padding:6px 9px;border-bottom:1px solid #EEF1F3;white-space:nowrap}.rpv tr.tot td{font-weight:600;background:#F5F7F9}'+
+const RPV_CSS = '.rpv{font:13px/1.45 Inter,system-ui,sans-serif;color:#10161B}.rpv-hd{margin-bottom:16px}.rpv h1{font-size:18px;line-height:1.3;margin:0 0 4px}.rpv h2{font-size:13.5px;margin:24px 0 10px}'+
+  '.rpv-m{margin:0;color:#5B6670;font-size:12px}.rpv h2 small{font-weight:400;color:#5B6670}.rpv-none{color:#5B6670;font-size:12.5px;margin:4px 0}'+
+  '.rpv-t{overflow:auto;border:1px solid #DDE2E7;border-radius:8px;background:#fff}'+
+  '.rpv table{border-collapse:separate;border-spacing:0;width:100%;font-size:12.5px}'+
+  '.rpv th,.rpv td{padding:0 16px;height:40px;text-align:left;white-space:nowrap;border-bottom:1px solid #EEF1F3;background:#fff}'+
+  '.rpv th{position:sticky;top:0;z-index:1;height:38px;background:#F5F7F9;font-size:11.5px;font-weight:600;color:#4A545D;border-bottom-color:#DDE2E7}'+
+  '.rpv th:first-child,.rpv td:first-child{position:sticky;left:0;z-index:1;font-weight:500;box-shadow:inset -1px 0 0 #EEF1F3}.rpv th:first-child{z-index:2}'+
+  '.rpv td{font-variant-numeric:tabular-nums}.rpv .r{text-align:right}'+
+  '.rpv tbody tr:last-child td{border-bottom:0}.rpv tbody tr:hover td{background:#F8FAFB}.rpv tr.tot td{font-weight:600;background:#F5F7F9}'+
   '.rpv svg{width:100%;height:auto;display:block;font-size:10px;fill:#6B7680}.rpv-map{max-height:340px;background:#EDEFF2;border-radius:6px}';
 /* viewer */
 function rpView(g){
