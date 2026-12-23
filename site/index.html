@@ -2822,7 +2822,7 @@ td.sh-none{text-align:center;padding:var(--s6) var(--s4) !important;white-space:
         <p class="lg-regmsg" id="lg-regmsg" role="status"></p>
         <div class="lg-regacts"><button type="button" class="btn btn-quiet" data-lg="back">Back to sign in</button><button type="button" class="btn btn-primary" data-lg="create">Create account</button></div>
       </div>
-      <p class="login-foot">Demo build r49 — any credentials will work.</p>
+      <p class="login-foot">Demo build r50 — any credentials will work.</p>
     </div>
   </div>
 </section>
@@ -6344,8 +6344,7 @@ function rpGenerate(r, fromForm){
   if(!g.rep.name) g.rep.name = RT_NAME[r.type];
   RP.gen.unshift(g);
   if(RP.tab === "generated") renderRpBody();
-  rpView(g);
-  if(!fromForm) toast("Generated · " + g.rep.name);
+  if(rpShow(g) !== false && !fromForm) toast("Generated · " + g.rep.name);
 }
 
 /* ---- building a report from the sample data ---- */
@@ -6533,24 +6532,71 @@ function rpTable(s){
   return '<div class="rpv-t"><table><thead><tr>'+s.cols.map((c, i) => '<th'+al(i)+'>'+esc(c)+'</th>').join("")+'</tr></thead><tbody>'+
     s.rows.map(r => '<tr'+(r.total ? ' class="tot"' : '')+'>'+r.map((c, i) => '<td'+al(i)+'>'+esc(c)+'</td>').join("")+'</tr>').join("")+'</tbody></table></div>';
 }
-function rpDocHTML(d){
-  const one = d.sections.length === 1 && d.sections[0].rows && !d.sections[0].none;
-  return '<div class="rpv'+(one ? ' one' : '')+'"><header class="rpv-hd"><h1>'+esc(d.title)+'</h1><p class="rpv-m">'+esc(d.type)+' · '+esc(d.period)+'</p></header>'+
-    (d.sections.length ? d.sections.map(s => (s.sub ? '' : (s.title ? '<h2>'+esc(s.title)+(s.chart ? '<small> · '+esc(s.label)+(s.unit ? ' ('+esc(s.unit)+')' : ' (1 = on)')+'</small>' : '')+'</h2>' : ''))+
+function rpDocBody(d){
+  return d.sections.length ? d.sections.map(s => (s.sub ? '' : (s.title ? '<h2>'+esc(s.title)+(s.chart ? '<small> · '+esc(s.label)+(s.unit ? ' ('+esc(s.unit)+')' : ' (1 = on)')+'</small>' : '')+'</h2>' : ''))+
       (s.none ? '<p class="rpv-none">'+esc(s.none)+'</p>' : s.chart ? rpChart(s) : s.map ? rpMap(s) : rpTable(s))).join("")
-      : '<p class="rpv-none">Nothing to report in this period.</p>')+'</div>';
+    : '<p class="rpv-none">Nothing to report in this period.</p>';
 }
-const RPV_CSS = '.rpv{font:13px/1.45 Inter,system-ui,sans-serif;color:#10161B}.rpv-hd{margin-bottom:16px}.rpv h1{font-size:18px;line-height:1.3;margin:0 0 4px}.rpv h2{font-size:13.5px;margin:24px 0 10px}'+
+const rpOneTable = d => d.sections.length === 1 && d.sections[0].rows && !d.sections[0].none;
+function rpDocHTML(d){
+  return '<div class="rpv'+(rpOneTable(d) ? ' one' : '')+'"><header class="rpv-hd"><h1>'+esc(d.title)+'</h1><p class="rpv-m">'+esc(d.type)+' · '+esc(d.period)+'</p></header>'+rpDocBody(d)+'</div>';
+}
+const RPV_CSS = '.rpv{font:13px/1.45 \'IBM Plex Sans\',system-ui,-apple-system,\'Segoe UI\',sans-serif;color:#10161B}.rpv-hd{margin-bottom:16px}.rpv h1{font-size:18px;line-height:1.3;margin:0 0 4px}.rpv h2{font-size:13.5px;margin:24px 0 10px}'+
   '.rpv-m{margin:0;color:#5B6670;font-size:12px}.rpv h2 small{font-weight:400;color:#5B6670}.rpv-none{color:#5B6670;font-size:12.5px;margin:4px 0}'+
   '.rpv-t{overflow:auto;border:1px solid #DDE2E7;border-radius:8px;background:#fff}'+
   '.rpv table{border-collapse:separate;border-spacing:0;width:100%;font-size:12.5px}'+
   '.rpv th,.rpv td{padding:0 16px;height:40px;text-align:left;white-space:nowrap;border-bottom:1px solid #EEF1F3;background:#fff}'+
   '.rpv th{position:sticky;top:0;z-index:1;height:38px;background:#F5F7F9;font-size:11.5px;font-weight:600;color:#4A545D;border-bottom-color:#DDE2E7}'+
-  '.rpv th:first-child,.rpv td:first-child{position:sticky;left:0;z-index:1;font-weight:500;box-shadow:inset -1px 0 0 #EEF1F3}.rpv th:first-child{z-index:2}'+
+  '.rpv th:first-child,.rpv td:first-child{position:sticky;left:0;z-index:1;box-shadow:inset -1px 0 0 #EEF1F3}.rpv th:first-child{z-index:2}'+
   '.rpv td{font-variant-numeric:tabular-nums}.rpv .r{text-align:right}'+
   '.rpv tbody tr:last-child td{border-bottom:0}.rpv tbody tr:hover td{background:#F8FAFB}.rpv tr.tot td{font-weight:600;background:#F5F7F9}'+
   '.rpv svg{width:100%;height:auto;display:block;font-size:10px;fill:#6B7680}.rpv-map{max-height:340px;background:#EDEFF2;border-radius:6px}';
-/* viewer */
+/* ---- the report in its own browser tab ----
+   Like the real app: HTML and PDF reports open in a new browser tab; CSV, XLSX and DOCX download.
+   If the browser blocks the new tab, the report shows in the in-app window instead (rpView). */
+const RPP_CSS = '*{box-sizing:border-box}html,body{margin:0}body{background:#F4F6F8;color:#10161B;font:13px/1.45 \'IBM Plex Sans\',system-ui,-apple-system,\'Segoe UI\',sans-serif;-webkit-font-smoothing:antialiased}'+
+  '.rpp-bar{position:sticky;top:0;z-index:5;height:52px;display:flex;align-items:center;gap:12px;padding:0 32px;background:#fff;border-bottom:1px solid #DEE3E8}'+
+  '.rpp-brand{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;letter-spacing:-.012em}.rpp-brand svg{width:20px;height:20px;color:#E35D68}'+
+  '.rpp-bar .sep{width:1px;height:20px;background:#DEE3E8}.rpp-bar .nm{font-weight:500;color:#58646F;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'+
+  '.rpp{padding:28px 32px 40px}'+
+  '.rpp-hd{background:#fff;border:1px solid #DEE3E8;border-radius:10px;padding:20px 24px;margin-bottom:24px}'+
+  '.rpp-ty{margin:0 0 4px;font-size:12px;font-weight:500;color:#E35D68}.rpp-hd h1{margin:0;font-size:22px;line-height:1.25;font-weight:600;letter-spacing:-.015em}'+
+  '.rpp-meta{display:flex;flex-wrap:wrap;gap:12px 40px;margin:16px 0 0;padding-top:16px;border-top:1px solid #EBEEF1}'+
+  '.rpp-meta div{min-width:0}.rpp-meta dt{font-size:11.5px;color:#7A8691;margin-bottom:2px}.rpp-meta dd{margin:0;font-weight:500;font-variant-numeric:tabular-nums}'+
+  '.rpp .rpv h2{font-size:14px;font-weight:600;margin:28px 0 10px}.rpp .rpv h2:first-child{margin-top:0}'+
+  '.rpp .rpv-t{max-height:calc(100vh - 120px)}'+
+  '.rpp .rpv-none{background:#fff;border:1px solid #DEE3E8;border-radius:8px;padding:14px 16px;margin:0}'+
+  '.rpp .rpv-chart,.rpp .rpv-map{background:#fff;border:1px solid #DEE3E8;border-radius:8px;padding:12px;max-height:380px}.rpp .rpv-map{background:#EDEFF2;padding:0}'+
+  '.rpp-f{margin-top:28px;font-size:11.5px;color:#7A8691;text-align:center}'+
+  '@media print{body{background:#fff}.rpp-bar{display:none}.rpp{padding:0}.rpp-hd{border:0;padding:0 0 12px;border-radius:0}'+
+  '.rpp .rpv-t{max-height:none;overflow:visible;border-radius:0}.rpv th,.rpv td{position:static!important;box-shadow:none!important}thead{display:table-header-group}tr{break-inside:avoid}.rpp .rpv h2{break-after:avoid}}';
+function rpPage(g){
+  const d = g.doc || (g.doc = rpBuild(g.rep)), r = g.rep, n = r.objs.length;
+  const meta = [["Period", d.period], ["Assets", String(n)], ["Generated", g.date], ["Format", r.fmt.toUpperCase()]];
+  return '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+
+    '<title>'+esc(d.title)+' · '+esc(d.period)+'</title>'+
+    '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">'+
+    '<style>'+RPV_CSS+RPP_CSS+'</style></head><body>'+
+    '<header class="rpp-bar"><div class="rpp-brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Zm0 3.2a6.8 6.8 0 0 1 6.56 5.05H9.7A3.9 3.9 0 0 0 6.1 12.7 6.8 6.8 0 0 1 12 5.2Zm0 13.6a6.8 6.8 0 0 1-6.56-5.05h8.86a3.9 3.9 0 0 0 3.6-2.45A6.8 6.8 0 0 1 12 18.8Z"/></svg>Logoipsum</div>'+
+      '<span class="sep"></span><span class="nm">Reports</span></header>'+
+    '<main class="rpp"><section class="rpp-hd"><p class="rpp-ty">'+esc(d.type)+'</p><h1>'+esc(d.title)+'</h1>'+
+      '<dl class="rpp-meta">'+meta.map(m => '<div><dt>'+m[0]+'</dt><dd>'+esc(m[1])+'</dd></div>').join("")+'</dl></section>'+
+      '<div class="rpv">'+rpDocBody(d)+'</div>'+
+      '<p class="rpp-f">'+esc(d.title)+' · generated '+esc(g.date)+'</p></main></body></html>';
+}
+function rpShow(g){
+  if(!g.doc) g.doc = rpBuild(g.rep);
+  const f = g.rep.fmt;
+  if(f !== "html" && f !== "pdf"){ rpDownload(g); return false; }   /* false = it showed its own message */
+  const w = window.open("about:blank", "_blank");
+  if(!w){ rpView(g); toast("The browser blocked the new tab · showing the report here"); return false; }
+  const html = rpPage(g), url = URL.createObjectURL(new Blob([html], {type:"text/html;charset=utf-8"}));
+  try{ w.location.replace(url); setTimeout(() => URL.revokeObjectURL(url), 300000); }
+  catch(e){ URL.revokeObjectURL(url); w.document.open(); w.document.write(html); w.document.close(); }
+  try{ w.opener = null; }catch(e){}
+  return true;
+}
+/* viewer: the in-app window, used when the browser blocks the new tab */
 function rpView(g){
   if(!g.doc) g.doc = rpBuild(g.rep);
   RP.view = g;
@@ -6571,7 +6617,7 @@ function rpDownload(g){
     if(!rows.length){ toast("Nothing to download — this report has no table"); return; }
     downloadCSV(rows, base + ".csv"); toast("Downloaded " + base + ".csv"); return;
   }
-  toast(f.toUpperCase() + " file is produced by the server · the prototype downloads HTML and CSV");
+  toast(f.toUpperCase() + " reports download as a file · the server builds it (the prototype downloads HTML and CSV only)");
 }
 
 /* ================= settings =================
@@ -10242,7 +10288,7 @@ $("#view-reports").addEventListener("click", e=>{
   const gn = t.closest("[data-rpgen]"); if(gn){ rpGenerate(byId(RP.list, gn.dataset.rpgen)); return; }
   const dl = t.closest("[data-rpdel]");
   if(dl){ const x = byId(RP.list, dl.dataset.rpdel); confirmBox("Delete report", "Delete " + x.name + "?", "Delete", ()=>{ RP.list = RP.list.filter(y => y !== x); RP.sel.delete(x.id); closeConfirm(); renderRpBody(); toast("Report deleted"); }); return; }
-  const op = t.closest("[data-rpopen]"); if(op){ rpView(byId(RP.gen, op.dataset.rpopen)); return; }
+  const op = t.closest("[data-rpopen]"); if(op){ rpShow(byId(RP.gen, op.dataset.rpopen)); return; }
   const gd = t.closest("[data-rpdl]"); if(gd){ rpDownload(byId(RP.gen, gd.dataset.rpdl)); return; }
   const gx = t.closest("[data-rpgdel]");
   if(gx){ const x = byId(RP.gen, gx.dataset.rpgdel); confirmBox("Delete report", "Delete this generated report?", "Delete", ()=>{ RP.gen = RP.gen.filter(y => y !== x); RP.gsel.delete(x.id); closeConfirm(); renderRpBody(); toast("Generated report deleted"); }); return; }
